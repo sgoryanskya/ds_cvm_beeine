@@ -1,0 +1,555 @@
+/* Дизайн-система CVM B2B · раздел «Письма» · конструктор писем
+   Письмо = { name, subject, preheader, theme, parts: [[код, параметры]], foot }, тот же формат, что у макетов в layouts.js
+   Блоки и их разметка из реестра (CVMMail.get), поля редактора находятся сами: probe() вызывает блок с пустыми параметрами
+   и записывает, какие ключи он читает и какие у них умолчания
+   Выгрузка HTML в двух вариантах: инлайн-стили (вычисленные браузером, без классов) и разметка со стилями email.css в <style> */
+(function () {
+  'use strict';
+  const M = window.CVMMail;
+  if (!M || !M.get || !M.CATALOG) return;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const clone = (v) => JSON.parse(JSON.stringify(v));
+
+  const KEY = 'cvm-email-builder';
+  // Адрес сайта на GitHub Pages: из него берутся картинки, если конструктор открыт как файл с диска
+  const SITE = 'https://sgoryanskya.github.io/ds_cvm_beeine/email/';
+
+  // ---------- блоки ----------
+  const BODY_GROUPS = M.CATALOG.filter((g) => g.id !== 'foot');
+  const FOOT_GROUP = M.CATALOG.find((g) => g.id === 'foot');
+  const usable = (it) => it.st !== 'old';
+  const name = (code) => { const it = M.find(code); return it ? it.nm : code; };
+
+  // ---------- поля блока ----------
+  // Блок читает параметры как o.h || 'умолчание' или через Object.assign({ умолчания }, o)
+  // Вызываем его с прокси, который записывает прочитанные ключи, и разбираем умолчания из исходного текста функции
+  const SKIP = new Set(['then', 'toJSON', 'constructor', 'length', 'nodeType', 'valueOf', 'toString']);
+  const exprAfter = (src, i) => {
+    // выражение после «||» до запятой, точки с запятой или закрывающей скобки верхнего уровня
+    let d = 0, q = null, j = i;
+    for (; j < src.length; j++) {
+      const ch = src[j];
+      if (q) { if (ch === '\\') j++; else if (ch === q) q = null; continue; }
+      if (ch === "'" || ch === '"' || ch === '`') { q = ch; continue; }
+      if ('([{'.includes(ch)) d++;
+      else if (')]}'.includes(ch)) { if (d === 0) break; d--; }
+      else if (d === 0 && (ch === ',' || ch === ';' || ch === '?' || ch === ':')) break;
+      else if (d === 0 && ch === '|' && src[j + 1] === '|') break;
+      else if (d === 0 && ch === '&' && src[j + 1] === '&') break;
+    }
+    return src.slice(i, j).trim();
+  };
+  const tryEval = (expr) => {
+    if (!expr || /^[a-zA-Z_$][\w$.]*\s*\(/.test(expr) && !/^\[/.test(expr)) return undefined;
+    try { return Function('"use strict";return (' + expr + ')')(); } catch (e) { return undefined; }
+  };
+  const PROBE = {};
+  const probe = (code) => {
+    if (PROBE[code]) return PROBE[code];
+    const fn = (M.N && M.N[code]) || (M.X && M.X[code]);
+    if (!fn) return (PROBE[code] = null);
+    const keys = [], defs = {};
+    const add = (k) => { if (typeof k === 'string' && /^[a-z][a-zA-Z0-9]*$/.test(k) && !SKIP.has(k) && !keys.includes(k)) keys.push(k); };
+    const spy = (t) => new Proxy(t, { get(o, k) { add(k); return o[k]; } });
+    const empty = spy({});
+    const oa = Object.assign;
+    Object.assign = function (tgt, ...src) {
+      if (src.includes(empty) && tgt && typeof tgt === 'object') {
+        Object.keys(tgt).forEach((k) => { add(k); if (!(k in defs)) defs[k] = tgt[k]; });
+        return spy(oa.call(Object, tgt, ...src.filter((s) => s !== empty)));
+      }
+      return oa.call(Object, tgt, ...src);
+    };
+    try { fn(empty); } catch (e) { /* блок без параметров или с обязательными полями */ } finally { Object.assign = oa; }
+    const src = fn.toString();
+    const re = /\bo\.([a-zA-Z0-9]+)\s*\|\|\s*/g;
+    let m;
+    while ((m = re.exec(src))) {
+      add(m[1]);
+      if (!(m[1] in defs)) { const v = tryEval(exprAfter(src, re.lastIndex)); if (v !== undefined) defs[m[1]] = v; }
+    }
+    return (PROBE[code] = { keys, defs });
+  };
+
+  // вид поля по умолчанию
+  const kind = (k, d) => {
+    if (k === 'ill') return 'ill';
+    if (typeof d === 'boolean') return 'bool';
+    if (typeof d === 'number') return 'num';
+    if (Array.isArray(d) && d.every((x) => typeof x === 'string')) return 'lines';
+    if (d && typeof d === 'object') return 'json';
+    return 'text';
+  };
+  const LABELS = { h: 'Заголовок', h1: 'Заголовок H1', h2: 'Подзаголовок', p: 'Текст', p2: 'Второй абзац', lead: 'Абзацы под заголовком', frame: 'Текст в рамке', frameGrey: 'Серая рамка вместо желтой', button: 'Кнопка', items: 'Пункты', name: 'Название', price: 'Цена', was: 'Старая цена', pill: 'Капсула', fee: 'Платеж', k: 'Надзаголовок', note: 'Примечание', ill: 'Иллюстрация', partner: 'Логотип партнера', img: 'Картинка', list: 'Список', paras: 'Абзацы', q: 'Цитата', who: 'Кто', role: 'Должность', tel: 'Телефон', mail: 'Почта', link: 'Ссылка', text: 'Текст', logo: 'Логотип' };
+
+  // ---------- состояние ----------
+  const blank = () => ({ name: 'Новое письмо', subject: '', preheader: '', theme: 'l', parts: [['first.text', {}]], foot: 'footer.std' });
+  const fromLayout = (L) => ({ name: L.name, subject: L.name, preheader: '', theme: L.theme || 'l', parts: clone(L.parts), foot: L.foot });
+  let st = null, sel = 0;
+  const view = { w: '720', t: 'own', x: 'inline' };
+  const valid = (o) => o && Array.isArray(o.parts) && o.parts.every((p) => Array.isArray(p) && typeof p[0] === 'string');
+  const norm = (o) => {
+    const b = blank();
+    return { name: String(o.name || b.name), subject: String(o.subject || ''), preheader: String(o.preheader || ''), theme: o.theme === 'dk' ? 'dk' : 'l', parts: o.parts.map(([c, p]) => [c, p && typeof p === 'object' ? p : {}]), foot: typeof o.foot === 'string' ? o.foot : b.foot };
+  };
+  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (valid(sv)) st = norm(sv); } catch (e) { /* хранилище недоступно */ }
+  if (!st) st = fromLayout(M.LAYOUTS[0]);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* без сохранения */ } };
+
+  // ---------- разметка письма ----------
+  const letterHTML = (marks) => {
+    const html = st.parts.map(([c, o], i) => {
+      const h = (o && typeof o._html === 'string' ? o._html : M.get(c, o)) || `<div class="mc"><p class="m-p" style="padding:24px">Нет блока «${esc(c)}» в каталоге</p></div>`;
+      if (!marks) return h;
+      // помечаем верхние элементы каждого блока, чтобы выбирать блок щелчком в превью
+      const t = document.createElement('template');
+      t.innerHTML = h;
+      Array.from(t.content.children).forEach((el) => el.setAttribute('data-i', i));
+      return t.innerHTML;
+    }).join('');
+    return M.parts.body(html) + (st.foot ? M.get(st.foot) : '');
+  };
+
+  // ---------- левая колонка ----------
+  const optGroups = (groups) => groups.map((g) => `<optgroup label="${esc(g.name)}">${g.items.filter(usable).map((it) => `<option value="${it.c}">${esc(it.nm)} · ${it.c}</option>`).join('')}</optgroup>`).join('');
+  $('#start').innerHTML = '<option value="">Пустое письмо</option>' + M.LAYOUT_CATS.map((c) => `<optgroup label="${esc(c)}">${M.LAYOUTS.filter((L) => L.cat === c).map((L) => `<option value="${L.id}">${esc(L.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#add').innerHTML = optGroups(BODY_GROUPS);
+  $('#foot').innerHTML = '<option value="">Без подвала</option>' + FOOT_GROUP.items.filter(usable).map((it) => `<option value="${it.c}">${esc(it.nm)} · ${it.c}</option>`).join('') + (M.find('mkt.foot') ? `<option value="mkt.foot">${esc(name('mkt.foot'))} · mkt.foot</option>` : '');
+
+  const renderList = () => {
+    const n = st.parts.length;
+    $('#blocks').innerHTML = st.parts.map(([c], i) => {
+      const it = M.find(c);
+      return `<li${i === sel ? ' aria-current="true"' : ''} data-i="${i}"><button type="button" class="nm" data-a="sel">${esc(it ? it.nm : c)}<small>${esc(c)}${it && it.warn ? ' · <span class="wn">желтая заливка</span>' : ''}</small></button>`
+        + `<button type="button" class="ib" data-a="up" aria-label="Выше"${i === 0 ? ' disabled' : ''}>↑</button>`
+        + `<button type="button" class="ib" data-a="down" aria-label="Ниже"${i === n - 1 ? ' disabled' : ''}>↓</button>`
+        + `<button type="button" class="ib" data-a="dup" aria-label="Повторить">⧉</button>`
+        + `<button type="button" class="ib" data-a="del" aria-label="Удалить">✕</button></li>`;
+    }).join('') || '<li class="muted small" style="padding:10px">Блоков нет, добавьте первый экран</li>';
+  };
+  $('#blocks').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-a]');
+    if (!b) return;
+    const i = +b.closest('li').dataset.i, a = b.dataset.a, P = st.parts;
+    if (a === 'sel') sel = i;
+    else if (a === 'up' && i > 0) { [P[i - 1], P[i]] = [P[i], P[i - 1]]; sel = i - 1; }
+    else if (a === 'down' && i < P.length - 1) { [P[i + 1], P[i]] = [P[i], P[i + 1]]; sel = i + 1; }
+    else if (a === 'dup') { P.splice(i + 1, 0, clone(P[i])); sel = i + 1; }
+    else if (a === 'del') { P.splice(i, 1); sel = Math.min(i, P.length - 1); }
+    update();
+  });
+  $('#add-btn').addEventListener('click', () => {
+    const c = $('#add').value;
+    if (!c) return;
+    const at = st.parts.length ? sel + 1 : 0;
+    st.parts.splice(at, 0, [c, {}]);
+    sel = at;
+    update();
+    const el = $(`#frame [data-i="${sel}"]`);
+    if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+  $('#foot').addEventListener('change', (e) => { st.foot = e.target.value; update(); });
+  $('#theme').addEventListener('change', (e) => { st.theme = e.target.value; update(); });
+  $('#subject').addEventListener('input', (e) => { st.subject = e.target.value; save(); renderChecks(); });
+  $('#pre').addEventListener('input', (e) => { st.preheader = e.target.value; save(); renderChecks(); });
+  $('#apply-start').addEventListener('click', () => {
+    const id = $('#start').value;
+    const L = M.LAYOUTS.find((x) => x.id === id);
+    st = L ? fromLayout(L) : blank();
+    sel = 0;
+    update(true);
+  });
+
+  // ---------- редактор блока ----------
+  const fieldHTML = (k, d, v, i) => {
+    const has = v !== undefined, cur = has ? v : d, kd = kind(k, has ? v : d);
+    const lab = `<label class="f" for="f-${k}">${esc(LABELS[k] || k)} <code>${k}</code></label>`;
+    const ph = d === undefined ? ' placeholder="Как в образце"' : '';
+    if (kd === 'ill') {
+      const opts = [['', 'По умолчанию']].concat([['false', 'Без иллюстрации']], Object.keys(M.HEROES).map((h) => [h, M.HEROES[h][1]]));
+      const val = !has ? '' : v === false ? 'false' : v;
+      return `<div class="fld">${lab}<select id="f-${k}" data-k="${k}" data-t="ill">${opts.map(([a, b]) => `<option value="${a}"${a === val ? ' selected' : ''}>${esc(b)}</option>`).join('')}</select></div>`;
+    }
+    if (kd === 'bool') return `<div class="fld"><label class="chk"><input type="checkbox" id="f-${k}" data-k="${k}" data-t="bool"${cur ? ' checked' : ''}> ${esc(LABELS[k] || k)} <code class="muted small">${k}</code></label></div>`;
+    if (kd === 'lines') return `<div class="fld">${lab}<textarea id="f-${k}" data-k="${k}" data-t="lines"${ph}>${esc((cur || []).join('\n'))}</textarea><div class="hint">Каждая строка отдельным пунктом или абзацем</div></div>`;
+    if (kd === 'json') return `<div class="fld">${lab}<textarea class="js" id="f-${k}" data-k="${k}" data-t="json" spellcheck="false">${esc(JSON.stringify(cur, null, 1))}</textarea><div class="hint">Список в формате JSON, порядок полей как в образце</div></div>`;
+    const s = cur == null ? '' : String(cur);
+    if (s.length > 50 || /<|\n/.test(s)) return `<div class="fld">${lab}<textarea id="f-${k}" data-k="${k}" data-t="${kd}"${ph}>${esc(s)}</textarea></div>`;
+    return `<div class="fld">${lab}<input type="text" id="f-${k}" data-k="${k}" data-t="${kd}" value="${esc(s)}"${ph}></div>`;
+  };
+  const renderEditor = () => {
+    const box = $('#editor');
+    const P = st.parts[sel];
+    if (!P) { box.innerHTML = ''; return; }
+    const [c, o] = P, it = M.find(c), pr = probe(c);
+    const stt = it && M.STATUS[it.st] ? M.STATUS[it.st][0] : '';
+    let h = `<div class="ed"><h3>${esc(it ? it.nm : c)}</h3><p class="desc">${stt ? `<span class="pill">${esc(stt)}</span> ` : ''}${esc(it ? it.note || '' : '')} <a href="catalog.html#k-${encodeURIComponent(c)}" target="_blank" rel="noopener">В каталоге</a></p>`;
+    if (!pr || !pr.keys.length) {
+      h += `<p class="hint" style="margin-top:10px">У блока нет полей: текст правится прямо в превью. Нажмите «Править текст», щелкните по тексту в письме и печатайте</p>`
+        + `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm${editing ? ' pri' : ''}" id="ed-live">${editing ? 'Готово' : 'Править текст'}</button>${o._html ? '<button type="button" class="btn sm" id="ed-reset">Вернуть образец</button>' : ''}</div>`;
+    }
+    else {
+      h += pr.keys.map((k) => fieldHTML(k, pr.defs[k], o[k], sel)).join('');
+      h += '<div class="hint" style="margin-top:10px">Пустое поле возвращает текст образца. В тексте можно <code>&lt;b&gt;</code> для жирного</div>';
+      h += '<div style="margin-top:10px;display:flex;gap:6px"><button type="button" class="btn sm" id="ed-reset">Вернуть образец</button></div>';
+    }
+    box.innerHTML = h + '</div>';
+  };
+  const readField = (el) => {
+    const t = el.dataset.t, v = el.value;
+    if (t === 'bool') return el.checked;
+    if (t === 'ill') return v === '' ? undefined : v === 'false' ? false : v;
+    if (t === 'lines') { const a = v.split('\n').map((s) => s.trim()).filter(Boolean); return a.length ? a : undefined; }
+    if (t === 'json') { if (!v.trim()) return undefined; return JSON.parse(v); }
+    if (t === 'num') return v.trim() === '' ? undefined : (isNaN(+v) ? v : +v);
+    if (!v.trim()) return undefined;
+    if (/^\s*[[{]/.test(v)) { try { return JSON.parse(v); } catch (e) { return v; } }
+    return v;
+  };
+  let tm = 0;
+  const onField = (e) => {
+    const el = e.target.closest('[data-k]');
+    if (!el) return;
+    const o = st.parts[sel][1];
+    try {
+      const v = readField(el);
+      el.classList.remove('bad');
+      if (v === undefined) delete o[el.dataset.k]; else o[el.dataset.k] = v;
+    } catch (err) { el.classList.add('bad'); return; }
+    clearTimeout(tm);
+    tm = setTimeout(() => { save(); renderPreview(); renderChecks(); }, e.type === 'input' ? 250 : 0);
+  };
+  $('#editor').addEventListener('input', onField);
+  $('#editor').addEventListener('change', onField);
+  $('#editor').addEventListener('click', (e) => {
+    if (e.target.id === 'ed-reset') { editing = false; st.parts[sel][1] = {}; update(); }
+    if (e.target.id === 'ed-live') { editing = !editing; renderEditor(); liveEdit(); }
+  });
+  // правка текста в превью для блоков без полей: разметку блока сохраняем в параметр _html
+  let editing = false;
+  const liveEdit = () => {
+    $$('#frame [contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+    if (!editing) return;
+    const els = $$(`#frame [data-i="${sel}"]`);
+    els.forEach((el) => el.setAttribute('contenteditable', 'true'));
+    if (els[0]) els[0].focus();
+  };
+  $('#frame').addEventListener('input', (e) => {
+    const el = e.target.closest('[data-i]');
+    if (!el || !editing) return;
+    const i = +el.dataset.i;
+    const html = $$(`#frame [data-i="${i}"]`).map((x) => {
+      const c = x.cloneNode(true);
+      ['data-i', 'data-sel', 'contenteditable'].forEach((a) => c.removeAttribute(a));
+      return c.outerHTML;
+    }).join('');
+    st.parts[i][1]._html = html;
+    clearTimeout(tm);
+    tm = setTimeout(() => { save(); renderChecks(); }, 300);
+  });
+
+  // ---------- превью ----------
+  const mlClass = (inv) => 'ml' + (st.theme === 'dk' ? ' dk' : '') + (inv ? ' inv' : '');
+  const renderPreview = () => {
+    const f = $('#frame');
+    f.classList.toggle('w360', view.w === '360');
+    f.innerHTML = `<div class="${mlClass(view.t === 'inv')}">${letterHTML(true)}</div>`;
+    const s = $(`[data-i="${sel}"]`, f);
+    if (s) $$(`[data-i="${sel}"]`, f).forEach((el) => el.setAttribute('data-sel', ''));
+    $('#ltitle').textContent = st.subject || st.name || 'Письмо';
+  };
+  $('#frame').addEventListener('click', (e) => {
+    e.preventDefault();
+    const el = e.target.closest('[data-i]');
+    if (!el) return;
+    if (editing && +el.dataset.i === sel) return;
+    editing = false;
+    $$('#frame [contenteditable]').forEach((x) => x.removeAttribute('contenteditable'));
+    sel = +el.dataset.i;
+    renderList(); renderEditor();
+    $$('#frame [data-sel]').forEach((x) => x.removeAttribute('data-sel'));
+    $$(`#frame [data-i="${sel}"]`).forEach((x) => x.setAttribute('data-sel', ''));
+  });
+  const seg = (id, k, after) => {
+    const box = $(id);
+    const paint = () => $$('button', box).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === view[k])));
+    box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; view[k] = b.dataset.v; paint(); after(); });
+    paint();
+  };
+  seg('#seg-w', 'w', renderPreview);
+  seg('#seg-t', 't', renderPreview);
+
+  // ---------- проверка ----------
+  const renderChecks = () => {
+    const out = [];
+    const P = st.parts;
+    if (!st.subject.trim()) out.push(['warn', 'Нет темы письма']);
+    else if (st.subject.length > 60) out.push(['warn', `Тема ${st.subject.length} знаков: в списке писем видно около 60`]);
+    if (!st.preheader.trim()) out.push(['warn', 'Нет прехедера: без него почта покажет первые слова письма']);
+    if (!P.length) out.push(['warn', 'В письме нет блоков']);
+    else if (P[0][0].indexOf('first.') !== 0 && P[0][0] !== 'mkt.letter') out.push(['warn', 'Письмо начинается не с первого экрана: первым ставим блок группы «Первый экран»']);
+    P.forEach(([c]) => {
+      const it = M.find(c);
+      if (!it) out.push(['warn', `Блока ${c} нет в каталоге`]);
+      else if (it.warn && st.theme !== 'dk') out.push(['warn', `«${it.nm}»: желтая заливка в темной теме почты станет бурой, проверьте режим «Инверсия почты»`]);
+      else if (it.st === 'new') out.push(['', `«${it.nm}»: новый блок, перед первой рассылкой согласовать`]);
+    });
+    if (!st.foot) out.push(['warn', 'Нет подвала: отписка обязательна по ст. 18 38‑ФЗ']);
+    const txt = JSON.stringify(P);
+    if (/—/.test(txt)) out.push(['warn', 'В тексте длинное тире, в дизайн-системе его не ставим']);
+    if (!out.length) out.push(['ok', 'Проверка пройдена']);
+    $('#checks').innerHTML = out.map(([c, t]) => `<span class="pill${c ? ' ' + c : ''}">${esc(t)}</span>`).join('');
+  };
+
+  const update = (fields) => {
+    editing = false;
+    if (sel >= st.parts.length) sel = st.parts.length - 1;
+    if (sel < 0) sel = 0;
+    if (fields !== false) { $('#subject').value = st.subject; $('#pre').value = st.preheader; $('#theme').value = st.theme; $('#foot').value = st.foot; }
+    save(); renderList(); renderEditor(); renderPreview(); renderChecks();
+  };
+
+  // ---------- JSON ----------
+  const dj = $('#dj');
+  $('#open-json').addEventListener('click', () => { $('#json').value = JSON.stringify(st, null, 2); $('#json-st').textContent = ''; dj.showModal(); });
+  $('#json-close').addEventListener('click', () => dj.close());
+  $('#json-copy').addEventListener('click', () => copy($('#json').value, $('#json-st')));
+  $('#json-apply').addEventListener('click', () => {
+    try {
+      const o = JSON.parse($('#json').value);
+      if (!valid(o)) throw new Error('нужен список parts из пар [код, параметры]');
+      st = norm(o); sel = 0; update(); dj.close();
+    } catch (e) { $('#json-st').textContent = 'Не получилось применить: ' + e.message; }
+  });
+  const copy = (text, stEl) => {
+    const done = () => { stEl.textContent = 'Скопировано'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => { fallback(); });
+    else fallback();
+    function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { stEl.textContent = 'Выделите текст и скопируйте вручную'; } ta.remove(); }
+  };
+
+  // ---------- выгрузка HTML ----------
+  const base = () => (/^https?:/.test(location.protocol) ? location.href : SITE);
+  const absUrls = (root) => {
+    $$('img[src]', root).forEach((im) => { im.setAttribute('src', new URL(im.getAttribute('src'), base()).href); });
+    $$('a[onclick]', root).forEach((a) => a.removeAttribute('onclick'));
+    $$('[data-i],[data-sel]', root).forEach((el) => { el.removeAttribute('data-i'); el.removeAttribute('data-sel'); });
+  };
+  const preheaderHTML = () => (st.preheader.trim() ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${esc(st.preheader)}${'&#847;&zwnj;&nbsp;'.repeat(40)}</div>\n` : '');
+  const doc = (head, body, bg) => `<!doctype html>\n<html lang="ru">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="x-apple-disable-message-reformatting">\n<title>${esc(st.subject || st.name)}</title>\n${head}</head>\n<body style="margin:0;padding:0;background:${bg}">\n${preheaderHTML()}${body}\n</body>\n</html>\n`;
+
+  // Инлайн: рендерим письмо вне экрана на 720, переносим вычисленные стили в style, классы убираем
+  const INH = ['color', 'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'text-align', 'text-transform', 'white-space', 'word-spacing', 'list-style-type', 'visibility'];
+  const OWN = ['display', 'position', 'top', 'right', 'bottom', 'left', 'z-index', 'box-sizing', 'overflow',
+    'margin-top', 'margin-right', 'margin-bottom', 'margin-left', 'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+    'border-top-width', 'border-top-style', 'border-top-color', 'border-right-width', 'border-right-style', 'border-right-color',
+    'border-bottom-width', 'border-bottom-style', 'border-bottom-color', 'border-left-width', 'border-left-style', 'border-left-color',
+    'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius',
+    'background-color', 'background-image', 'background-size', 'background-position', 'background-repeat',
+    'max-width', 'min-width', 'max-height', 'min-height', 'vertical-align', 'text-decoration-line', 'text-decoration-color',
+    'flex-direction', 'flex-wrap', 'justify-content', 'align-items', 'align-self', 'flex-grow', 'flex-shrink', 'flex-basis', 'order', 'row-gap', 'column-gap',
+    'grid-template-columns', 'grid-column-start', 'grid-column-end', 'transform', 'opacity', 'box-shadow', 'object-fit', 'aspect-ratio',
+    'fill', 'stroke', 'stroke-width', 'list-style-position', 'column-count', 'break-inside'];
+  let baseDoc = null;
+  const baseCache = {};
+  const baseline = (tag, ns) => {
+    const key = ns + tag;
+    if (baseCache[key]) return baseCache[key];
+    if (!baseDoc) {
+      const fr = document.createElement('iframe');
+      fr.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+      document.body.appendChild(fr);
+      baseDoc = fr.contentDocument;
+      baseDoc.open(); baseDoc.write('<!doctype html><html><body></body></html>'); baseDoc.close();
+    }
+    let host = baseDoc.body;
+    if (ns === 'http://www.w3.org/2000/svg' && tag !== 'svg') { host = baseDoc.createElementNS(ns, 'svg'); baseDoc.body.appendChild(host); }
+    const el = ns === 'http://www.w3.org/1999/xhtml' ? baseDoc.createElement(tag) : baseDoc.createElementNS(ns, tag);
+    if (tag === 'a') el.setAttribute('href', '#');
+    host.appendChild(el);
+    const cs = baseDoc.defaultView.getComputedStyle(el);
+    const o = {};
+    OWN.concat(INH).forEach((p) => { o[p] = cs.getPropertyValue(p); });
+    el.remove();
+    if (host !== baseDoc.body) host.remove();
+    return (baseCache[key] = o);
+  };
+  const hex = (v) => v.replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/g, (m, r, g, b, a) => (a !== undefined && +a < 1 ? m.replace(/\s+/g, '') : '#' + [r, g, b].map((x) => (+x).toString(16).padStart(2, '0')).join('').toUpperCase()));
+  const SIDES = ['top', 'right', 'bottom', 'left'];
+  const box4 = (a) => (a[0] === a[2] && a[1] === a[3] ? (a[0] === a[1] ? a[0] : `${a[0]} ${a[1]}`) : `${a[0]} ${a[1]} ${a[2]} ${a[3]}`);
+  const compact = (props) => {
+    const o = Object.assign({}, props);
+    // рамки без стиля не пишем, одинаковые стороны собираем в одно свойство
+    SIDES.forEach((sd) => { if (!o[`border-${sd}-style`] || o[`border-${sd}-style`] === 'none') { delete o[`border-${sd}-width`]; delete o[`border-${sd}-color`]; delete o[`border-${sd}-style`]; } });
+    const bs = SIDES.map((sd) => [o[`border-${sd}-width`], o[`border-${sd}-style`], o[`border-${sd}-color`]].join(' '));
+    if (o['border-top-style'] && bs.every((b) => b === bs[0])) { SIDES.forEach((sd) => { delete o[`border-${sd}-width`]; delete o[`border-${sd}-style`]; delete o[`border-${sd}-color`]; }); o.border = bs[0]; }
+    ['margin', 'padding'].forEach((k) => {
+      const ks = SIDES.map((sd) => `${k}-${sd}`);
+      if (ks.some((x) => x in o)) { const v = ks.map((x) => (x in o ? o[x] : '0px')); ks.forEach((x) => delete o[x]); o[k] = box4(v); }
+    });
+    const rk = ['border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius'];
+    if (rk.some((x) => x in o)) { const v = rk.map((x) => (x in o ? o[x] : '0px')); rk.forEach((x) => delete o[x]); if (v.some((x) => x !== '0px')) o['border-radius'] = box4(v); }
+    ['min-width', 'min-height'].forEach((k) => { if (o[k] === 'auto') delete o[k]; });
+    if (o['text-decoration-line']) { o['text-decoration'] = o['text-decoration-line']; delete o['text-decoration-line']; }
+    delete o['text-decoration-color'];
+    return o;
+  };
+  const decl = (props) => {
+    const o = compact(props);
+    return Object.keys(o).map((p) => {
+      let v = String(o[p]);
+      if (p === 'font-family') v = v.replace(/"/g, "'");
+      return `${p}:${hex(v)}`;
+    }).join(';');
+  };
+  const pick = (cs, b, parentCs, isRoot) => {
+    const out = {};
+    OWN.forEach((p) => { const v = cs.getPropertyValue(p); if (v !== b[p]) out[p] = v; });
+    const plain = baseline('div', 'http://www.w3.org/1999/xhtml');
+    INH.forEach((p) => { const v = cs.getPropertyValue(p); if (isRoot || !parentCs || v !== parentCs.getPropertyValue(p) || b[p] !== plain[p]) out[p] = v; });
+    // у отступов и скруглений пишем все четыре стороны, если поменялась хоть одна
+    [['margin-top', 'margin-right', 'margin-bottom', 'margin-left'], ['padding-top', 'padding-right', 'padding-bottom', 'padding-left'],
+      ['border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius']].forEach((g) => {
+      if (g.some((k) => k in out)) g.forEach((k) => { out[k] = cs.getPropertyValue(k); });
+    });
+    // блок по центру с max-width: поля слева и справа равны, пишем auto, чтобы центр сохранился на любой ширине
+    if (out['margin-left'] && out['margin-left'] === out['margin-right'] && out['margin-left'] !== '0px' && cs.getPropertyValue('max-width') !== 'none') { out['margin-left'] = 'auto'; out['margin-right'] = 'auto'; }
+    if (cs.getPropertyValue('display') !== 'flex' && cs.getPropertyValue('display') !== 'inline-flex' && cs.getPropertyValue('display') !== 'grid') { delete out['row-gap']; delete out['column-gap']; delete out['justify-content']; delete out['align-items']; delete out['flex-direction']; delete out['flex-wrap']; }
+    return out;
+  };
+  // ширина и высота записываются, только если они заданы стилем: проверяем, меняется ли размер при auto
+  const fixedSize = (el, cs) => {
+    const r = {};
+    const svg = el.namespaceURI === 'http://www.w3.org/2000/svg';
+    if (el.tagName === 'IMG' || (svg && el.tagName.toLowerCase() === 'svg')) {
+      const bb = el.getBoundingClientRect();
+      r.width = Math.round(bb.width) + 'px'; r.height = Math.round(bb.height) + 'px';
+      return r;
+    }
+    if (svg || cs.display === 'inline' || cs.display === 'none') return r;
+    const w0 = el.getBoundingClientRect().width, h0 = el.getBoundingClientRect().height;
+    const cw = cs.width, ch = cs.height;
+    const sw = el.style.width, sh = el.style.height, sa = el.style.alignSelf;
+    // в flex и grid элемент растягивается по соседям: на время проверки отключаем растяжение
+    const pd = el.parentElement ? getComputedStyle(el.parentElement).display : '';
+    if (/flex|grid/.test(pd)) el.style.alignSelf = 'flex-start';
+    el.style.width = 'auto';
+    if (Math.abs(el.getBoundingClientRect().width - w0) > 0.5) r.width = cw;
+    el.style.width = sw;
+    el.style.height = 'auto';
+    if (Math.abs(el.getBoundingClientRect().height - h0) > 0.5) r.height = ch;
+    el.style.height = sh;
+    el.style.alignSelf = sa;
+    return r;
+  };
+  const pseudoSpan = (el, which, elCs) => {
+    const ps = getComputedStyle(el, which);
+    const c = ps.getPropertyValue('content');
+    if (!c || c === 'none' || c === 'normal') return null;
+    const span = document.createElement('span');
+    const m = c.match(/^"(.*)"$/);
+    span.textContent = m ? m[1].replace(/\\"/g, '"') : '';
+    const props = pick(ps, baseline('span', 'http://www.w3.org/1999/xhtml'), elCs, false);
+    ['width', 'height'].forEach((p) => { const v = ps.getPropertyValue(p); if (v && v !== 'auto') props[p] = v; });
+    span.setAttribute('style', decl(props));
+    span.setAttribute('aria-hidden', 'true');
+    return span;
+  };
+  const exportInline = () => {
+    const host = document.createElement('div');
+    host.style.cssText = 'position:absolute;left:-12000px;top:0;width:720px';
+    host.innerHTML = `<div class="${mlClass(false)}">${letterHTML(false)}</div>`;
+    document.body.appendChild(host);
+    const root = host.firstElementChild;
+    const live = [root].concat($$('*', root));
+    // размеры считаем до любых правок
+    const info = live.map((el) => {
+      const cs = getComputedStyle(el);
+      return { el, cs, size: cs.display === 'none' ? null : fixedSize(el, cs) };
+    });
+    const copyRoot = root.cloneNode(true);
+    const copies = [copyRoot].concat($$('*', copyRoot));
+    let svgs = 0;
+    info.forEach(({ el, cs, size }, i) => {
+      const c = copies[i];
+      if (cs.display === 'none') { c.setAttribute('data-x', ''); return; }
+      const parentCs = el === root ? null : getComputedStyle(el.parentElement);
+      const props = pick(cs, baseline(el.tagName.toLowerCase(), el.namespaceURI), parentCs, el === root);
+      Object.assign(props, size);
+      if (el === root) { props['max-width'] = '720px'; props['margin-left'] = 'auto'; props['margin-right'] = 'auto'; props.width = '100%'; }
+      if (el.tagName === 'IMG') props['max-width'] = '100%';
+      if (el.tagName.toLowerCase() === 'svg') svgs++;
+      const before = pseudoSpan(el, '::before', cs), after = pseudoSpan(el, '::after', cs);
+      if (before) c.insertBefore(before, c.firstChild);
+      if (after) c.appendChild(after);
+      c.removeAttribute('class');
+      const s = decl(props);
+      if (s) c.setAttribute('style', s); else c.removeAttribute('style');
+    });
+    $$('[data-x]', copyRoot).forEach((el) => el.remove());
+    const bg = hex(getComputedStyle(root).backgroundColor);
+    host.remove();
+    absUrls(copyRoot);
+    return { html: doc('', copyRoot.outerHTML, bg), svgs };
+  };
+
+  // Стили в <style>: разметка с классами и весь email.css. Нужен доступ к файлу стилей, с диска Chrome его не дает
+  let cssText = null;
+  const loadCss = async () => {
+    if (cssText) return cssText;
+    const sh = Array.from(document.styleSheets).find((s) => s.href && /email\.css$/.test(s.href));
+    if (sh) { try { cssText = Array.from(sh.cssRules).map((r) => r.cssText).join('\n'); return cssText; } catch (e) { /* правила закрыты, пробуем загрузить */ } }
+    const r = await fetch('assets/email.css');
+    if (!r.ok) throw new Error(r.status);
+    cssText = await r.text();
+    return cssText;
+  };
+  const exportCss = async () => {
+    const css = await loadCss();
+    const box = document.createElement('div');
+    box.innerHTML = `<div class="${mlClass(false)}">${letterHTML(false)}</div>`;
+    absUrls(box);
+    const bg = st.theme === 'dk' ? '#282828' : '#EFEFEF';
+    const css2 = css.replace(/url\((['"]?)(?!data:|https?:)([^)'"]+)\1\)/g, (m, q, u) => `url(${q}${new URL(u, new URL('assets/', base())).href}${q})`);
+    return { html: doc(`<style>\n${css2}\n</style>\n`, box.innerHTML, bg), svgs: $$('svg', box).length };
+  };
+
+  const dx = $('#dx');
+  let lastUrl = null, cur = '';
+  const fileName = () => (st.subject || st.name || 'letter').toLowerCase().replace(/[^a-zа-я0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) + '.html';
+  const runExport = async () => {
+    const note = $('#dx-note');
+    note.textContent = 'Собираю HTML…';
+    $('#html').value = '';
+    let r;
+    try { r = view.x === 'css' ? await exportCss() : exportInline(); } catch (e) {
+      note.innerHTML = 'Не получилось прочитать <code>email.css</code>: так бывает, если страница открыта как файл с диска. Откройте конструктор на сайте или выберите «Инлайн-стили»';
+      return;
+    }
+    cur = r.html;
+    $('#html').value = cur;
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(new Blob([cur], { type: 'text/html;charset=utf-8' }));
+    const a = $('#dx-dl'); a.href = lastUrl; a.download = fileName();
+    const kb = Math.round(new Blob([cur]).size / 1024);
+    const tips = [];
+    tips.push(view.x === 'inline'
+      ? 'Стили перенесены в атрибуты style, как их посчитал браузер на ширине 720. Мобильной версии и переключения темы в этом варианте нет'
+      : 'Разметка с классами и весь email.css в &lt;style&gt;: письмо выглядит как на сайте, мобильная версия работает. Почтовые клиенты часть этих стилей не поддерживают');
+    tips.push('Верстка на блоках div, flex и grid. Это черновик для верстальщика: Outlook для Windows такую верстку не соберет, в рассылке нужны таблицы');
+    if (r.svgs) tips.push(`В письме ${r.svgs} SVG-иконок: Gmail и Outlook их не покажут, в верстке заменить на PNG ×2`);
+    if (!/^https?:/.test(location.protocol)) tips.push(`Картинки ведут на сайт ${esc(SITE)}`);
+    if (kb > 100) tips.push(`Размер ${kb} КБ: Gmail обрезает письма больше 102 КБ`);
+    note.innerHTML = `${kb} КБ<ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  };
+  seg('#seg-x', 'x', runExport);
+  $('#export').addEventListener('click', () => { dx.showModal(); runExport(); });
+  $('#dx-close').addEventListener('click', () => dx.close());
+  $('#dx-copy').addEventListener('click', () => copy(cur, $('#dx-note')));
+  $('#dx-open').addEventListener('click', () => { if (lastUrl) window.open(lastUrl, '_blank', 'noopener'); });
+
+  update();
+  window.CVMBuilder = { get state() { return st; }, exportInline, exportCss, probe };
+})();
