@@ -8,7 +8,7 @@
 | Раздел | Статус | Где |
 |---|---|---|
 | Канал CVM в Buzz | готово | `buzz/index.html`, конструктор `buzz/constructor.html` |
-| Письма (email-рассылки) | готово | гайд `email/index.html`, 169 компонентов `email/catalog.html`, 20 макетов `email/layouts.html`, разбор рынка `email/market.html`, база знаний `email/knowledge.html` |
+| Письма (email-рассылки) | готово | гайд `email/index.html`, 169 компонентов `email/catalog.html`, 20 макетов `email/layouts.html`, разбор рынка `email/market.html` |
 | Презентации | есть шаблон планерки, перенести | ссылка на главной |
 
 ## Как выложить на GitHub Pages
