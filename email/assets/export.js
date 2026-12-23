@@ -200,7 +200,10 @@
     const tds = kids.map((k, i) => {
       const text1 = k.nodeType === 3;
       const grow = text1 || +getComputedStyle(k).flexGrow > 0;
-      const w = grow ? '' : ` width="${Math.round(k.getBoundingClientRect().width)}"`;
+      // ширину фиксируем только у иконок, кружков и картинок: ширина текста посчитана по Beeline Sans, в почте Arial шире,
+      // и ячейка по тексту переносит слова раньше времени. Текстовой ячейке таблица сама даст место
+      const textual = !text1 && !k.querySelector('img,svg') && k.textContent.trim().length > 3;
+      const w = grow || textual ? '' : ` width="${Math.round(k.getBoundingClientRect().width)}"`;
       return `<td${stack ? ' class="col-stack"' : ''} valign="${va}"${w} style="${i && gap ? `padding-left:${gap}px;` : ''}${typo(cs)}">${this.item(k, cs)}</td>`;
     }).join('');
     const center = /center/.test(cs.justifyContent);
