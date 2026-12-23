@@ -23,44 +23,68 @@
 <div class="wrap">
   <nav class="etabs" aria-label="Раздел «Презентации»">
     <a href="index.html">Гайд</a>
-    <a href="layouts.html" aria-current="page">Макеты <i>16</i></a>
+    <a href="layouts.html" aria-current="page">Макеты <i data-n></i></a>
   </nav>
 
   <section class="intro">
     <div class="eyebrow">Раздел «Презентации» · макеты</div>
     <h1 class="display" style="margin-top:14px">Макеты слайдов</h1>
-    <p class="lede" style="margin-top:18px">Черновые макеты под частые слайды планерки. Собраны по правилам раздела, а не скопированы из шаблона: 102 макета из Шаблон_планерка.pptx появятся здесь, когда добавим файл</p>
-    <div class="tally" id="tally"></div>
+    <p class="lede" style="margin-top:18px"><span data-n></span> слайдов для планерок, кампаний и отчетов. Каждый есть в пяти темах и четырех форматах, скачивается в PowerPoint с живым текстом, графиками и таблицами</p>
+    <div class="acts"><button type="button" class="btn pri" id="dl-all">Скачать в PPTX</button><a class="btn" href="index.html#build">Готовые наборы</a></div>
   </section>
 
-  <div class="ctl" role="region" aria-label="Фильтр макетов">
-    <div class="seg" role="group" aria-label="Тип слайда" id="seg-c"></div>
+  <div class="ctl" role="region" aria-label="Вид макетов">
+    <div class="seg seg-t" role="group" aria-label="Тема"></div>
+    <div class="seg seg-f" role="group" aria-label="Формат"></div>
+    <div class="seg"><button type="button" data-k="logo" data-v="1">Логотип</button></div>
     <span class="grow"></span>
-    <div class="seg"><button type="button" data-grid aria-pressed="false">Сетка 12 колонок</button></div>
+    <input type="search" id="q" placeholder="Найти: воронка, срок, Е21" aria-label="Поиск по макетам">
   </div>
+  <div class="cats dk-c" id="cats" role="group" aria-label="Раздел макетов"></div>
 
-  <div class="tiles dk-t" id="lay" style="margin-top:24px"></div>
+  <div class="tiles dk-t" id="lay"></div>
+  <p class="empty" id="empty" hidden>Ничего не нашли. Попробуйте другое слово или раздел «Все»</p>
 
   <section class="legend" aria-labelledby="lg-h">
-    <h2 id="lg-h">Как пользоваться макетами</h2>
-    <p>Нажмите на макет, чтобы открыть его крупно и прочитать, когда он подходит. Стрелки на клавиатуре листают макеты</p>
-    <p>Тексты, имена и цифры условные. Новый макет это запись в файле <code>deck/assets/layouts.js</code></p>
+    <h2 id="lg-h">Как собрать презентацию</h2>
+    <p>Нажмите «+» на нужных слайдах: они встанут в подборку в том порядке, в котором вы их добавили. Подборка скачивается одним файлом в выбранной теме и формате и сохраняется в этом браузере</p>
+    <p>Тема «Как в макете» оставляет каждому слайду свой фон. Для одной встречи лучше выбрать одну-две темы, правила есть <a href="index.html#themes">в гайде</a></p>
+    <p>Тексты, имена и цифры на слайдах условные. Чтобы файл выглядел как на сайте, на компьютере нужен шрифт Beeline Sans</p>
   </section>
 </div>
 </main>
 
+<div class="dk-set" id="set" role="region" aria-label="Подборка" hidden>
+  <b id="set-n"></b><span class="grow"></span>
+  <button type="button" class="btn" id="set-x">Очистить</button><button type="button" class="btn pri" id="dl-set">Скачать PPTX</button>
+</div>
+<div class="sr" id="say" role="status" aria-live="polite"></div>
+
 <dialog class="vw" id="vw" aria-labelledby="vw-t">
   <div class="vw-top"><div class="vw-ti"><div class="vw-k" id="vw-k"></div><h2 id="vw-t"></h2></div>
-    <div class="seg"><button type="button" data-grid aria-pressed="false">Сетка</button></div>
     <div class="vw-nav"><button class="btn" type="button" data-nav="-1" aria-label="Предыдущий">←</button><button class="btn" type="button" data-nav="1" aria-label="Следующий">→</button><button class="btn" type="button" data-close>Закрыть</button></div></div>
-  <div class="vw-stage" id="vw-stage"></div>
+  <div class="vw-stage"><div class="sh" id="vw-s"></div></div>
+  <div class="vw-bar">
+    <div class="seg seg-t" role="group" aria-label="Тема"></div>
+    <div class="seg seg-f" role="group" aria-label="Формат"></div>
+    <div class="seg"><button type="button" data-k="logo" data-v="1">Логотип</button></div>
+    <span class="grow"></span>
+    <span class="vw-add"><button type="button" class="pick" id="vw-p" data-pick=""></button>в подборку</span>
+    <button type="button" class="btn pri" id="vw-d">Скачать слайд</button>
+  </div>
   <div class="vw-meta" id="vw-meta"></div>
 </dialog>
 
 <footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Презентации» · макеты · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
 
 <script src="../buzz/assets/illustrations.js"></script>
+<script src="assets/engine.js"></script>
 <script src="assets/layouts.js"></script>
+<script src="assets/layouts-open.js"></script>
+<script src="assets/layouts-data.js"></script>
+<script src="assets/layouts-text.js"></script>
+<script src="assets/layouts-work.js"></script>
+<script src="assets/export.js"></script>
 <script src="assets/deck.js"></script>
 </body>
 </html>

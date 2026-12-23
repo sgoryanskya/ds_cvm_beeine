@@ -23,122 +23,213 @@
 <div class="wrap">
   <nav class="etabs" aria-label="Раздел «Презентации»">
     <a href="index.html" aria-current="page">Гайд</a>
-    <a href="layouts.html">Макеты <i>16</i></a>
+    <a href="layouts.html">Макеты <i data-n></i></a>
   </nav>
 
   <section class="hero">
     <div>
       <div class="eyebrow">Раздел дизайн-системы · презентации</div>
       <h1 class="display" style="margin-top:14px;font-size:clamp(36px,5.4vw,64px)">Презентации</h1>
-      <p class="lede" style="margin-top:18px">Как собрать планерку CVM: правила слайда, цвет, сетка и макеты под частые задачи. Одна мысль на слайд, главное живет в круге</p>
-      <div class="acts"><a class="btn pri" href="layouts.html">Макеты слайдов</a><span class="btn" aria-disabled="true" style="cursor:default;opacity:.55" title="Файл еще не добавлен">Шаблон_планерка.pptx, скоро</span></div>
+      <p class="lede" style="margin-top:18px"><span data-n></span> слайдов со стеклом, пять тем и четыре формата. Одна мысль на слайд, главное живет в круге, зеленый и красный только для смысла</p>
+      <div class="acts"><a class="btn pri" href="layouts.html">Выбрать слайды</a><a class="btn" href="#build">Готовые наборы</a></div>
     </div>
-    <div data-slide="kpi-one"></div>
+    <div class="sh" data-s="Д13"></div>
   </section>
 
-  <p class="note"><b>Первая версия, на проверке.</b> Шаблона планерки в репозитории пока нет. Правила с пометкой «Из шаблона» взяты с главной страницы и из токенов, «Предположение» нужно сверить с файлом. 16 макетов собраны заново как черновики, это не те 102 макета из шаблона</p>
-
   <nav class="toc" aria-label="Оглавление">
-    <a href="#rules">Правила</a><a href="#circle">Главное в круге</a><a href="#grid">Сетка</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#build">Сборка планерки</a><a href="#check">Чек-лист</a><a href="#files">Файлы</a>
+    <a href="#rules">Правила</a><a href="#glass">Стекло</a><a href="#themes">Темы</a><a href="#formats">Форматы</a><a href="#color">Цвет</a><a href="#sense">Рост и минус</a><a href="#logo">Логотип</a><a href="#charts">Графики</a><a href="#type">Сетка и шрифт</a><a href="#build">Готовые наборы</a><a href="#check">Чек-лист</a><a href="#files">Файлы</a>
   </nav>
 
   <section class="sec" id="rules">
-    <div class="sec-k"><i>01</i>Основа <span class="pill ok">Из шаблона</span></div>
+    <div class="sec-k"><i>01</i>Основа</div>
     <h2>Правила слайда</h2>
+    
     <div class="grid g4" style="margin-top:24px">
-      <div class="panel"><h3>Главное живет в круге</h3><p>Цифра или мысль, ради которой сделан слайд. Остальное рядом и спокойнее</p></div>
-      <div class="panel"><h3>До трех ярких элементов</h3><p>Если желтого больше, непонятно, куда смотреть сначала</p></div>
-      <div class="panel"><h3>Заголовок со строчной</h3><p>«конверсия выросла до 4,2%», а не «Конверсия». Аббревиатуры и имена как обычно</p></div>
-      <div class="panel"><h3>Без черных заливок</h3><p>Фон светлый, самый темный тон заливки <code>#3F4242</code>. Черным только текст</p></div>
+      <div class="panel"><h3>Главное живет в круге</h3><p>Цифра или мысль, ради которой сделан слайд. Закройте все, кроме круга: смысл должен остаться</p></div>
+      <div class="panel"><h3>До трех ярких элементов</h3><p>Желтый, цветной шар и акцентная плашка вместе. Больше трех, и непонятно, куда смотреть</p></div>
+      <div class="panel"><h3>Заголовок это вывод</h3><p>Со строчной буквы и без точки: «конверсия выросла до 4,2%», а не «Конверсия»</p></div>
+      <div class="panel"><h3>Без черных заливок</h3><p>Самый темный тон заливки <code>#3F4242</code>. Черным только текст</p></div>
+    </div>
+    <div class="two">
+      <figure><div class="sh" data-s="Г01"></div><figcaption><b>Так.</b> Одна цифра в шаре, рядом причины. Заголовок уже говорит вывод</figcaption></figure>
+      <figure class="no"><div class="sh" data-s="bad-many"></div><figcaption><b>Не так.</b> Пять желтых элементов спорят друг с другом, заголовок ничего не сообщает</figcaption></figure>
     </div>
   </section>
 
-  <section class="sec" id="circle">
-    <div class="sec-k"><i>02</i>Основа <span class="pill ok">Из шаблона</span></div>
-    <h2>Главное в круге</h2>
-    <p class="intro">Проверка простая: закройте все, кроме круга. Если смысл слайда понятен, круг выбран верно</p>
+  <section class="sec" id="glass">
+    <div class="sec-k"><i>02</i>Основа</div>
+    <h2>Стекло</h2>
+    <p class="intro">Стекло это светлая полупрозрачная плашка поверх цветного фона или шара. Оно собирает текст в группу и оставляет слайд легким</p>
     <div class="two">
-      <figure><div data-slide="kpi-three"></div><figcaption><b>Так.</b> Один желтый круг, два серых. Видно, с чего начать</figcaption></figure>
-      <figure class="no"><div id="bad"></div><figcaption><b>Не так.</b> Четыре желтых элемента спорят друг с другом, есть черная плашка, заголовок с заглавных и без вывода</figcaption></figure>
+      <figure><div class="sh" data-s="К10"></div><figcaption><b>Так.</b> Текст лежит на стекле, шары только выглядывают из-под края</figcaption></figure>
+      <figure class="no"><div class="sh" data-s="bad-glass"></div><figcaption><b>Не так.</b> Текст прямо на шарах, пять цветов сразу, читать трудно</figcaption></figure>
+    </div>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Текст на плашке</h3><p>Мелкий текст ставим на стекло, а не на шар или пятно фона. В шаре только цифра или короткая мысль</p></div>
+      <div class="panel"><h3>Один слой</h3><p>Стекло на стекле не кладем: пропадает глубина и падает контраст</p></div>
+      <div class="panel"><h3>До двух шаров для красоты</h3><p>Третий шар уже должен что-то значить: показатель, часть или вариант</p></div>
+      <div class="panel"><h3>Печать и мелкий текст</h3><p>Для печати и плотных таблиц берите светлую тему без стекла</p></div>
     </div>
   </section>
 
-  <section class="sec" id="grid">
-    <div class="sec-k"><i>03</i>Основа <span class="pill guess">Предположение</span></div>
-    <h2>Сетка и отступы</h2>
-    <p class="intro">12 колонок и скругление 1,1 см известны из шаблона. Размер слайда, поля и промежутки подобраны, чтобы макеты можно было собрать</p>
-    <div class="two">
-      <div class="gridon"><div data-slide="before-after"></div></div>
-      <div class="table-wrap" style="margin-top:0"><table>
-        <thead><tr><th>Что</th><th>Значение</th><th>Откуда</th></tr></thead>
-        <tbody>
-          <tr><td>Колонки</td><td><b>12</b></td><td>шаблон</td></tr>
-          <tr><td>Скругление плашек</td><td><b>1,1 см</b></td><td>токены</td></tr>
-          <tr><td>Слайд</td><td><b>33,87×19,05 см</b></td><td>предположение</td></tr>
-          <tr><td>Поля слева и справа</td><td><b>1,38 см</b></td><td>предположение</td></tr>
-          <tr><td>Между колонками</td><td><b>0,64 см</b></td><td>предположение</td></tr>
-        </tbody>
-      </table></div>
+  <section class="sec" id="themes">
+    <div class="sec-k"><i>03</i>Основа</div>
+    <h2>Пять тем</h2>
+    <p class="intro">Любой макет переключается в любую тему. На одну встречу берем одну основную тему и одну для обложки и разделителей</p>
+    <div class="five">
+      <figure><div class="sh" data-s="Д04" data-t="light"></div><figcaption><b>Светлая</b>Планерка, таблицы, печать</figcaption></figure>
+      <figure><div class="sh" data-s="Д04" data-t="warm"></div><figcaption><b>Стекло теплое</b>Кампании, итоги, команда</figcaption></figure>
+      <figure><div class="sh" data-s="Д04" data-t="cool"></div><figcaption><b>Стекло холодное</b>Аналитика, тесты, схемы</figcaption></figure>
+      <figure><div class="sh" data-s="Д04" data-t="dark"></div><figcaption><b>Графит</b>Большой зал, обложки, акцент в середине</figcaption></figure>
+      <figure><div class="sh" data-s="Д04" data-t="yellow"></div><figcaption><b>Желтая</b>Одна мысль или цифра, до двух слайдов на презентацию</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="formats">
+    <div class="sec-k"><i>04</i>Основа</div>
+    <h2>Четыре формата</h2>
+    <p class="intro">Слайд перестраивается под формат, а не растягивается</p>
+    <div class="fmt">
+      <figure><div class="sh" data-s="Г03" data-f="169"></div><figcaption><b>16:9</b>экран и проектор, основной</figcaption></figure>
+      <figure><div class="sh" data-s="Г03" data-f="43"></div><figcaption><b>4:3</b>печать и старые экраны</figcaption></figure>
+      <figure><div class="sh" data-s="Г03" data-f="11"></div><figcaption><b>1:1</b>чат и канал</figcaption></figure>
+      <figure><div class="sh" data-s="Г03" data-f="916"></div><figcaption><b>9:16</b>телефон</figcaption></figure>
     </div>
   </section>
 
   <section class="sec" id="color">
-    <div class="sec-k"><i>04</i>Основа <span class="pill ok">Из дизайн-системы</span></div>
-    <h2>Цвет</h2>
-    <p class="intro">Общая палитра дизайн-системы. Желтый показывает главное, все остальное белое и серое. Фиолетовый остается каналу в Buzz</p>
+    <div class="sec-k"><i>05</i>Цвет</div>
+    <h2>Основные и акцентные цвета</h2>
+    <p class="intro">Желтый всегда первый и показывает главное. Акцентные помогают различать каналы, сегменты и этапы. На одном слайде до двух акцентных, остальное серым</p>
     <div class="sw">
-      <div><i style="background:#FFFFFF"></i><b>Фон</b><code>#FFFFFF</code><span>Все слайды</span></div>
-      <div><i style="background:#FFC800"></i><b>Желтый билайн</b><code>#FFC800</code><span>Круг и одна отметка</span></div>
-      <div><i style="background:#F3F3F3"></i><b>Плашка</b><code>#F3F3F3</code><span>Пояснения, второй круг</span></div>
-      <div><i style="background:#787979"></i><b>Серый</b><code>#787979</code><span>Подписи, период, источник</span></div>
+      <div><i style="background:#FFC800"></i><b>Желтый билайн</b><code>#FFC800</code><span>Главное на слайде</span></div>
+      <div><i style="background:#2F6FED"></i><b>Синий</b><code>#2F6FED</code><span>Второй ряд или вариант</span></div>
+      <div><i style="background:#D9528F"></i><b>Розовый</b><code>#D9528F</code><span>Третий ряд</span></div>
+      <div><i style="background:#8B5CF6"></i><b>Фиолетовый</b><code>#8B5CF6</code><span>Шар, этап, сегмент</span></div>
+      <div><i style="background:#14A3B8"></i><b>Бирюзовый</b><code>#14A3B8</code><span>Шар, этап, сегмент</span></div>
       <div><i style="background:#3F4242"></i><b>Темно-серый</b><code>#3F4242</code><span>Самая темная заливка</span></div>
-      <div><i style="background:#141414"></i><b>Текст</b><code>#141414</code><span>Только текст, не заливка</span></div>
+      <div><i style="background:#C9CBCB"></i><b>Серый ряд</b><code>#C9CBCB</code><span>Прошлый период, «прочее»</span></div>
+      <div><i style="background:#F3F3F3"></i><b>Плашка</b><code>#F3F3F3</code><span>Светлая тема</span></div>
+      <div><i style="background:#141414"></i><b>Текст</b><code>#141414</code><span>Только текст</span></div>
+    </div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel"><h3>Цвет закрепляем</h3><p>Если звонки ИИ желтые, а СМС синие, так остается на всех слайдах презентации</p></div>
+      <div class="panel"><h3>Порядок один</h3><p>Желтый, синий, розовый. Дальше не добавляем цвет, а складываем остаток в серое «прочее»</p></div>
+      <div class="panel"><h3>Цвет не заменяет подпись</h3><p>Ряд подписан словом рядом с линией или в легенде: слайд поймут и в черно-белой печати</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="sense">
+    <div class="sec-k"><i>06</i>Цвет</div>
+    <h2>Зеленый и красный: рост и минус</h2>
+    <p class="intro">Эти два цвета отвечают на один вопрос: стало лучше или хуже. Не «выше или ниже». Отписки упали, это хорошо, значит зеленый</p>
+    <div class="sense">
+      <div class="g"><h3>▲ Зеленый: стало лучше</h3><ul><li>заявки +8%, выручка +12%</li><li>отписки −24%, жалобы −3: стрелка вниз, цвет зеленый</li><li>план выполнен, шаг готов, вариант выиграл тест</li></ul></div>
+      <div class="r"><h3>▼ Красный: стало хуже</h3><ul><li>звонки −18% к плану</li><li>жалобы +4: стрелка вверх, цвет красный</li><li>срок сорван, риск высокий, нужна помощь</li></ul></div>
+      <div><h3>= Серый: без изменений</h3><ul><li>разница меньше, чем обычный разброс</li><li>показатель без цели или сравнения</li><li>тест без победителя</li></ul></div>
+    </div>
+    <div class="two">
+      <figure><div class="sh" data-s="И02"></div><figcaption><b>Так.</b> Отписки снизились и показаны зеленым, жалобы выросли и показаны красным</figcaption></figure>
+      <figure class="no"><div class="sh" data-s="bad-sign"></div><figcaption><b>Не так.</b> Красным покрасили снижение отписок, хотя это хорошая новость</figcaption></figure>
+      <figure><div class="sh" data-s="Е15"></div><figcaption><b>Так.</b> Каналы различаются желтым и синим, они не хорошие и не плохие</figcaption></figure>
+      <figure class="no"><div class="sh" data-s="bad-series"></div><figcaption><b>Не так.</b> Каналы зеленые и красные: кажется, что с СМС что-то случилось</figcaption></figure>
+    </div>
+    <div class="sw">
+      <div><i style="background:#1B7A43"></i><b>Рост, текст</b><code>#1B7A43</code><span>Цифры и подписи на светлом</span></div>
+      <div><i style="background:#2E9E5B"></i><b>Рост, заливка</b><code>#2E9E5B</code><span>Столбцы и значки</span></div>
+      <div><i style="background:#E1F4E8"></i><b>Рост, фон</b><code>#E1F4E8</code><span>Плашка под изменением</span></div>
+      <div><i style="background:#C2332B"></i><b>Минус, текст</b><code>#C2332B</code><span>Цифры и подписи на светлом</span></div>
+      <div><i style="background:#E5483F"></i><b>Минус, заливка</b><code>#E5483F</code><span>Столбцы и значки</span></div>
+      <div><i style="background:#FCE6E4"></i><b>Минус, фон</b><code>#FCE6E4</code><span>Плашка под изменением</span></div>
+    </div>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Всегда со знаком</h3><p>Рядом с цветом стоит стрелка, плюс или минус либо слово. Цвета одного мало: многие не различают красный и зеленый</p></div>
+      <div class="panel"><h3>Только изменение</h3><p>Красим «+8%», а не всю плашку и не сам показатель. Большая цифра остается черной или белой</p></div>
+      <div class="panel"><h3>Есть с чем сравнить</h3><p>Рядом период или план: «+8% к прошлой неделе». Без сравнения цвет не ставим</p></div>
+      <div class="panel"><h3>Не украшение</h3><p>Зеленого шара, красной обложки и красного заголовка не бывает. На графите берем светлые тона, они уже в теме</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="logo">
+    <div class="sec-k"><i>07</i>Основа</div>
+    <h2>Логотип билайн бизнес</h2>
+    <p class="intro">По умолчанию логотипа на слайдах нет. В каталоге его включает кнопка «Логотип»</p>
+    <div class="two">
+      <figure><div class="sh" data-s="А03" data-logo="1"></div><figcaption><b>Нужен.</b> Обложка и последний слайд, если презентацию увидят за пределами отдела: партнеры, клиенты, другие команды</figcaption></figure>
+      <figure><div class="sh" data-s="Е03"></div><figcaption><b>Не нужен.</b> Внутренние слайды, планерка, рабочие материалы, картинка в чат. Место отдаем содержанию</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="charts">
+    <div class="sec-k"><i>08</i>Данные</div>
+    <h2>Графики и таблицы</h2>
+    
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Один вывод</h3><p>Цветом выделен один столбец или одна линия, о которых говорит заголовок. Остальное серое</p></div>
+      <div class="panel"><h3>Подписи вместо сетки</h3><p>Значения стоят у столбцов и на концах линий. Одна ось, двух шкал не бывает</p></div>
+      <div class="panel"><h3>До трех рядов</h3><p>Нужно больше: берите несколько мини-графиков, макеты Е30, Е31 и Е32</p></div>
+      <div class="panel"><h3>Период и источник</h3><p>Внизу каждого слайда с цифрами. Без них цифру не с чем сверить</p></div>
+    </div>
+    <div class="five">
+      <figure><div class="sh" data-s="Е05"></div><figcaption><b>Сравнить периоды</b>Е05</figcaption></figure>
+      <figure><div class="sh" data-s="Е21"></div><figcaption><b>Показать динамику</b>Е21</figcaption></figure>
+      <figure><div class="sh" data-s="Е09"></div><figcaption><b>Показать рейтинг</b>Е09</figcaption></figure>
+      <figure><div class="sh" data-s="Ж02"></div><figcaption><b>Показать доли</b>Ж02</figcaption></figure>
+      <figure><div class="sh" data-s="Ж10"></div><figcaption><b>Найти потери</b>Ж10</figcaption></figure>
     </div>
   </section>
 
   <section class="sec" id="type">
-    <div class="sec-k"><i>05</i>Основа <span class="pill guess">Предположение</span></div>
-    <h2>Шрифт</h2>
-    <p class="intro">Beeline Sans, как во всей дизайн-системе. Кегли предварительные, в пунктах для слайда 33,87×19,05 см</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Уровень</th><th>Кегль</th><th>Начертание</th><th>Где</th></tr></thead>
+    <div class="sec-k"><i>09</i>Основа</div>
+    <h2>Сетка и шрифт</h2>
+    <p class="intro">Beeline Sans, размеры в пунктах для слайда 33,87×19,05 см. Если текста мало, он крупнее, если много, уменьшается до нижней границы</p>
+    <div class="two">
+      <div class="table-wrap"><table>
+      <thead><tr><th>Уровень</th><th>Кегль</th><th>Начертание</th></tr></thead>
       <tbody>
-        <tr><td>Обложка</td><td><b>63</b></td><td>Black</td><td>обложка и разделитель</td></tr>
-        <tr><td>Цифра в круге</td><td><b>51–78</b></td><td>Bold</td><td>одна цифра или три показателя</td></tr>
-        <tr><td>Заголовок</td><td><b>32</b></td><td>Bold</td><td>до двух строк, сразу вывод</td></tr>
-        <tr><td>Текст</td><td><b>16–20</b></td><td>Regular</td><td>плашки, списки, таблицы</td></tr>
-        <tr><td>Подпись</td><td><b>от 11</b></td><td>Regular</td><td>период, источник, номер слайда</td></tr>
+        <tr><td>Обложка</td><td><b>63–102</b></td><td>Black</td></tr>
+        <tr><td>Главная цифра</td><td><b>от 45</b></td><td>Bold или Black</td></tr>
+        <tr><td>Заголовок</td><td><b>30</b></td><td>Bold</td></tr>
+        <tr><td>Текст</td><td><b>14–20</b></td><td>Regular</td></tr>
+        <tr><td>Период, источник</td><td><b>11</b></td><td>Regular</td></tr>
       </tbody>
     </table></div>
+      <div class="table-wrap"><table>
+      <thead><tr><th>Что</th><th>Значение</th></tr></thead>
+      <tbody>
+        <tr><td>Поля</td><td><b>1,38 см</b></td></tr>
+        <tr><td>Между плашками</td><td><b>0,53 см</b></td></tr>
+        <tr><td>Скругление плашек</td><td><b>до 1,1 см</b></td></tr>
+        <tr><td>Плашек в ряду</td><td><b>до четырех</b></td></tr>
+        <tr><td>Строк в заголовке</td><td><b>одна или две</b></td></tr>
+      </tbody>
+    </table></div>
+    </div>
   </section>
 
   <section class="sec" id="build">
-    <div class="sec-k"><i>06</i>Сборка <span class="pill guess">Предположение</span></div>
-    <h2>Сборка планерки</h2>
-    <p class="intro">Порядок на 40 минут, семь слайдов. Предложение для старта: поправьте под то, как встреча идет у вас</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>№</th><th>Слайд</th><th>На какой вопрос отвечает</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td><a href="layouts.html#s-cover">Обложка</a></td><td>что за встреча и какая неделя</td></tr>
-        <tr><td>2</td><td><a href="layouts.html#s-agenda">Повестка</a></td><td>о чем говорим и сколько времени</td></tr>
-        <tr><td>3</td><td><a href="layouts.html#s-kpi-three">Три показателя</a></td><td>как прошла неделя</td></tr>
-        <tr><td>4</td><td><a href="layouts.html#s-blocker">Что мешает</a></td><td>где нужна помощь</td></tr>
-        <tr><td>5</td><td><a href="layouts.html#s-test">Итог теста</a></td><td>что узнали</td></tr>
-        <tr><td>6</td><td><a href="layouts.html#s-week">План недели</a></td><td>что делаем дальше</td></tr>
-        <tr><td>7</td><td><a href="layouts.html#s-final">Решения встречи</a></td><td>кто, что и к какому дню</td></tr>
-      </tbody>
-    </table></div>
+    <div class="sec-k"><i>10</i>Сборка</div>
+    <h2>Готовые наборы</h2>
+    <p class="intro">Откройте набор, поменяйте слайды в подборке и скачайте одним файлом. Набор заменит вашу текущую подборку</p>
+    <div class="grid g3 sets" style="margin-top:24px">
+      <div class="panel"><div class="sh" data-s="А01"></div><h3>Планерка</h3><p>Обложка, повестка, показатели, график, что мешает, итог теста, неделя, решения</p><button type="button" class="btn" data-set="plan">Собрать</button></div>
+      <div class="panel"><div class="sh" data-s="А16"></div><h3>Защита кампании</h3><p>Паспорт, гипотеза, цепочка, письмо, воронка, экономика, итоги</p><button type="button" class="btn" data-set="camp">Собрать</button></div>
+      <div class="panel"><div class="sh" data-s="А04"></div><h3>Итоги теста</h3><p>Гипотеза, план теста, два письма, результат, динамика, решения</p><button type="button" class="btn" data-set="test">Собрать</button></div>
+    </div>
   </section>
 
   <section class="sec" id="check">
-    <div class="sec-k"><i>07</i>Сборка</div>
+    <div class="sec-k"><i>11</i>Сборка</div>
     <h2>Чек-лист перед встречей</h2>
+    
     <div class="check">
       <label><input type="checkbox"><span>На каждом слайде одна мысль, она в заголовке</span></label>
       <label><input type="checkbox"><span>Главное в круге, ярких элементов не больше трех</span></label>
-      <label><input type="checkbox"><span>Заголовки со строчной буквы, без точки в конце</span></label>
-      <label><input type="checkbox"><span>Черных заливок нет</span></label>
-      <label><input type="checkbox"><span>У каждой цифры есть период</span></label>
+      <label><input type="checkbox"><span>Зеленый и красный означают «лучше» и «хуже», рядом есть знак или слово</span></label>
+      <label><input type="checkbox"><span>Цвета каналов одинаковые на всех слайдах</span></label>
+      <label><input type="checkbox"><span>Мелкий текст лежит на плашке, а не на шаре</span></label>
+      <label><input type="checkbox"><span>У каждой цифры есть период и источник</span></label>
+      <label><input type="checkbox"><span>Условные тексты и цифры заменены на свои</span></label>
       <label><input type="checkbox"><span>Нет персональных данных клиентов</span></label>
       <label><input type="checkbox"><span>«билайн» и «билайн бизнес» строчными</span></label>
       <label><input type="checkbox"><span>У каждой задачи есть имя и срок</span></label>
@@ -146,21 +237,29 @@
   </section>
 
   <section class="sec" id="files">
-    <div class="sec-k"><i>08</i>Файлы</div>
-    <h2>Файлы и что осталось перенести</h2>
-    <div class="grid g3" style="margin-top:24px">
-      <div class="panel"><h3>Шаблон_планерка.pptx</h3><p>Файла пока нет. Когда появится, кнопка вверху страницы и на главной начнет его скачивать</p></div>
-      <div class="panel"><h3>102 макета</h3><p>Коды, названия и снимки возьмем из шаблона, черновики заменим или уберем</p></div>
-      <div class="panel"><h3>Токены</h3><p>Цвета и скругление лежат в <a href="../tokens/tokens.json" download>tokens.json</a>. Кегли и поля добавим после сверки</p></div>
+    <div class="sec-k"><i>12</i>Файлы</div>
+    <h2>Файлы</h2>
+    
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Слайды в PowerPoint</h3><p>Скачиваются в <a href="layouts.html">каталоге</a>: один слайд, подборка или весь раздел. Текст, графики и таблицы можно править, шары и фон это картинки</p></div>
+      <div class="panel"><h3>Шрифт</h3><p>Установите Beeline Sans на компьютер, иначе PowerPoint заменит его и строки сдвинутся</p></div>
+      <div class="panel"><h3>Токены</h3><p>Темы, акцентные и смысловые цвета лежат в <a href="../tokens/tokens.json" download>tokens.json</a></p></div>
+      <div class="panel"><h3>Шаблон планерки</h3><p>102 макета из Шаблон_планерка.pptx сюда пока не перенесены: файла в репозитории нет. Слайды каталога собраны по правилам этой страницы</p></div>
     </div>
   </section>
+
 </div>
 </main>
 
 <footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Презентации» · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
 
 <script src="../buzz/assets/illustrations.js"></script>
+<script src="assets/engine.js"></script>
 <script src="assets/layouts.js"></script>
+<script src="assets/layouts-open.js"></script>
+<script src="assets/layouts-data.js"></script>
+<script src="assets/layouts-text.js"></script>
+<script src="assets/layouts-work.js"></script>
 <script src="assets/deck.js"></script>
 </body>
 </html>
