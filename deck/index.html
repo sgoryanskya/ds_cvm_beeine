@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Презентации CVM B2B</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../email/assets/pages.css">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="../buzz/index.html">Канал в Buzz</a>
+    <a href="../email/index.html">Письма</a>
+    <a href="index.html" aria-current="page">Презентации</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <nav class="etabs" aria-label="Раздел «Презентации»">
+    <a href="index.html" aria-current="page">Гайд</a>
+    <a href="layouts.html">Макеты <i>16</i></a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Раздел дизайн-системы · презентации</div>
+      <h1 class="display" style="margin-top:14px;font-size:clamp(36px,5.4vw,64px)">Презентации</h1>
+      <p class="lede" style="margin-top:18px">Как собрать планерку CVM: правила слайда, цвет, сетка и макеты под частые задачи. Одна мысль на слайд, главное живет в круге</p>
+      <div class="acts"><a class="btn pri" href="layouts.html">Макеты слайдов</a><span class="btn" aria-disabled="true" style="cursor:default;opacity:.55" title="Файл еще не добавлен">Шаблон_планерка.pptx, скоро</span></div>
+    </div>
+    <div data-slide="kpi-one"></div>
+  </section>
+
+  <p class="note"><b>Первая версия, на проверке.</b> Шаблона планерки в репозитории пока нет. Правила с пометкой «Из шаблона» взяты с главной страницы и из токенов, «Предположение» нужно сверить с файлом. 16 макетов собраны заново как черновики, это не те 102 макета из шаблона</p>
+
+  <nav class="toc" aria-label="Оглавление">
+    <a href="#rules">Правила</a><a href="#circle">Главное в круге</a><a href="#grid">Сетка</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#build">Сборка планерки</a><a href="#check">Чек-лист</a><a href="#files">Файлы</a>
+  </nav>
+
+  <section class="sec" id="rules">
+    <div class="sec-k"><i>01</i>Основа <span class="pill ok">Из шаблона</span></div>
+    <h2>Правила слайда</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Главное живет в круге</h3><p>Цифра или мысль, ради которой сделан слайд. Остальное рядом и спокойнее</p></div>
+      <div class="panel"><h3>До трех ярких элементов</h3><p>Если желтого больше, непонятно, куда смотреть сначала</p></div>
+      <div class="panel"><h3>Заголовок со строчной</h3><p>«конверсия выросла до 4,2%», а не «Конверсия». Аббревиатуры и имена как обычно</p></div>
+      <div class="panel"><h3>Без черных заливок</h3><p>Фон светлый, самый темный тон заливки <code>#3F4242</code>. Черным только текст</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="circle">
+    <div class="sec-k"><i>02</i>Основа <span class="pill ok">Из шаблона</span></div>
+    <h2>Главное в круге</h2>
+    <p class="intro">Проверка простая: закройте все, кроме круга. Если смысл слайда понятен, круг выбран верно</p>
+    <div class="two">
+      <figure><div data-slide="kpi-three"></div><figcaption><b>Так.</b> Один желтый круг, два серых. Видно, с чего начать</figcaption></figure>
+      <figure class="no"><div id="bad"></div><figcaption><b>Не так.</b> Четыре желтых элемента спорят друг с другом, есть черная плашка, заголовок с заглавных и без вывода</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="grid">
+    <div class="sec-k"><i>03</i>Основа <span class="pill guess">Предположение</span></div>
+    <h2>Сетка и отступы</h2>
+    <p class="intro">12 колонок и скругление 1,1 см известны из шаблона. Размер слайда, поля и промежутки подобраны, чтобы макеты можно было собрать</p>
+    <div class="two">
+      <div class="gridon"><div data-slide="before-after"></div></div>
+      <div class="table-wrap" style="margin-top:0"><table>
+        <thead><tr><th>Что</th><th>Значение</th><th>Откуда</th></tr></thead>
+        <tbody>
+          <tr><td>Колонки</td><td><b>12</b></td><td>шаблон</td></tr>
+          <tr><td>Скругление плашек</td><td><b>1,1 см</b></td><td>токены</td></tr>
+          <tr><td>Слайд</td><td><b>33,87×19,05 см</b></td><td>предположение</td></tr>
+          <tr><td>Поля слева и справа</td><td><b>1,38 см</b></td><td>предположение</td></tr>
+          <tr><td>Между колонками</td><td><b>0,64 см</b></td><td>предположение</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="color">
+    <div class="sec-k"><i>04</i>Основа <span class="pill ok">Из дизайн-системы</span></div>
+    <h2>Цвет</h2>
+    <p class="intro">Общая палитра дизайн-системы. Желтый показывает главное, все остальное белое и серое. Фиолетовый остается каналу в Buzz</p>
+    <div class="sw">
+      <div><i style="background:#FFFFFF"></i><b>Фон</b><code>#FFFFFF</code><span>Все слайды</span></div>
+      <div><i style="background:#FFC800"></i><b>Желтый билайн</b><code>#FFC800</code><span>Круг и одна отметка</span></div>
+      <div><i style="background:#F3F3F3"></i><b>Плашка</b><code>#F3F3F3</code><span>Пояснения, второй круг</span></div>
+      <div><i style="background:#787979"></i><b>Серый</b><code>#787979</code><span>Подписи, период, источник</span></div>
+      <div><i style="background:#3F4242"></i><b>Темно-серый</b><code>#3F4242</code><span>Самая темная заливка</span></div>
+      <div><i style="background:#141414"></i><b>Текст</b><code>#141414</code><span>Только текст, не заливка</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="type">
+    <div class="sec-k"><i>05</i>Основа <span class="pill guess">Предположение</span></div>
+    <h2>Шрифт</h2>
+    <p class="intro">Beeline Sans, как во всей дизайн-системе. Кегли предварительные, в пунктах для слайда 33,87×19,05 см</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Уровень</th><th>Кегль</th><th>Начертание</th><th>Где</th></tr></thead>
+      <tbody>
+        <tr><td>Обложка</td><td><b>63</b></td><td>Black</td><td>обложка и разделитель</td></tr>
+        <tr><td>Цифра в круге</td><td><b>51–78</b></td><td>Bold</td><td>одна цифра или три показателя</td></tr>
+        <tr><td>Заголовок</td><td><b>32</b></td><td>Bold</td><td>до двух строк, сразу вывод</td></tr>
+        <tr><td>Текст</td><td><b>16–20</b></td><td>Regular</td><td>плашки, списки, таблицы</td></tr>
+        <tr><td>Подпись</td><td><b>от 11</b></td><td>Regular</td><td>период, источник, номер слайда</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="build">
+    <div class="sec-k"><i>06</i>Сборка <span class="pill guess">Предположение</span></div>
+    <h2>Сборка планерки</h2>
+    <p class="intro">Порядок на 40 минут, семь слайдов. Предложение для старта: поправьте под то, как встреча идет у вас</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>№</th><th>Слайд</th><th>На какой вопрос отвечает</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="layouts.html#s-cover">Обложка</a></td><td>что за встреча и какая неделя</td></tr>
+        <tr><td>2</td><td><a href="layouts.html#s-agenda">Повестка</a></td><td>о чем говорим и сколько времени</td></tr>
+        <tr><td>3</td><td><a href="layouts.html#s-kpi-three">Три показателя</a></td><td>как прошла неделя</td></tr>
+        <tr><td>4</td><td><a href="layouts.html#s-blocker">Что мешает</a></td><td>где нужна помощь</td></tr>
+        <tr><td>5</td><td><a href="layouts.html#s-test">Итог теста</a></td><td>что узнали</td></tr>
+        <tr><td>6</td><td><a href="layouts.html#s-week">План недели</a></td><td>что делаем дальше</td></tr>
+        <tr><td>7</td><td><a href="layouts.html#s-final">Решения встречи</a></td><td>кто, что и к какому дню</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="check">
+    <div class="sec-k"><i>07</i>Сборка</div>
+    <h2>Чек-лист перед встречей</h2>
+    <div class="check">
+      <label><input type="checkbox"><span>На каждом слайде одна мысль, она в заголовке</span></label>
+      <label><input type="checkbox"><span>Главное в круге, ярких элементов не больше трех</span></label>
+      <label><input type="checkbox"><span>Заголовки со строчной буквы, без точки в конце</span></label>
+      <label><input type="checkbox"><span>Черных заливок нет</span></label>
+      <label><input type="checkbox"><span>У каждой цифры есть период</span></label>
+      <label><input type="checkbox"><span>Нет персональных данных клиентов</span></label>
+      <label><input type="checkbox"><span>«билайн» и «билайн бизнес» строчными</span></label>
+      <label><input type="checkbox"><span>У каждой задачи есть имя и срок</span></label>
+    </div>
+  </section>
+
+  <section class="sec" id="files">
+    <div class="sec-k"><i>08</i>Файлы</div>
+    <h2>Файлы и что осталось перенести</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel"><h3>Шаблон_планерка.pptx</h3><p>Файла пока нет. Когда появится, кнопка вверху страницы и на главной начнет его скачивать</p></div>
+      <div class="panel"><h3>102 макета</h3><p>Коды, названия и снимки возьмем из шаблона, черновики заменим или уберем</p></div>
+      <div class="panel"><h3>Токены</h3><p>Цвета и скругление лежат в <a href="../tokens/tokens.json" download>tokens.json</a>. Кегли и поля добавим после сверки</p></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Презентации» · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
+
+<script src="../buzz/assets/illustrations.js"></script>
+<script src="assets/layouts.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

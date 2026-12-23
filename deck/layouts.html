@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Макеты слайдов</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../email/assets/pages.css">
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="../buzz/index.html">Канал в Buzz</a>
+    <a href="../email/index.html">Письма</a>
+    <a href="index.html" aria-current="page">Презентации</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <nav class="etabs" aria-label="Раздел «Презентации»">
+    <a href="index.html">Гайд</a>
+    <a href="layouts.html" aria-current="page">Макеты <i>16</i></a>
+  </nav>
+
+  <section class="intro">
+    <div class="eyebrow">Раздел «Презентации» · макеты</div>
+    <h1 class="display" style="margin-top:14px">Макеты слайдов</h1>
+    <p class="lede" style="margin-top:18px">Черновые макеты под частые слайды планерки. Собраны по правилам раздела, а не скопированы из шаблона: 102 макета из Шаблон_планерка.pptx появятся здесь, когда добавим файл</p>
+    <div class="tally" id="tally"></div>
+  </section>
+
+  <div class="ctl" role="region" aria-label="Фильтр макетов">
+    <div class="seg" role="group" aria-label="Тип слайда" id="seg-c"></div>
+    <span class="grow"></span>
+    <div class="seg"><button type="button" data-grid aria-pressed="false">Сетка 12 колонок</button></div>
+  </div>
+
+  <div class="tiles dk-t" id="lay" style="margin-top:24px"></div>
+
+  <section class="legend" aria-labelledby="lg-h">
+    <h2 id="lg-h">Как пользоваться макетами</h2>
+    <p>Нажмите на макет, чтобы открыть его крупно и прочитать, когда он подходит. Стрелки на клавиатуре листают макеты</p>
+    <p>Тексты, имена и цифры условные. Новый макет это запись в файле <code>deck/assets/layouts.js</code></p>
+  </section>
+</div>
+</main>
+
+<dialog class="vw" id="vw" aria-labelledby="vw-t">
+  <div class="vw-top"><div class="vw-ti"><div class="vw-k" id="vw-k"></div><h2 id="vw-t"></h2></div>
+    <div class="seg"><button type="button" data-grid aria-pressed="false">Сетка</button></div>
+    <div class="vw-nav"><button class="btn" type="button" data-nav="-1" aria-label="Предыдущий">←</button><button class="btn" type="button" data-nav="1" aria-label="Следующий">→</button><button class="btn" type="button" data-close>Закрыть</button></div></div>
+  <div class="vw-stage" id="vw-stage"></div>
+  <div class="vw-meta" id="vw-meta"></div>
+</dialog>
+
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Презентации» · макеты · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
+
+<script src="../buzz/assets/illustrations.js"></script>
+<script src="assets/layouts.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>
