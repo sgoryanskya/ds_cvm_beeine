@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тексты email и СМС</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+  .cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+  @media (max-width:900px){.cw{grid-template-columns:minmax(0,1fr)}}
+  .cw .panel{padding:20px}
+  .fl{display:block;margin-top:14px}
+  .fl:first-child{margin-top:0}
+  .fl span{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+  .fl span i{font-style:normal;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
+  .fl span i.over{color:var(--warn)}
+  .fl textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:46px}
+  .cw-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .res h2{font-size:20px}
+  .res ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .res li{border-left:3px solid var(--warn);background:var(--surface-2);border-radius:0 12px 12px 0;padding:10px 12px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+  .res li.error{border-color:#C62828}
+  .res li b{display:block;font-size:13px;color:var(--sub)}
+  .res li q{quotes:none;display:block;color:var(--sub);font-size:14px;margin-top:2px}
+  .smsn{font-size:15px;color:var(--sub);margin-top:10px}
+  .rules{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+  .rules li{display:grid;grid-template-columns:minmax(0,1fr) 200px 130px;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .rules li span{color:var(--mut);font-size:14px}
+  @media (max-width:640px){.rules li{grid-template-columns:minmax(0,1fr) auto}.rules li b{grid-column:1/-1}}
+  .rules b{font-weight:500}
+  .sec .intro{padding:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="../buzz/index.html">Канал в Buzz</a>
+    <a href="index.html" aria-current="page">Письма</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <nav class="etabs" aria-label="Раздел «Письма»">
+    <a href="index.html">Гайд</a>
+    <a href="copy.html" aria-current="page">Тексты</a>
+    <a href="catalog.html">Компоненты <i>169</i></a>
+    <a href="layouts.html">Макеты <i>20</i></a>
+    <a href="market.html">Рынок</a>
+  </nav>
+
+  <section class="intro">
+    <h1 class="display">Тексты email и СМС</h1>
+    <p class="lede" style="margin-top:18px">Вставьте текст рассылки: страница найдёт «е» вместо «ё», точки в конце, неверное написание билайн бизнеса, длинные темы и лишние части СМС. Текст никуда не отправляется</p>
+  </section>
+
+  <div class="seg" role="group" aria-label="Канал" id="ch"><button type="button" data-v="email">Email</button><button type="button" data-v="sms">СМС</button></div>
+
+  <div class="cw">
+    <form class="panel" id="form" onsubmit="return false">
+      <div id="f-email"></div>
+      <div id="f-sms" hidden></div>
+      <div class="cw-a"><button type="button" class="btn pri" id="fix">Исправить «ё», точки и регистр</button><button type="button" class="btn" id="copy">Скопировать</button><button type="button" class="btn ghost" id="clear">Очистить</button></div>
+    </form>
+    <section class="panel res" aria-live="polite"><h2 id="sum"></h2><p class="smsn" id="smsn" hidden></p><ul id="out"></ul></section>
+  </div>
+
+  <section class="sec" style="margin-top:56px">
+    <h2>Как склонять билайн бизнес</h2>
+    <p class="intro">Меняется второе слово, оба всегда с маленькой буквы: тариф билайн бизнеса, подключиться к билайн бизнесу, вместе с билайн бизнесом, в билайн бизнесе</p>
+  </section>
+
+  <section class="sec">
+    <h2>Агент-копирайтер</h2>
+    <p class="intro">Пишет темы, прехедеры, письма и СМС под гипотезу и сам проверяет их по этим же правилам. Откройте папку дизайн-системы в Claude Code, наберите <code>/b2b-copywriter</code> и опишите продукт, сегмент, цель, цену со сроком и ссылку. Чего агент не знает, он отметит как <code>[уточнить: …]</code></p>
+  </section>
+
+  <section class="sec">
+    <h2>Что проверяем</h2>
+    <p class="intro">Ошибки исправляем до отправки, остальное смотрим глазами. Замечания по закону это подсказки, решают юристы</p>
+    <ul class="rules" id="rules"></ul>
+  </section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Письма» · тексты · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a></div></footer>
+<script src="assets/copy-yo.js"></script>
+<script src="assets/copy-rules.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>
