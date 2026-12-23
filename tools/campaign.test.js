@@ -71,3 +71,28 @@ test('команды new и result; учебные данные в копилк�
   assert.strictEqual(p.status, 2); assert.match(p.stderr, /учебные/); assert.match(p.stdout, /Победитель: B/);
   fs.rmSync(d, { recursive: true });
 });
+test('контрольная группа без письма: план, проверка, итоги от распределённых', () => {
+  const c = load();
+  c.variants[0] = { v: 'A', role: 'control', holdout: true, share: 1 }; c.variants[1].share = 9;
+  Object.assign(c.test, { element: 'program', metric: 'conversion', baseline: 0.02, mde_rel: 0.5, base: 30000 }); c.hypothesis.metric = 'conversion';
+  assert.deepStrictEqual(rules(c), []);
+  const p = C.plan(c); assert.strictEqual(p.design, 'holdout'); assert.deepStrictEqual(p.groups, { A: 3000, B: 27000 });
+  const b = { assigned: 27000, sent: 27000, delivered: 26000, converted: 810, unsub: 20, complaints: 0 };
+  assert.strictEqual(C.result(c, vars({ assigned: 3000, converted: 60 }, b)).winner, 'B');
+  c.test.metric = c.hypothesis.metric = 'ctr'; assert.ok(rules(c).includes('тест'));
+});
+test('неравные группы требуют больше людей всего, а контроля меньше', () => {
+  const a = S.sampleSize({ p: 0.1, lift: 0.2 }), b = S.sampleSize({ p: 0.1, lift: 0.2, ratio: 9 });
+  assert.ok(b < a && b * 10 > a * 2);
+});
+test('метрика, которая должна падать', () => {
+  const c = load(); Object.assign(c.test, { metric: 'support', baseline: 0.05, mde_rel: -0.3 });
+  assert.strictEqual(C.plan(c).enough, true);
+  const v = (x, s) => ({ ...r(12000, 300), support: s });
+  assert.strictEqual(C.result(c, vars(v(0, 600), v(0, 420))).winner, 'B');
+  assert.strictEqual(C.result(c, vars(v(0, 420), v(0, 600))).rows[0].verdict, 'lose');
+});
+test('ловит ссылки на несуществующие записи базы знаний', () => {
+  const c = load(); c.hypothesis.evidence = ['F-999']; c.hypothesis.id = 'H-999';
+  assert.strictEqual(rules(c).filter((x) => x === 'гипотеза').length, 2);
+});

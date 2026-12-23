@@ -12,6 +12,7 @@
 const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process');
 const S = require('./lib/stats'), L = require('./lib/letters');
 const ROOT = path.join(__dirname, '..');
+const KB = path.join(ROOT, 'email', 'knowledge');
 const LEARN = path.join(ROOT, 'campaigns', 'learnings.json');
 
 const read = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { throw new Error(`${path.relative(process.cwd(), p)}: ${e.message}`); } };
@@ -26,16 +27,22 @@ const METRIC = {
   cto: { name: 'клики от открывших (CTOR)', num: 'clicked', den: 'opened' },
   conversion: { name: 'заявки от доставленных', num: 'converted', den: 'delivered' },
   reply: { name: 'ответы от доставленных', num: 'replied', den: 'delivered' },
+  retention: { name: 'удержание через 90 дней', num: 'retained', den: 'delivered' },
+  support: { name: 'обращения в поддержку', num: 'support', den: 'delivered', lower: true },
+  unsub: { name: 'отписки', num: 'unsub', den: 'delivered', lower: true },
 };
-const ELEMENT = { subject: 'тема', preheader: 'прехедер', envelope: 'тема и прехедер', sender: 'имя отправителя', cta: 'кнопка и призыв', content: 'содержание', offer: 'оффер', layout: 'структура и дизайн', timing: 'время отправки', concept: 'концепция письма целиком', none: 'без теста' };
+const ELEMENT = { subject: 'тема', preheader: 'прехедер', envelope: 'тема и прехедер', sender: 'имя отправителя', cta: 'кнопка и призыв', content: 'содержание', offer: 'оффер', layout: 'структура и дизайн', timing: 'время отправки', program: 'письмо или цепочка против отсутствия письма', concept: 'концепция письма целиком', none: 'без теста' };
 
 function load(dir) {
   const c = read(path.join(dir, 'campaign.json'));
   ['brief', 'hypothesis', 'test', 'variants', 'launch'].forEach((k) => { if (!c[k]) throw new Error(`campaign.json: нет раздела ${k}`); });
   if (!Array.isArray(c.variants) || !c.variants.length) throw new Error('campaign.json: нет вариантов');
-  c.variants.forEach((v) => { v.data = read(path.join(dir, v.letter)); });
+  c.variants.forEach((v) => { if (!v.holdout) v.data = read(path.join(dir, v.letter)); });
   return c;
 }
+// варианты с письмом: контрольная группа (holdout) ничего не получает
+const mailed = (c) => c.variants.filter((v) => !v.holdout);
+const kb = (f) => { const p = path.join(KB, f + '.json'); return has(p) ? read(p) : null; };
 const control = (c) => c.variants.find((v) => v.role === 'control') || c.variants[0];
 
 // ---------- план теста ----------
@@ -49,22 +56,34 @@ function plan(c) {
     return out;
   }
   if (!METRIC[t.metric]) throw new Error(`test.metric: нет метрики «${t.metric}», есть ${Object.keys(METRIC).join(', ')}`);
-  ['base', 'baseline', 'mde_rel'].forEach((f) => { if (!(t[f] > 0)) throw new Error(`test.${f}: нужно число больше нуля`); });
+  if (METRIC[t.metric].lower && t.mde_rel > 0) throw new Error(`test.mde_rel: метрика «${METRIC[t.metric].name}» должна падать, поставьте отрицательное число`);
+  ['base', 'baseline', 'mde_rel'].forEach((f) => { if (!(f === 'mde_rel' && METRIC[t.metric].lower ? t[f] < 0 : t[f] > 0)) throw new Error(`test.${f}: нужно число больше нуля`); });
   const alpha = t.alpha || 0.05, power = t.power || 0.8, comparisons = k - 1;
   const de = S.deff(t.contacts_per_company, t.icc);
   // для CTOR знаменатель это открывшие, поэтому группы пересчитываем через открываемость
   const reach = t.metric === 'cto' ? t.open_rate : 1;
   if (!reach) throw new Error('test.open_rate: для метрики cto нужна открываемость');
   const arg = { p: t.baseline, alpha, power, comparisons, de };
+  // группы могут быть неравными: при контрольной группе 10% решает её размер
+  const share = c.variants.map((v) => v.share || 1), total = share.reduce((a, b) => a + b, 0);
+  const equal = share.every((x) => x === share[0]), ci = c.variants.indexOf(control(c));
+  if (!equal && k > 2) throw new Error('variants.share: неравные группы считаем только для двух вариантов');
+  if (!equal) arg.ratio = share[1 - ci] / share[ci];
   const need = Math.ceil(S.sampleSize({ ...arg, lift: t.mde_rel }) / reach);
-  const can = Math.floor(t.base / k);
-  const seen = S.mde({ ...arg, n: Math.floor(can * reach) });
+  const can = Math.floor(t.base * share[ci] / total);
+  // для метрик, которые должны падать, наименьший эффект ищем только среди приростов, поэтому его не показываем
+  const seen = METRIC[t.metric].lower ? undefined : S.mde({ ...arg, n: Math.floor(can * reach) });
+  out.groups = Object.fromEntries(c.variants.map((v, i) => [v.v, Math.floor(t.base * share[i] / total)]));
+  const holdout = c.variants.some((v) => v.holdout);
   Object.assign(out, { alpha, power, design_effect: +de.toFixed(3), base: t.base, baseline: t.baseline, target_lift: t.mde_rel, need_per_variant: need, available_per_variant: can, detectable_lift: seen == null ? null : +seen.toFixed(4) });
   if (need <= can) {
     out.enough = true;
     // победителя досылаем остальным, если в тест хватает заметно меньше базы
-    if (need * k <= t.base * 0.6 && t.rollout !== false) {
-      out.design = 'test-rollout'; out.per_variant = need; out.rest = t.base - need * k;
+    if (holdout || !equal) {
+      out.design = holdout ? 'holdout' : 'split'; out.per_variant = can; out.rest = 0;
+      out.title = holdout ? `Контрольная группа без письма: ${nf(can)}, остальные ${nf(t.base - can)} получают письмо` : `Тест на всей базе с неравными группами, контроль ${nf(can)}`;
+    } else if (need * k <= t.base * 0.6 && t.rollout !== false) {
+      out.design = 'test-rollout'; out.per_variant = need; out.rest = t.base - need * k; c.variants.forEach((v) => { out.groups[v.v] = need; });
       out.title = `Тест на части базы: по ${nf(need)} на вариант, победитель уходит остальным ${nf(out.rest)}`;
     } else {
       out.design = 'split'; out.per_variant = can; out.rest = t.base - can * k;
@@ -73,10 +92,11 @@ function plan(c) {
   } else {
     out.enough = false; out.design = 'directional'; out.per_variant = can; out.rest = t.base - can * k;
     out.sends_needed = Math.ceil(need / can);
-    out.title = `База мала для надёжного вывода: по ${nf(can)} на вариант при нужных ${nf(need)}`;
-    out.notes.push(seen == null ? 'На такой базе не виден ни один реальный прирост: тест не даст ответа' : `На этой базе виден только прирост от ${pct(seen, 0)}, меньший результат может быть случайным`);
-    out.notes.push(`Чтобы проверить прирост ${pct(t.mde_rel, 0)}, повторите одну и ту же проверку в ${out.sends_needed} рассылках и сложите результаты`);
-    if (t.element !== 'concept') out.notes.push('Или сравните более разные письма: element «concept», два разных подхода вместо одной детали');
+    out.title = `База мала для надёжного вывода: ${holdout ? 'в контроле' : 'на вариант'} ${nf(can)} при нужных ${nf(need)}`;
+    if (holdout) out.notes.push('Увеличьте долю контрольной группы или копите данные дольше');
+    if (seen !== undefined) out.notes.push(seen == null ? 'На такой базе не виден ни один реальный прирост: тест не даст ответа' : `На этой базе виден только прирост от ${pct(seen, 0)}, меньший результат может быть случайным`);
+    out.notes.push(`Чтобы проверить изменение на ${pct(Math.abs(t.mde_rel), 0)}, повторите одну и ту же проверку в ${out.sends_needed} рассылках и сложите результаты`);
+    if (t.element !== 'concept' && !holdout) out.notes.push('Или сравните более разные письма: element «concept», два разных подхода вместо одной детали');
     if (k > 2) out.notes.push(`Уберите лишние варианты: при двух вместо ${k} на каждый придётся ${nf(t.base / 2)} получателей`);
   }
   if (t.metric === 'open') out.notes.push('Открываемость завышают Apple Mail и почтовые прокси, поэтому победителя подтверждаем кликами');
@@ -115,16 +135,24 @@ function check(c, copy) {
   // гипотеза и бриф
   ['because', 'change', 'expect', 'metric'].forEach((k) => { if (!h[k]) err('гипотеза', `Не заполнено поле ${k}`, 'hypothesis'); });
   if (!(h.evidence || []).length) warn('гипотеза', 'Нет ссылок на базу знаний (evidence): гипотеза держится на мнении', 'hypothesis');
+  const HY = kb('hypotheses'), FA = kb('facts');
+  const src = HY && h.id && HY.find((x) => x.id === h.id);
+  if (HY && h.id && !src) err('гипотеза', `В базе знаний нет гипотезы ${h.id}`, 'hypothesis');
+  if (FA) (h.evidence || []).filter((id) => /^F-/.test(id) && !FA.some((f) => f.id === id)).forEach((id) => err('гипотеза', `В базе знаний нет факта ${id}`, 'hypothesis'));
+  if (src && src.risk) warn('гипотеза', `Риск из базы знаний: ${src.risk}`, 'hypothesis');
   if (h.metric && c.test.metric && h.metric !== c.test.metric) err('гипотеза', `Метрика гипотезы ${h.metric}, а тест считает ${c.test.metric}`, 'test');
   ['goal', 'segment', 'offer', 'landing'].forEach((k) => { if (!c.brief[k]) err('бриф', `Не заполнено поле ${k}`, 'brief'); });
   facts.filter((f) => !f.confirmed).forEach((f) => blockers.push(`Подтвердить факт: ${f.text}`));
 
   // чистота теста: варианты отличаются только тем, что проверяем
-  const A = control(c), el = c.test.element;
-  if (!(el in ALLOWED) && el !== 'none') err('тест', `Неизвестный element «${el}»`, 'test');
+  const hold = c.variants.some((v) => v.holdout), A = control(c), el = c.test.element;
+  if (hold && (c.variants.length !== 2 || !A.holdout)) err('тест', 'Контрольная группа без письма: нужно ровно два варианта, контролем стоит holdout', 'variants');
+  if (hold !== (el === 'program')) err('тест', 'element «program» и вариант с holdout ставят вместе', 'test');
+  if (hold && !['conversion', 'retention', 'support'].includes(c.test.metric)) err('тест', 'Контрольная группа писем не получает, поэтому сравнивать можно только conversion, retention или support', 'test');
+  if (!(el in ALLOWED) && !['none', 'program'].includes(el)) err('тест', `Неизвестный element «${el}»`, 'test');
   if (c.variants.length > 1 && el === 'none') err('тест', 'Вариантов несколько, а element «none»', 'test');
   if (new Set(c.variants.map((v) => v.v)).size !== c.variants.length) err('тест', 'Буквы вариантов повторяются', 'variants');
-  c.variants.filter((v) => v !== A).forEach((v) => {
+  if (!hold) c.variants.filter((v) => v !== A).forEach((v) => {
     const d = diff(A.data, v.data), ok = ALLOWED[el];
     if (el in ALLOWED && ok) {
       const extra = d.filter((x) => !ok.includes(x));
@@ -137,7 +165,7 @@ function check(c, copy) {
   const known = facts.map((f) => plainText(f.text)).concat(c.brief.landing || '');
   const knownNums = new Set(known.flatMap(digits).map((x) => x.replace(',', '.')));
   const seen = new Set();
-  c.variants.forEach((v) => {
+  mailed(c).forEach((v) => {
     const l = v.data, items = [{ field: 'subject', text: l.subject || '', where: `${v.v} · тема` }, { field: 'preheader', text: l.preheader || '', where: `${v.v} · прехедер` }];
     if (!l.subject) err('письмо', 'Нет темы', v.v);
     if (!l.preheader) err('письмо', 'Нет прехедера', v.v);
@@ -186,7 +214,7 @@ function build(c, dir) {
   const tool = path.join(ROOT, 'tools', 'email-build.js');
   if (!has(tool)) throw new Error('нет tools/email-build.js');
   const out = {};
-  c.variants.forEach((v) => {
+  mailed(c).forEach((v) => {
     const to = path.join(dir, 'out', v.v);
     fs.mkdirSync(to, { recursive: true });
     // старый отчёт убираем, чтобы не принять его за результат этой сборки
@@ -204,7 +232,7 @@ function handoff(c, dir, pl, ch) {
   const N = c.launch, h = c.hypothesis, t = c.test;
   const blockers = ch.blockers.slice();
   if (!ch.ok) blockers.unshift(`Исправить ошибки проверки: ${ch.errors.length}`);
-  const parts = c.variants.map((v) => {
+  const parts = mailed(c).map((v) => {
     const at = path.join(dir, 'out', v.v);
     const rep = has(path.join(at, 'report.json')) ? read(path.join(at, 'report.json')) : null;
     const pas = has(path.join(at, 'passport.json')) ? read(path.join(at, 'passport.json')) : null;
@@ -229,18 +257,18 @@ function handoff(c, dir, pl, ch) {
   H('Тест');
   P(pl.title);
   if (pl.design !== 'none') {
-    TB(['Параметр', 'Значение'], [['Проверяем', ELEMENT[t.element]], ['Главная метрика', METRIC[t.metric].name], ['Сейчас', pct(t.baseline)], ['Ищем прирост от', pct(t.mde_rel, 0)], ['Нужно на вариант', nf(pl.need_per_variant)], ['Есть на вариант', nf(pl.available_per_variant)], ['Отправляем на вариант', nf(pl.per_variant)], ['Уровень значимости и мощность', `${pct(pl.alpha, 0)} и ${pct(pl.power, 0)}`]]);
+    TB(['Параметр', 'Значение'], [['Проверяем', ELEMENT[t.element]], ['Главная метрика', METRIC[t.metric].name], ['Сейчас', pct(t.baseline)], ['Ищем изменение от', pct(t.mde_rel, 0).replace('-', '−')], [pl.design === 'holdout' ? 'Нужно в контроле' : 'Нужно на вариант', nf(pl.need_per_variant)], ...c.variants.map((v) => [v.holdout ? `${v.v}, письмо не получает` : `Вариант ${v.v}, адресов`, nf(pl.groups[v.v])]), ['Уровень значимости и мощность', `${pct(pl.alpha, 0)} и ${pct(pl.power, 0)}`]]);
     U([pl.unit === 'company' ? 'Делим случайно по компаниям (ИНН): все контакты одной компании получают один вариант' : 'Делим случайно по контактам',
       t.element === 'timing' ? 'Варианты отправляем в разное время, указанное в плане' : 'Все варианты отправляем одновременно',
-      `Итоги смотрим через ${t.days || 5} рабочих дней, раньше победителя не выбираем`,
+      `Итоги смотрим через ${t.days || 7} дней, раньше победителя не выбираем`,
       ...(pl.design === 'test-rollout' ? [`Остальным ${nf(pl.rest)} отправляем победителя, при ничьей контроль`] : []), ...pl.notes]);
   }
   H('Когда остановить');
-  U(N.stop || ['жалобы на спам выше 0,3% от доставленных', 'жёсткие отказы доставки выше 2%', 'ссылка, отписка или форма заявки не работают']);
+  U(N.stop || ['жалобы на спам выше 0,3% от доставленных', 'несуществующих адресов больше 5%', 'ссылка, отписка или форма заявки не работают']);
   H('Перед отправкой');
   U(['архив загружен, картинки на месте', 'тема и прехедер скопированы из таблицы выше', 'переменные ${Номер_кампании} и ${Подмеханика} заполнены, у вариантов разная подмеханика', 'тестовое письмо открыто в Outlook, Gmail, Яндекс Почте и Mail.ru, в светлой и тёмной теме и на телефоне', 'кнопка ведёт на нужную страницу, UTM видны в адресе', 'отписка работает', 'сегмент проверен на исключения и частоту писем']);
   H('Что вернуть после рассылки');
-  P('Заполните results.json в папке кампании: по каждому варианту sent, delivered, opened, clicked, converted, unsub, complaints. Агент посчитает итог командой `node tools/campaign.js result`');
+  P('Заполните results.json в папке кампании: по каждому варианту sent, delivered, opened, clicked, converted, unsub, complaints. Для контрольной группы без письма нужны assigned и converted, для остальных тоже добавьте assigned. Агент посчитает итог командой `node tools/campaign.js result`');
   if (ch.warnings.length) { H('Замечания проверки'); U([...new Set(ch.warnings.map((w) => `${w.where}: ${w.message}`))]); }
 
   const cell = (x) => String(x == null ? '' : x).replace(/\|/g, '\\|').replace(/\n/g, ' ');
@@ -256,37 +284,39 @@ body{font:16px/1.5 Arial,sans-serif;color:#141414;background:#F3F3F3;margin:0;pa
 
 // ---------- итоги ----------
 function result(c, res) {
-  const t = c.test, A = control(c), V = c.variants, X = METRIC[t.metric];
+  const t = c.test, A = control(c), V = c.variants, hold = V.some((v) => v.holdout);
+  // с контрольной группой считаем от всех, кого распределили, а не от доставленных: у неё доставок нет
+  const X = METRIC[t.metric] && { ...METRIC[t.metric], ...(hold ? { den: 'assigned' } : {}) };
   if (!X || V.length < 2) throw new Error('в кампании нет теста, сравнивать нечего');
   const row = (v) => { const r = res.variants && res.variants[v.v]; if (!r) throw new Error(`results.json: нет варианта ${v.v}`); return r; };
   V.forEach((v) => {
     const r = row(v), where = `results.json, вариант ${v.v}`;
-    ['sent', 'delivered', X.num, X.den].forEach((f) => { if (!Number.isInteger(r[f]) || r[f] < 0) throw new Error(`${where}: поле ${f} должно быть целым числом`); });
-    if (r.delivered > r.sent || r[X.num] > r[X.den] || !r[X.den]) throw new Error(`${where}: числа не сходятся, проверьте ${X.num} и ${X.den}`);
+    (v.holdout ? [X.num, X.den] : ['sent', 'delivered', X.num, X.den]).forEach((f) => { if (!Number.isInteger(r[f]) || r[f] < 0) throw new Error(`${where}: поле ${f} должно быть целым числом`); });
+    if ((!v.holdout && (r.delivered > r.sent || !r.delivered)) || r[X.num] > r[X.den] || !r[X.den]) throw new Error(`${where}: числа не сходятся, проверьте ${X.num} и ${X.den}`);
   });
   const de = S.deff(t.contacts_per_company, t.icc), alpha = t.alpha || 0.05, a = row(A);
-  const split = S.srm(V.map((v) => row(v).sent), V.map((v) => v.share || 1));
-  const stop = [], rows = [];
+  const split = S.srm(V.map((v) => row(v)[hold ? 'assigned' : 'sent']), V.map((v) => v.share || 1));
+  const stop = [], warn = [], rows = [];
   if (split.p < 0.001) stop.push('Деление на группы не совпало с планом: результату верить нельзя, проверьте, как отбирали получателей');
-  V.forEach((v) => { const r = row(v), q = (r.complaints || 0) / r.delivered; if (q > 0.003) stop.push(`Вариант ${v.v}: жалобы ${pct(q, 2)}, выше порога 0,3%`); });
+  V.forEach((v) => { if (v.holdout) return; const r = row(v), q = (r.complaints || 0) / r.delivered; if (q >= 0.003) stop.push(`Вариант ${v.v}: жалобы ${pct(q, 2)}, порог 0,3%`); else if (q > 0.001) warn.push(`Вариант ${v.v}: жалобы ${pct(q, 2)}, выше 0,1%. Не расширяйте рассылку, проверьте согласия и сегмент`); });
   V.filter((v) => v !== A).forEach((v) => {
     const r = row(v), m = S.compare({ x1: a[X.num], n1: a[X.den], x2: r[X.num], n2: r[X.den], alpha, comparisons: V.length - 1, de });
     const few = Math.min(a[X.num], r[X.num], a[X.den] - a[X.num], r[X.den] - r[X.num]) < 10;
-    const g = r.unsub != null && a.unsub != null && r.unsub + a.unsub >= 10 ? S.compare({ x1: a.unsub, n1: a.delivered, x2: r.unsub, n2: r.delivered, de }) : null;
+    const g = !hold && t.metric !== 'unsub' && r.unsub != null && a.unsub != null && r.unsub + a.unsub >= 10 ? S.compare({ x1: a.unsub, n1: a.delivered, x2: r.unsub, n2: r.delivered, de }) : null;
     const guard = !!(g && g.diff > 0 && g.worse < 0.05);
     const sig = m.p < alpha / (V.length - 1) && !few;
-    const verdict = split.p < 0.001 ? 'invalid' : !sig ? 'inconclusive' : m.diff < 0 ? 'lose' : guard ? 'guard' : 'win';
+    const verdict = split.p < 0.001 ? 'invalid' : !sig ? 'inconclusive' : (X.lower ? m.diff > 0 : m.diff < 0) ? 'lose' : guard ? 'guard' : 'win';
     rows.push({ v: v.v, ...m, few, guard, verdict });
   });
-  const wins = rows.filter((r) => r.verdict === 'win').sort((x, y) => y.diff - x.diff);
-  return { metric: t.metric, control: A.v, rate: a[X.num] / a[X.den], srm_p: split.p, stop, rows, winner: split.p < 0.001 || stop.length ? null : wins.length ? wins[0].v : null };
+  const wins = rows.filter((r) => r.verdict === 'win').sort((x, y) => (X.lower ? x.diff - y.diff : y.diff - x.diff));
+  return { metric: t.metric, control: A.v, rate: a[X.num] / a[X.den], srm_p: split.p, stop, warn, rows, winner: split.p < 0.001 || stop.length ? null : wins.length ? wins[0].v : null };
 }
 const VERDICT = { win: 'лучше контроля', lose: 'хуже контроля', inconclusive: 'разница не доказана', guard: 'метрика выросла, но выросли и отписки', invalid: 'тест недействителен' };
 function resultMd(c, r) {
   const o = [`# Итоги: ${c.n} · ${c.name}`, '', `Метрика: ${METRIC[r.metric].name}. Контроль ${r.control}: ${pct(r.rate, 2)}`, '', '| Вариант | Результат | Разница | 95% интервал | p | Вывод |', '|---|---|---|---|---|---|'];
   r.rows.forEach((x) => o.push(`| ${x.v} | ${pct(x.p2, 2)} | ${pp(x.diff)} | от ${pp(x.ci[0])} до ${pp(x.ci[1])} | ${x.p < 0.001 ? '<0,001' : x.p.toFixed(3).replace('.', ',')} | ${VERDICT[x.verdict]}${x.few ? ', мало событий' : ''} |`));
   o.push('', r.winner ? `**Победитель: ${r.winner}**` : r.rows.every((x) => x.verdict === 'inconclusive') ? '**Победителя нет.** Это не значит, что варианты одинаковы: данных не хватило, чтобы увидеть разницу' : '**Победителя нет, оставляем контроль**', '');
-  r.stop.forEach((s) => o.push(`- ${s}`));
+  r.stop.concat(r.warn).forEach((s) => o.push(`- ${s}`));
   return o.join('\n').replace('95% интервал', `${pct(1 - (c.test.alpha || 0.05), 0)} интервал`) + '\n';
 }
 
@@ -300,7 +330,7 @@ function scaffold(dir, n, name) {
     n, name, product: '',
     brief: { goal: '', stage: '', segment: '', role: '', pain: '', offer: '', landing: '', facts: [{ text: '', source: '', confirmed: false }] },
     hypothesis: { id: '', because: '', change: '', expect: '', metric: 'ctr', evidence: [] },
-    test: { element: 'subject', metric: 'ctr', unit: 'company', base: 0, contacts_per_company: 1, baseline: 0, mde_rel: 0.3, alpha: 0.05, power: 0.8, days: 5 },
+    test: { element: 'subject', metric: 'ctr', unit: 'company', base: 0, contacts_per_company: 1, baseline: 0, mde_rel: 0.3, alpha: 0.05, power: 0.8, days: 7 },
     variants: [{ v: 'A', role: 'control', letter: 'letters/A.json', share: 1 }, { v: 'B', letter: 'letters/B.json', share: 1 }],
     launch: { segment_rule: '', exclusions: [], send_at: '', from_name: '', reply_to: '', owner: '', consent: false, test_send: false },
   });

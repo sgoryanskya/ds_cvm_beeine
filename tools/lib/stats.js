@@ -30,19 +30,20 @@ function cdf(x) {
 // во сколько раз растёт выборка из-за нескольких контактов в компании
 const deff = (perCompany, icc) => 1 + (Math.max(1, perCompany || 1) - 1) * (icc == null ? 0.05 : icc);
 
-// получателей на вариант, чтобы заметить относительный прирост lift от базовой доли p
-function sampleSize({ p, lift, alpha = 0.05, power = 0.8, comparisons = 1, de = 1 }) {
+// получателей в группе контроля, чтобы заметить относительный прирост lift от базовой доли p
+// ratio: во сколько раз другая группа больше контроля (контрольная группа 10% даёт ratio 9)
+function sampleSize({ p, lift, alpha = 0.05, power = 0.8, comparisons = 1, de = 1, ratio = 1 }) {
   const q = p * (1 + lift);
   if (!(p > 0 && p < 1 && q > 0 && q < 1) || lift === 0) throw new RangeError('базовая доля и доля с приростом должны быть от 0 до 1');
-  const za = zq(1 - alpha / comparisons / 2), zb = zq(power), m = (p + q) / 2;
-  const s = za * Math.sqrt(2 * m * (1 - m)) + zb * Math.sqrt(p * (1 - p) + q * (1 - q));
+  const za = zq(1 - alpha / comparisons / 2), zb = zq(power), m = (p + ratio * q) / (1 + ratio);
+  const s = za * Math.sqrt((1 + 1 / ratio) * m * (1 - m)) + zb * Math.sqrt(p * (1 - p) + q * (1 - q) / ratio);
   return Math.ceil(de * s * s / ((q - p) * (q - p)));
 }
 
 // наименьший относительный прирост, который заметен на n получателях; null, если такого нет
-function mde({ p, n, alpha = 0.05, power = 0.8, comparisons = 1, de = 1 }) {
+function mde({ p, n, alpha = 0.05, power = 0.8, comparisons = 1, de = 1, ratio = 1 }) {
   let lo = 1e-4, hi = (1 - p) / p * 0.999;
-  const need = (lift) => sampleSize({ p, lift, alpha, power, comparisons, de });
+  const need = (lift) => sampleSize({ p, lift, alpha, power, comparisons, de, ratio });
   if (need(hi) > n) return null;
   for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (need(m) > n) lo = m; else hi = m; }
   return hi;
