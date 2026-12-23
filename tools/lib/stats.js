@@ -1,6 +1,7 @@
 /* Статистика A/B-тестов рассылок: размер выборки, минимальный заметный эффект, оценка итогов
    Доли сравниваем z-тестом для двух пропорций. Поправка на компании (design effect) нужна,
    потому что контакты одной компании ведут себя похоже и не являются независимыми наблюдениями */
+(function (root) {
 'use strict';
 
 // обратная функция нормального распределения, приближение Аклама (ошибка до 1e-9)
@@ -65,4 +66,7 @@ function srm(counts, shares) {
   return { chi, p: 1 - cdf((Math.cbrt(chi / k) - (1 - 2 / (9 * k))) / Math.sqrt(2 / (9 * k))) };
 }
 
-module.exports = { zq, cdf, deff, sampleSize, mde, compare, srm };
+const API = { zq, cdf, deff, sampleSize, mde, compare, srm };
+// в Node это модуль, на странице email/marketer.html переменная CVMStats
+if (typeof module === 'object' && module.exports) module.exports = API; else root.CVMStats = API;
+})(typeof window === 'object' ? window : globalThis);
