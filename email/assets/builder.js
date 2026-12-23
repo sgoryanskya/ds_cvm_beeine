@@ -85,14 +85,15 @@
   const LABELS = { h: 'Заголовок', h1: 'Заголовок H1', h2: 'Подзаголовок', p: 'Текст', p2: 'Второй абзац', lead: 'Абзацы под заголовком', frame: 'Текст в рамке', frameGrey: 'Серая рамка вместо желтой', button: 'Кнопка', items: 'Пункты', name: 'Название', price: 'Цена', was: 'Старая цена', pill: 'Капсула', fee: 'Платеж', k: 'Надзаголовок', note: 'Примечание', ill: 'Иллюстрация', partner: 'Логотип партнера', img: 'Картинка', list: 'Список', paras: 'Абзацы', q: 'Цитата', who: 'Кто', role: 'Должность', tel: 'Телефон', mail: 'Почта', link: 'Ссылка', text: 'Текст', logo: 'Логотип' };
 
   // ---------- состояние ----------
-  const blank = () => ({ name: 'Новое письмо', subject: '', preheader: '', theme: 'l', parts: [['first.text', {}]], foot: 'footer.std' });
-  const fromLayout = (L) => ({ name: L.name, subject: L.name, preheader: '', theme: L.theme || 'l', parts: clone(L.parts), foot: L.foot });
+  const CAMP = () => ({ n: '', v: '', url: '', utm: '', source: 'cvm' });
+  const blank = () => ({ name: 'Новое письмо', subject: '', preheader: '', theme: 'l', parts: [['first.text', {}]], foot: 'footer.std', camp: CAMP() });
+  const fromLayout = (L) => ({ name: L.name, subject: L.name, preheader: '', theme: L.theme || 'l', parts: clone(L.parts), foot: L.foot, camp: st && st.camp ? st.camp : CAMP() });
   let st = null, sel = 0;
-  const view = { w: '720', t: 'own', x: 'inline' };
+  const view = { w: '720', t: 'own', x: 'zip' };
   const valid = (o) => o && Array.isArray(o.parts) && o.parts.every((p) => Array.isArray(p) && typeof p[0] === 'string');
   const norm = (o) => {
     const b = blank();
-    return { name: String(o.name || b.name), subject: String(o.subject || ''), preheader: String(o.preheader || ''), theme: o.theme === 'dk' ? 'dk' : 'l', parts: o.parts.map(([c, p]) => [c, p && typeof p === 'object' ? p : {}]), foot: typeof o.foot === 'string' ? o.foot : b.foot };
+    return { name: String(o.name || b.name), subject: String(o.subject || ''), preheader: String(o.preheader || ''), theme: o.theme === 'dk' ? 'dk' : 'l', parts: o.parts.map(([c, p]) => [c, p && typeof p === 'object' ? p : {}]), foot: typeof o.foot === 'string' ? o.foot : b.foot, camp: Object.assign(CAMP(), o.camp && typeof o.camp === 'object' ? o.camp : {}) };
   };
   try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (valid(sv)) st = norm(sv); } catch (e) { /* хранилище недоступно */ }
   if (!st) st = fromLayout(M.LAYOUTS[0]);
@@ -154,6 +155,8 @@
   $('#theme').addEventListener('change', (e) => { st.theme = e.target.value; update(); });
   $('#subject').addEventListener('input', (e) => { st.subject = e.target.value; save(); renderChecks(); });
   $('#pre').addEventListener('input', (e) => { st.preheader = e.target.value; save(); renderChecks(); });
+  // кампания: номер, вариант, ссылка и UTM для архива рассылки
+  $$('[data-camp]').forEach((el) => el.addEventListener('input', () => { st.camp[el.dataset.camp] = el.value.trim(); save(); }));
   $('#apply-start').addEventListener('click', () => {
     const id = $('#start').value;
     const L = M.LAYOUTS.find((x) => x.id === id);
@@ -297,6 +300,9 @@
       else if (it.st === 'new') out.push(['', `«${it.nm}»: новый блок, перед первой рассылкой согласовать`]);
     });
     if (!st.foot) out.push(['warn', 'Нет подвала: отписка обязательна по ст. 18 38‑ФЗ']);
+    if (!st.camp.n) out.push(['warn', 'Не указан номер кампании: от него зависят имена архива и картинок']);
+    if (!st.camp.url) out.push(['warn', 'Не указана ссылка кнопки и имиджа']);
+    if (!st.camp.utm) out.push(['warn', 'Не указан utm_campaign']);
     const txt = JSON.stringify(P);
     if (/—/.test(txt)) out.push(['warn', 'В тексте длинное тире, в дизайн-системе его не ставим']);
     if (!out.length) out.push(['ok', 'Проверка пройдена']);
@@ -307,7 +313,7 @@
     editing = false;
     if (sel >= st.parts.length) sel = st.parts.length - 1;
     if (sel < 0) sel = 0;
-    if (fields !== false) { $('#subject').value = st.subject; $('#pre').value = st.preheader; $('#theme').value = st.theme; $('#foot').value = st.foot; }
+    if (fields !== false) { $('#subject').value = st.subject; $('#pre').value = st.preheader; $('#theme').value = st.theme; $('#foot').value = st.foot; $$('[data-camp]').forEach((el) => { el.value = st.camp[el.dataset.camp] || ''; }); }
     save(); renderList(); renderEditor(); renderPreview(); renderChecks();
   };
 
@@ -519,8 +525,46 @@
   const dx = $('#dx');
   let lastUrl = null, cur = '';
   const fileName = () => (st.subject || st.name || 'letter').toLowerCase().replace(/[^a-zа-я0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) + '.html';
+  // архив для рассылки: табличная верстка как у верстальщиков (export.js)
+  let lastZip = null;
+  const exportZip = async () => {
+    const host = document.createElement('div');
+    host.style.cssText = 'position:absolute;left:-12000px;top:0;width:720px';
+    host.innerHTML = `<div class="${mlClass(false)}">${letterHTML(false)}</div>`;
+    document.body.appendChild(host);
+    let res;
+    try {
+      res = window.CVMExport.build(host.firstElementChild, { camp: st.camp.n, variant: st.camp.v, url: st.camp.url, utm: st.camp.utm, source: st.camp.source || 'cvm', theme: st.theme, subject: st.subject, preheader: st.preheader, name: st.name });
+    } finally { host.remove(); }
+    const pk = await window.CVMExport.pack(res, { camp: st.camp.n, variant: st.camp.v, name: st.subject || st.name });
+    return Object.assign(res, pk);
+  };
   const runExport = async () => {
     const note = $('#dx-note');
+    const a = $('#dx-dl');
+    if (view.x === 'zip') {
+      note.textContent = 'Собираю архив: таблицы, картинки, иконки в PNG…';
+      $('#html').value = '';
+      let r;
+      try { r = await exportZip(); } catch (e) {
+        note.innerHTML = `Не получилось собрать архив: ${esc(e.message)}. Картинки берутся с сайта, поэтому откройте конструктор на GitHub Pages, а не файлом с диска`;
+        return;
+      }
+      cur = r.html;
+      $('#html').value = cur;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      if (lastZip) URL.revokeObjectURL(lastZip);
+      lastUrl = URL.createObjectURL(new Blob([r.preview], { type: 'text/html;charset=utf-8' }));
+      lastZip = URL.createObjectURL(r.zip);
+      a.href = lastZip; a.download = r.name; a.textContent = 'Скачать .zip';
+      const tips = [`<b>${esc(r.name)}</b>: index.html ${r.kb} КБ и ${r.count} картинок в images/ (${r.imgKb} КБ)`,
+        'Верстка таблицами по правилам сверстанных писем: карточки 640, текст 580, кнопка VML для Outlook, ссылки {clickrate:…} с UTM, отписка {unsubscribe} и пиксель {messageopened}'];
+      r.warn.forEach((w) => tips.push(esc(w)));
+      if (r.kb > 100) tips.push('HTML больше 100 КБ: Gmail обрежет письмо');
+      note.innerHTML = `<ul>${tips.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+      return;
+    }
+    a.textContent = 'Скачать .html';
     note.textContent = 'Собираю HTML…';
     $('#html').value = '';
     let r;
@@ -532,7 +576,7 @@
     $('#html').value = cur;
     if (lastUrl) URL.revokeObjectURL(lastUrl);
     lastUrl = URL.createObjectURL(new Blob([cur], { type: 'text/html;charset=utf-8' }));
-    const a = $('#dx-dl'); a.href = lastUrl; a.download = fileName();
+    a.href = lastUrl; a.download = fileName();
     const kb = Math.round(new Blob([cur]).size / 1024);
     const tips = [];
     tips.push(view.x === 'inline'

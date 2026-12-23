@@ -99,6 +99,20 @@
     <div class="fld"><label class="f" for="foot">Подвал</label><select id="foot"></select></div>
 
     <div id="editor"></div>
+
+    <details class="fld" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+      <summary style="font-weight:700;cursor:pointer">Кампания и ссылки для архива</summary>
+      <div class="fld" style="display:grid;grid-template-columns:1fr 90px;gap:8px">
+        <div><label class="f" for="c-n">Номер кампании</label><input type="text" id="c-n" data-camp="n" placeholder="160020" inputmode="numeric"></div>
+        <div><label class="f" for="c-v">Вариант</label><input type="text" id="c-v" data-camp="v" placeholder="A"></div>
+      </div>
+      <div class="fld"><label class="f" for="c-url">Ссылка кнопки и имиджа</label><input type="text" id="c-url" data-camp="url" placeholder="https://beeline.ru/business/..."></div>
+      <div class="fld" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><label class="f" for="c-utm">utm_campaign</label><input type="text" id="c-utm" data-camp="utm" placeholder="contactai"></div>
+        <div><label class="f" for="c-src">utm_source</label><input type="text" id="c-src" data-camp="source" placeholder="cvm"></div>
+      </div>
+      <div class="hint">Из номера получаются имена архива и картинок (cbm_n160020-A-B2B-…, picture_n160020.jpg). К ссылке добавятся utm_medium=email, utm_content=${Подмеханика}, utm_term (img, but, link) и camp=${Номер_кампании}</div>
+    </details>
   </aside>
 
   <section aria-label="Превью">
@@ -127,10 +141,10 @@
 
 <dialog id="dx"><div class="dlg">
   <h2>HTML письма</h2>
-  <div class="seg" role="group" aria-label="Вариант выгрузки" id="seg-x"><button type="button" data-v="inline">Инлайн-стили</button><button type="button" data-v="css">Стили в &lt;style&gt;</button></div>
+  <div class="seg" role="group" aria-label="Вариант выгрузки" id="seg-x"><button type="button" data-v="zip">Архив для рассылки</button><button type="button" data-v="inline">Инлайн-стили</button><button type="button" data-v="css">Стили в &lt;style&gt;</button></div>
   <div class="msg-st" id="dx-note"></div>
   <textarea id="html" spellcheck="false" readonly aria-label="HTML письма"></textarea>
-  <div class="acts"><button class="btn" type="button" id="dx-copy">Копировать</button><button class="btn" type="button" id="dx-open">Открыть в новой вкладке</button><button class="btn" type="button" id="dx-close">Закрыть</button><a class="btn pri" id="dx-dl" href="#" download="letter.html">Скачать .html</a></div>
+  <div class="acts"><button class="btn" type="button" id="dx-copy">Копировать</button><button class="btn" type="button" id="dx-open">Открыть в новой вкладке</button><button class="btn" type="button" id="dx-close">Закрыть</button><a class="btn pri" id="dx-dl" href="#" download="letter.zip">Скачать .zip</a></div>
 </div></dialog>
 
 <script src="../buzz/assets/illustrations.js"></script>
@@ -140,6 +154,8 @@
 <script src="assets/blocks-market.js"></script>
 <script src="assets/registry.js"></script>
 <script src="assets/layouts.js"></script>
+<script src="assets/export-head.js"></script>
+<script src="assets/export.js"></script>
 <script src="assets/builder.js"></script>
 </body>
 </html>
