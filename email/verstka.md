@@ -107,6 +107,8 @@
 
 ## Как это делает конструктор
 
+Из командной строки и для агента то же самое делает `node tools/email-build.js letter.json --out out/`, см. [AGENT.md](AGENT.md)
+
 Кнопка «Выгрузить HTML» → «Архив для рассылки» в `email/builder.html` собирает архив по этим правилам (`email/assets/export.js`):
 
 - `<head>` 1:1 из сверстанного письма (`email/assets/export-head.js`), добавлены `<title>`, `lang="ru"` и правило `.col-stack` для колонок на телефоне

@@ -63,6 +63,12 @@ buzz/assets/guide.js       витрины гайда: принципы «так 
 buzz/assets/constructor.js логика конструктора
 buzz/examples/post-03-oats/ эталонный пост 3: PNG и post.json
 tools/render.py            рендер поста из JSON в PNG из командной строки
+tools/email-build.js       письмо из JSON: архив, превью, отчет проверок и паспорт рассылки (email/AGENT.md)
+tools/email-catalog.js     каталог блоков, макетов и иллюстраций в JSON и схема письма
+tools/email-lib.js         общее для команд писем: локальный сервер и конструктор в Chromium
+email/AGENT.md             как агенту собрать и проверить письмо из JSON
+email/catalog.json, layouts.json, illustrations.json, letter.schema.json   генерируются tools/email-catalog.js
+email/examples/letter-ab.json   пример письма с двумя вариантами темы
 ```
 
 ## Письма
@@ -96,7 +102,16 @@ tools/render.py            рендер поста из JSON в PNG из ком�
 - **Проверка**: тема и прехедер, первый экран первым, желтые заливки в светлом письме, новые блоки на согласование, подвал с отпиской
 - **Выгрузка HTML**, вариант «Архив для рассылки»: zip как у верстальщиков, `cbm_n<кампания>-<вариант>-B2B-<название>.zip` с `index.html` на таблицах и папкой `images/`. Номер кампании, вариант, ссылку и UTM задает блок «Кампания и ссылки для архива». Правила верстки и почтовых сервисов: `email/verstka.md` (по 36 сверстанным письмам)
 - Еще два варианта для проверки: «Инлайн-стили» (div и flex со стилями в атрибутах) и «Стили в <style>» (разметка сайта с `email.css`)
-- **JSON письма**: `{ name, subject, preheader, theme, parts: [[код, параметры]], foot }`. Тот же формат, что у макетов, письмо можно сохранить, отдать на согласование или собрать в Claude
+- **JSON письма**: `{ name, subject, preheader, theme, parts: [[код, параметры]], foot, camp: { n, v, url, utm, source } }`. Тот же формат, что у макетов, письмо можно сохранить, отдать на согласование или собрать из командной строки
+
+### Письма из командной строки и для агента
+
+```
+node tools/email-build.js email/examples/letter-ab.json --out out/
+node tools/email-catalog.js
+```
+
+Первая команда собирает из JSON архив для рассылки, превью 720 и 360 в светлой и темной теме, `report.json` с проверками и `passport.json` для запуска. В одном файле можно описать варианты A/B-теста. Вторая обновляет `email/catalog.json` (169 блоков с параметрами), `email/layouts.json`, `email/illustrations.json` и схему `email/letter.schema.json`. Инструкция для агента: `email/AGENT.md`
 
 ## Пост в формате JSON
 
