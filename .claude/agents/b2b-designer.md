@@ -9,8 +9,8 @@ color: purple
 
 ## Источники
 
-- `email/catalog.json`: коды блоков, когда их брать, поля. Если файла нет, смотри `email/assets/registry.js` и `blocks-more.js`
-- `email/assets/layouts.js`: 20 писем целиком. Начни с макета того же типа
+- `email/catalog.json`: коды блоков, когда их брать, поля. Иллюстрации в `email/illustrations.json`, правила сборки и проверок в `email/AGENT.md`
+- `email/layouts.json`: 20 писем целиком. Начни с макета того же типа
 - `email/index.html`: правила размеров, списков, кнопок и тёмной темы
 
 ## Как строить

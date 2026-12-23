@@ -1,0 +1,127 @@
+{
+  "variant": "B",
+  "campaign": "170099",
+  "name": "Облачная АТС, пропущенные звонки",
+  "archive": "cbm_n170099-B-B2B-Облачная-АТС-пропущенные-звонки.zip",
+  "subject": "Клиент позвонил, а линия занята",
+  "subject_len": 31,
+  "preheader": "Куда уходит такой звонок и как передать его свободному сотруднику",
+  "preheader_len": 65,
+  "theme": "l",
+  "blocks": [
+    "first.text",
+    "steps.desc",
+    "cta.one"
+  ],
+  "foot": "footer.std",
+  "landing": "https://beeline.ru/business/",
+  "utm": {
+    "utm_source": "cvm",
+    "utm_medium": "email",
+    "utm_campaign": "oats",
+    "utm_content": "${Подмеханика}",
+    "utm_term": [
+      "but"
+    ],
+    "camp": "${Номер_кампании}"
+  },
+  "links": [
+    {
+      "type": "minorclick",
+      "place": "служебная",
+      "url": "https://beeline.ru/business/main/",
+      "count": 2
+    },
+    {
+      "type": "clickrate",
+      "place": "but",
+      "url": "https://beeline.ru/business/?utm_source=cvm&utm_medium=email&utm_campaign=oats&utm_content=${Подмеханика}&utm_term=but&camp=${Номер_кампании}",
+      "count": 2
+    },
+    {
+      "type": "minorclick",
+      "place": "служебная",
+      "url": "https://t.me/beeline",
+      "count": 1
+    },
+    {
+      "type": "minorclick",
+      "place": "служебная",
+      "url": "https://vk.com/beeline",
+      "count": 1
+    },
+    {
+      "type": "minorclick",
+      "place": "служебная",
+      "url": "https://odnoklassniki.ru/beeline",
+      "count": 1
+    },
+    {
+      "type": "minorclick",
+      "place": "служебная",
+      "url": "https://www.beeline.ru/",
+      "count": 1
+    },
+    {
+      "type": "minorclick",
+      "place": "служебная",
+      "url": "https://b2b.beeline.ru",
+      "count": 1
+    },
+    {
+      "type": "unsubscribe",
+      "place": "отписка",
+      "url": "{unsubscribe}",
+      "count": 1
+    }
+  ],
+  "images": [
+    {
+      "name": "logo_160726.png",
+      "size_kb": 23.4
+    },
+    {
+      "name": "header_160726.jpg",
+      "size_kb": 27.4
+    },
+    {
+      "name": "white_bg.jpg",
+      "size_kb": 0.3
+    },
+    {
+      "name": "ico_telega_do.png",
+      "size_kb": 1.7
+    },
+    {
+      "name": "ico_vk_do.png",
+      "size_kb": 1.7
+    },
+    {
+      "name": "ico_ok_do.png",
+      "size_kb": 1.8
+    },
+    {
+      "name": "slogannew-light.png",
+      "size_kb": 4.4
+    }
+  ],
+  "size_kb": 28.2,
+  "images_kb": 61,
+  "checks": {
+    "ok": true,
+    "errors": 0,
+    "warnings": 0,
+    "list": []
+  },
+  "meta": {},
+  "launch_checklist": [
+    "Загрузить архив в платформу рассылок как есть: index.html и папка images/ в корне архива",
+    "Задать переменные ${Номер_кампании} и ${Подмеханика}: из них собираются camp и utm_content во всех ссылках",
+    "Проверить, что платформа подставила {clickrate:…}, {minorclick:…}, {unsubscribe} и {messageopened}",
+    "Тестовая отправка себе: Outlook для Windows, Outlook и Gmail на телефоне, Яндекс Почта, Почта Mail.ru, Apple Mail, в светлой и темной теме",
+    "Пройти по каждой ссылке из паспорта: открывается нужная страница, UTM на месте",
+    "Сверить тему и прехедер с паспортом: в тесте A/B у вариантов разные архивы, одинаковая база и время отправки",
+    "Проверить, что сегмент получателей дал согласие на рассылку и в письме есть отписка (38‑ФЗ, ст. 18)"
+  ],
+  "built_at": "2026-12-23T20:31:41.976Z"
+}

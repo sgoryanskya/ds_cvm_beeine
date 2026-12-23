@@ -171,9 +171,9 @@ function check(c, copy) {
 
   // запуск
   const N = c.launch;
-  ['segment_rule', 'exclusions', 'send_at', 'from_name', 'owner'].forEach((k) => { if (!N[k] || !N[k].length) blockers.push(`Заполнить launch.${k}`); });
-  if (!N.consent) blockers.push('Подтвердить согласие получателей на рекламу (ст. 18 38‑ФЗ): launch.consent');
-  if (!N.test_send) blockers.push('Отправить тестовое письмо в Outlook, Gmail, Яндекс и Mail.ru: launch.test_send');
+  Object.entries({ segment_rule: 'Описать сегмент', exclusions: 'Указать, кому не отправлять', send_at: 'Назначить дату и время отправки', from_name: 'Указать имя отправителя', owner: 'Назначить ответственного за запуск' }).forEach(([k, name]) => { if (!N[k] || !N[k].length) blockers.push(`${name} (launch.${k})`); });
+  if (!N.consent) blockers.push('Подтвердить согласие получателей на рекламу по ст. 18 38‑ФЗ (launch.consent)');
+  if (!N.test_send) blockers.push('Отправить тестовое письмо в Outlook, Gmail, Яндекс и Mail.ru (launch.test_send)');
   return { ok: !errors.length, ready: !errors.length && !blockers.length, errors, warnings, blockers };
 }
 function copyRules() {
@@ -222,7 +222,7 @@ function handoff(c, dir, pl, ch) {
   TB(['Параметр', 'Значение'], [['Цель', c.brief.goal], ['Продукт', c.product || ''], ['Кому', N.segment_rule || c.brief.segment], ['Не отправлять', [].concat(N.exclusions || []).join('; ')], ['Когда', N.send_at || ''], ['Отправитель', [N.from_name, N.reply_to].filter(Boolean).join(', ')], ['Ссылка', c.brief.landing], ['Ответственный', N.owner || '']]);
   H('Письма');
   TB(['Вариант', 'Тема', 'Прехедер', 'Архив', 'Вес HTML'], parts.map(({ v, rep, pas }) => [`${v.v}${v === control(c) && c.variants.length > 1 ? ', контроль' : ''}`, v.data.subject, v.data.preheader, (pas && pas.archive) || (rep && rep.files && rep.files.zip && path.basename(rep.files.zip)) || 'не собран', rep && rep.size_kb ? `${rep.size_kb} КБ` : '']));
-  parts.forEach(({ v, pas }) => { if (pas && Array.isArray(pas.links) && pas.links.length) { P(`Ссылки варианта ${v.v}`); TB(['Место', 'Адрес'], pas.links.map((x) => [x.place, x.url])); } });
+  parts.forEach(({ v, pas }) => { const main = ((pas && pas.links) || []).filter((x) => x.type === 'clickrate'); if (main.length) { P(`Целевые ссылки варианта ${v.v}`); TB(['Место', 'Адрес'], main.map((x) => [{ but: 'кнопка', img: 'картинка', link: 'ссылка в тексте' }[x.place] || x.place, x.url])); } });
   parts.forEach(({ v }) => { ['preview-720-light.png', 'preview-360-light.png'].forEach((f) => { if (has(path.join(dir, 'out', v.v, f))) D.push(['img', `out/${v.v}/${f}`, `Вариант ${v.v}, ${f.includes('720') ? 'компьютер' : 'телефон'}`]); }); });
   H('Гипотеза');
   U([`Наблюдение: ${h.because}`, `Меняем: ${h.change}`, `Ждём: ${h.expect}`, `Основа: ${(h.evidence || []).join(', ') || 'нет ссылок'}`]);
@@ -249,7 +249,7 @@ function handoff(c, dir, pl, ch) {
   const inl = (x) => e(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
   const body = D.map((d) => ({ h1: () => `<h1>${e(d[1])}</h1>`, h: () => `<h2>${e(d[1])}</h2>`, p: () => `<p${/^\*\*Статус/.test(d[1]) ? ` class="st ${blockers.length ? 'no' : 'ok'}"` : ''}>${inl(d[1])}</p>`, ul: () => `<ul>${d[1].map((x) => `<li>${inl(x)}</li>`).join('')}</ul>`, img: () => `<figure><img src="${e(d[1])}" alt="${e(d[2])}"><figcaption>${e(d[2])}</figcaption></figure>`, t: () => `<div class="tw"><table><thead><tr>${d[1].map((x) => `<th>${e(x)}</th>`).join('')}</tr></thead><tbody>${d[2].map((r) => `<tr>${r.map((x) => `<td>${e(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` }[d[0]]())).join('\n').replace(/(?:<figure>[\s\S]*?<\/figure>\n?)+/g, (m) => `<div class="pv">${m}</div>`);
   const html = `<!doctype html>\n<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(c.n)} · ${e(c.name)}</title><style>
-body{font:16px/1.5 Arial,sans-serif;color:#141414;background:#F3F3F3;margin:0;padding:24px 16px}main{max-width:960px;margin:auto;background:#fff;border-radius:16px;padding:32px}h1{font-size:28px;line-height:1.2;margin:0 0 16px}h2{font-size:20px;margin:32px 0 12px}.st{padding:12px 16px;border-radius:12px;border:2px solid #FFC800}.st.no{border-color:#D3382F}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid #DDD;overflow-wrap:anywhere}th{font-size:13px;color:#696A6A;white-space:nowrap}ul{margin:0;padding-left:20px}li+li{margin-top:6px}.pv{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;margin-top:16px}figure{margin:0;flex:0 0 auto}figure img{height:640px;width:auto;border:1px solid #DDD;border-radius:12px}figcaption{font-size:13px;color:#696A6A;margin-top:6px}code{font-size:14px;background:#F3F3F3;padding:1px 5px;border-radius:4px}
+body{font:16px/1.5 Arial,sans-serif;color:#141414;background:#F3F3F3;margin:0;padding:24px 16px}main{max-width:960px;margin:auto;background:#fff;border-radius:16px;padding:32px}h1{font-size:28px;line-height:1.2;margin:0 0 16px}h2{font-size:20px;margin:32px 0 12px}.st{padding:12px 16px;border-radius:12px;border:2px solid #FFC800}.st.no{border-color:#D3382F}td:first-child{white-space:nowrap}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 12px;border-top:1px solid #DDD;overflow-wrap:anywhere}th{font-size:13px;color:#696A6A;white-space:nowrap}ul{margin:12px 0 0;padding-left:20px}li+li{margin-top:6px}.pv{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;margin-top:16px}figure{margin:0;flex:0 0 auto}figure img{height:640px;width:auto;border:1px solid #DDD;border-radius:12px}figcaption{font-size:13px;color:#696A6A;margin-top:6px}code{font-size:14px;background:#F3F3F3;padding:1px 5px;border-radius:4px}
 </style></head><body><main>\n${body}\n</main></body></html>\n`;
   return { md, html, blockers };
 }

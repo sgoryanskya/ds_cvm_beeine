@@ -2,3 +2,8 @@
 campaigns/*
 !campaigns/README.md
 !campaigns/example-ats/
+# Из сборки примера храним архив, паспорт и светлые превью, остальное создается командой build
+campaigns/example-ats/out/*/images/
+campaigns/example-ats/out/*/index.html
+campaigns/example-ats/out/*/report.json
+campaigns/example-ats/out/*/preview-*-dark.png
