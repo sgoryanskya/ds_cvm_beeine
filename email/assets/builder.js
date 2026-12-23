@@ -52,17 +52,26 @@
     if (!fn) return (PROBE[code] = null);
     const keys = [], defs = {};
     const add = (k) => { if (typeof k === 'string' && /^[a-z][a-zA-Z0-9]*$/.test(k) && !SKIP.has(k) && !keys.includes(k)) keys.push(k); };
-    const spy = (t) => new Proxy(t, { get(o, k) { add(k); return o[k]; } });
-    const empty = spy({});
+    // второй проход: незнакомые ключи читаются как непустой текст, так находятся поля, которые блок читает только при заполненном соседнем (frameGrey после frame)
+    let fill = false;
+    const spy = (t) => new Proxy(t, { get(o, k) { add(k); return (fill && typeof k === 'string' && !(k in o) && !SKIP.has(k)) ? 'x' : o[k]; } });
     const oa = Object.assign;
-    Object.assign = function (tgt, ...src) {
-      if (src.includes(empty) && tgt && typeof tgt === 'object') {
-        Object.keys(tgt).forEach((k) => { add(k); if (!(k in defs)) defs[k] = tgt[k]; });
-        return spy(oa.call(Object, tgt, ...src.filter((s) => s !== empty)));
-      }
-      return oa.call(Object, tgt, ...src);
+    const pass = () => {
+      const empty = spy({});
+      Object.assign = function (tgt, ...src) {
+        if (src.includes(empty) && tgt && typeof tgt === 'object') {
+          Object.keys(tgt).forEach((k) => { add(k); if (!(k in defs)) defs[k] = tgt[k]; });
+          return spy(oa.call(Object, tgt, ...src.filter((s) => s !== empty)));
+        }
+        return oa.call(Object, tgt, ...src);
+      };
+      try { fn(empty); } catch (e) { /* блок без параметров или с обязательными полями */ } finally { Object.assign = oa; }
     };
-    try { fn(empty); } catch (e) { /* блок без параметров или с обязательными полями */ } finally { Object.assign = oa; }
+    pass();
+    const n1 = keys.length;
+    fill = true; pass(); fill = false;
+    // ключи второго прохода без умолчания: только те, что выглядят как поля (не служебные имена массивов и строк)
+    keys.splice(n1, keys.length - n1, ...keys.slice(n1).filter((k) => !/^(map|join|forEach|filter|slice|split|replace|trim|indexOf|includes|concat|reduce|some|every|push|toUpperCase|toLowerCase|charAt|match|startsWith|endsWith|find|flat|flatMap|keys|entries)$/.test(k)));
     const src = fn.toString();
     const re = /\bo\.([a-zA-Z0-9]+)\s*\|\|\s*/g;
     let m;
@@ -102,7 +111,9 @@
   // ---------- разметка письма ----------
   const letterHTML = (marks) => {
     const html = st.parts.map(([c, o], i) => {
-      const h = (o && typeof o._html === 'string' ? o._html : M.get(c, o)) || `<div class="mc"><p class="m-p" style="padding:24px">Нет блока «${esc(c)}» в каталоге</p></div>`;
+      let h = '';
+      try { h = o && typeof o._html === 'string' ? o._html : M.get(c, o); } catch (e) { h = `<div class="mc"><p class="m-p" style="padding:24px">Блок «${esc(c)}» не собрался: ${esc(e.message)}</p></div>`; }
+      h = h || `<div class="mc"><p class="m-p" style="padding:24px">Нет блока «${esc(c)}» в каталоге</p></div>`;
       if (!marks) return h;
       // помечаем верхние элементы каждого блока, чтобы выбирать блок щелчком в превью
       const t = document.createElement('template');
@@ -286,25 +297,7 @@
 
   // ---------- проверка ----------
   const renderChecks = () => {
-    const out = [];
-    const P = st.parts;
-    if (!st.subject.trim()) out.push(['warn', 'Нет темы письма']);
-    else if (st.subject.length > 60) out.push(['warn', `Тема ${st.subject.length} знаков: в списке писем видно около 60`]);
-    if (!st.preheader.trim()) out.push(['warn', 'Нет прехедера: без него почта покажет первые слова письма']);
-    if (!P.length) out.push(['warn', 'В письме нет блоков']);
-    else if (P[0][0].indexOf('first.') !== 0 && P[0][0] !== 'mkt.letter') out.push(['warn', 'Письмо начинается не с первого экрана: первым ставим блок группы «Первый экран»']);
-    P.forEach(([c]) => {
-      const it = M.find(c);
-      if (!it) out.push(['warn', `Блока ${c} нет в каталоге`]);
-      else if (it.warn && st.theme !== 'dk') out.push(['warn', `«${it.nm}»: желтая заливка в темной теме почты станет бурой, проверьте режим «Инверсия почты»`]);
-      else if (it.st === 'new') out.push(['', `«${it.nm}»: новый блок, перед первой рассылкой согласовать`]);
-    });
-    if (!st.foot) out.push(['warn', 'Нет подвала: отписка обязательна по ст. 18 38‑ФЗ']);
-    if (!st.camp.n) out.push(['warn', 'Не указан номер кампании: от него зависят имена архива и картинок']);
-    if (!st.camp.url) out.push(['warn', 'Не указана ссылка кнопки и имиджа']);
-    if (!st.camp.utm) out.push(['warn', 'Не указан utm_campaign']);
-    const txt = JSON.stringify(P);
-    if (/—/.test(txt)) out.push(['warn', 'В тексте длинное тире, в дизайн-системе его не ставим']);
+    const out = lint(st).map((c) => [c.level === 'info' ? '' : c.level === 'error' ? 'err' : 'warn', (c.level === 'error' ? 'Ошибка: ' : '') + c.message]);
     if (!out.length) out.push(['ok', 'Проверка пройдена']);
     $('#checks').innerHTML = out.map(([c, t]) => `<span class="pill${c ? ' ' + c : ''}">${esc(t)}</span>`).join('');
   };
@@ -536,7 +529,7 @@
     try {
       res = window.CVMExport.build(host.firstElementChild, { camp: st.camp.n, variant: st.camp.v, url: st.camp.url, utm: st.camp.utm, source: st.camp.source || 'cvm', theme: st.theme, subject: st.subject, preheader: st.preheader, name: st.name });
     } finally { host.remove(); }
-    const pk = await window.CVMExport.pack(res, { camp: st.camp.n, variant: st.camp.v, name: st.subject || st.name });
+    const pk = await window.CVMExport.pack(res, { camp: st.camp.n, variant: st.camp.v, name: st.name && st.name !== 'Новое письмо' ? st.name : st.subject || st.name });
     return Object.assign(res, pk);
   };
   const runExport = async () => {
@@ -594,6 +587,129 @@
   $('#dx-copy').addEventListener('click', () => copy(cur, $('#dx-note')));
   $('#dx-open').addEventListener('click', () => { if (lastUrl) window.open(lastUrl, '_blank', 'noopener'); });
 
+  // ---------- инструмент для агента: проверка и сборка письма из JSON ----------
+  // lint(письмо) → [{ level: error|warn|info, rule, message, where }]: ошибки блокируют запуск, предупреждения нет
+  const SPAM = /(бесплатн|срочно|только сегодня|гарантир|100\s?%|выигр|подарок для вас|успейте|жми|кликни)/i;
+  const lint = (s) => {
+    const out = [];
+    const add = (level, rule, message, where) => out.push({ level, rule, message, where: where || '' });
+    const subj = String(s.subject || '').trim(), pre = String(s.preheader || '').trim();
+    if (!subj) add('error', 'subject.missing', 'Нет темы письма', 'subject');
+    else {
+      if (subj.length > 60) add('warn', 'subject.long', `Тема ${subj.length} знаков: на телефоне видно около 40, на компьютере около 60`, 'subject');
+      if (subj.length < 15) add('warn', 'subject.short', `Тема ${subj.length} знаков: из нее непонятно, о чем письмо`, 'subject');
+      if ((subj.match(/!/g) || []).length > 1) add('warn', 'subject.exclaim', 'В теме больше одного «!»: почтовые фильтры считают это признаком спама', 'subject');
+      if (/[A-ZА-Я]{5,}/.test(subj.replace(/ВАТС|ОАТС|SIM|eSIM|IP|ИНН|НДС|SMS|CRM|API|VPN/g, ''))) add('warn', 'subject.caps', 'В теме слово заглавными буквами: выглядит как крик и повышает риск спама', 'subject');
+      if (SPAM.test(subj)) add('warn', 'subject.spam', 'В теме слово, на которое реагируют спам-фильтры и которое снижает доверие в B2B: ' + subj.match(SPAM)[0], 'subject');
+      if (/—/.test(subj)) add('warn', 'text.dash', 'В теме длинное тире, в дизайн-системе его не ставим', 'subject');
+    }
+    if (!pre) add('error', 'preheader.missing', 'Нет прехедера: почта покажет вместо него первые слова письма', 'preheader');
+    else {
+      if (pre.length < 30 || pre.length > 110) add('warn', 'preheader.length', `Прехедер ${pre.length} знаков: в списке писем лучше всего видно от 40 до 100`, 'preheader');
+      if (subj && pre.toLowerCase() === subj.toLowerCase()) add('warn', 'preheader.repeat', 'Прехедер повторяет тему: лучше продолжить ее мысль', 'preheader');
+      if (/—/.test(pre)) add('warn', 'text.dash', 'В прехедере длинное тире, в дизайн-системе его не ставим', 'preheader');
+    }
+    const P = Array.isArray(s.parts) ? s.parts : [];
+    if (!P.length) add('error', 'parts.empty', 'В письме нет блоков', 'parts');
+    else if (P[0][0].indexOf('first.') !== 0 && P[0][0] !== 'mkt.letter') add('warn', 'parts.first', 'Письмо начинается не с первого экрана: первым ставим блок группы «Первый экран»', 'parts[0]');
+    P.forEach(([c, o], i) => {
+      const w = `parts[${i}]`;
+      const it = M.find(c);
+      if (!it) { add('error', 'part.unknown', `Блока ${c} нет в каталоге`, w); return; }
+      if (it.st === 'old') add('warn', 'part.old', `«${it.nm}»: архивный блок со старым логотипом`, w);
+      if (it.g && it.g.id === 'foot') add('error', 'part.footer', `«${it.nm}» это подвал: его задают в поле foot, а не в parts`, w);
+      if (it.warn && s.theme !== 'dk') add('warn', 'part.yellow', `«${it.nm}»: желтая заливка в темной теме почты станет бурой`, w);
+      if (it.st === 'new' || it.st === 'mkt') add('info', 'part.approve', `«${it.nm}»: новый блок, перед первой рассылкой согласовать`, w);
+      if (o && typeof o === 'object') {
+        const known = new Set((probe(c) || { keys: [] }).keys);
+        if (/^mod\.(wide|under)$/.test(c) && o.img !== undefined && !(M.HEROES || {})[o.img]) add('error', 'param.img', `Иллюстрации «${o.img}» нет: возьмите id из illustrations.json`, `${w}.img`);
+        if (o.ill !== undefined && o.ill !== false && o.ill !== '' && !(M.HEROES || {})[o.ill]) add('error', 'param.ill', `Иллюстрации «${o.ill}» нет: возьмите одну из options.ill в catalog.json или false`, `${w}.ill`);
+        Object.keys(o).filter((k) => k !== '_html' && !known.has(k)).forEach((k) => add('warn', 'param.unknown', `У блока ${c} нет параметра «${k}», он не попадет в письмо`, `${w}.${k}`));
+      }
+    });
+    if (P.filter(([c]) => c.indexOf('first.') === 0).length > 1) add('warn', 'parts.first2', 'В письме два первых экрана', 'parts');
+    if (!s.foot) add('error', 'foot.missing', 'Нет подвала: отписка обязательна по ст. 18 38‑ФЗ', 'foot');
+    else if (!M.find(s.foot)) add('error', 'foot.unknown', `Подвала ${s.foot} нет в каталоге`, 'foot');
+    const cp = s.camp || {};
+    if (!cp.n) add('error', 'camp.n', 'Не указан номер кампании: от него зависят имена архива и картинок', 'camp.n');
+    else if (!/^\d{5,7}$/.test(String(cp.n))) add('warn', 'camp.n', `Номер кампании «${cp.n}» не похож на номер из шести цифр`, 'camp.n');
+    if (cp.v && !/^[A-Z]$/.test(String(cp.v))) add('warn', 'camp.v', `Вариант «${cp.v}»: в архивах это одна заглавная латинская буква A, B, C, D`, 'camp.v');
+    const url = String(cp.url || '').trim();
+    if (!url) add('error', 'camp.url', 'Не указана ссылка кнопки и имиджа', 'camp.url');
+    else {
+      if (!/^https:\/\//.test(url)) add('error', 'camp.url.https', 'Ссылка не начинается с https://: почтовые сервисы помечают такие ссылки как небезопасные', 'camp.url');
+      if (/\s/.test(url)) add('error', 'camp.url.space', 'В ссылке пробел: ссылка сломается', 'camp.url');
+      if (/utm_/i.test(url)) add('warn', 'camp.url.utm', 'В ссылке уже есть UTM: конструктор добавит свои, получатся две метки', 'camp.url');
+    }
+    if (!cp.utm) add('error', 'camp.utm', 'Не указан utm_campaign', 'camp.utm');
+    else if (!/^[a-z0-9_\-]+$/i.test(String(cp.utm))) add('warn', 'camp.utm', 'utm_campaign лучше писать латиницей, цифрами, «_» и «-»', 'camp.utm');
+    if (/—/.test(JSON.stringify(P))) add('warn', 'text.dash', 'В тексте длинное тире, в дизайн-системе его не ставим', 'parts');
+    return out;
+  };
+  // предупреждения выгрузки (строки из export.js) получают код правила
+  const XRULES = [[/^Нет прехедера/i, 'preheader.missing'], [/ссылк[аи] на продукт/i, 'camp.url'], [/https/i, 'camp.url.https'], [/пробел/i, 'camp.url.space'], [/Прехедер/i, 'preheader.length'], [/Тема/i, 'subject.long'], [/номер кампании/i, 'camp.n'], [/alt/i, 'image.alt'], [/нет кнопки/i, 'button.none'], [/кнопок/i, 'button.many'], [/Картинки весят/i, 'images.weight'], [/весит/i, 'image.weight']];
+  const xrule = (t) => (XRULES.find(([r]) => r.test(t)) || [0, 'export'])[1];
+  const toB64 = (blob) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(blob); });
+  const linksOf = (html) => {
+    const seen = {};
+    (html.match(/\{(clickrate|minorclick):(?:\$\{[^}]*\}|[^}])+\}/g) || []).forEach((m) => {
+      const [, type, raw] = m.match(/^\{(\w+):(.*)\}$/);
+      const url = raw.replace(/&amp;/g, '&');
+      const term = (url.match(/utm_term=([^&]+)/) || [])[1] || '';
+      const k = type + url;
+      if (seen[k]) seen[k].count++;
+      else seen[k] = { type, place: term || (type === 'minorclick' ? 'служебная' : ''), url, count: 1 };
+    });
+    return Object.values(seen).concat((html.includes('{unsubscribe}') ? [{ type: 'unsubscribe', place: 'отписка', url: '{unsubscribe}', count: (html.match(/\{unsubscribe\}/g) || []).length }] : []));
+  };
+  const load = (letter) => {
+    const o = typeof letter === 'string' ? JSON.parse(letter) : letter;
+    if (!valid(o)) throw new Error('нужен список parts из пар [код, параметры]');
+    st = norm(o); sel = 0; update();
+    return st;
+  };
+  // сборка письма: html, архив в base64, картинки, ссылки и проверки
+  const FATAL = new Set(['part.unknown', 'parts.empty', 'param.ill', 'param.img', 'format']);
+  // проверка без отрисовки: письмо не меняет состояние конструктора
+  const check = (letter) => {
+    let o;
+    try { o = typeof letter === 'string' ? JSON.parse(letter) : letter; } catch (e) { return [{ level: 'error', rule: 'format', message: 'Не JSON: ' + e.message, where: '' }]; }
+    if (!valid(o)) return [{ level: 'error', rule: 'format', message: 'Нужен список parts из пар [код, {параметры}]', where: 'parts' }];
+    return lint(norm(o));
+  };
+  const run = async (letter) => {
+    let checks = letter ? check(letter) : lint(st);
+    if (checks.some((c) => FATAL.has(c.rule))) return { ok: false, checks, built: false };
+    if (letter) load(letter);
+    checks = lint(st);
+    const r = await exportZip();
+    r.warn.forEach((t) => { const rule = xrule(t); if (!checks.some((c) => c.rule === rule)) checks.push({ level: 'warn', rule, message: t, where: 'export' }); });
+    const sizeKb = Math.round(new Blob([r.html]).size / 1024 * 10) / 10;
+    if (sizeKb > 100) checks.push({ level: 'error', rule: 'html.size', message: `HTML ${sizeKb} КБ: Gmail обрезает письма больше 102 КБ, отписка пропадет`, where: 'index.html' });
+    if (!r.html.includes('{unsubscribe}')) {
+      if (st.foot === 'footer.short') checks.push({ level: 'info', rule: 'unsubscribe.service', message: 'Сервисный подвал без отписки: так можно только для писем без рекламы (уведомления, счета, плановые работы). Для акции и продажи нужен footer.std', where: 'foot' });
+      else checks.push({ level: 'error', rule: 'unsubscribe', message: 'В письме нет ссылки {unsubscribe}: в рекламном письме отписка обязательна (38‑ФЗ, ст. 18)', where: 'foot' });
+    }
+    if (!r.html.includes('{messageopened}')) checks.push({ level: 'warn', rule: 'pixel', message: 'Нет пикселя {messageopened}: открытия не посчитаются', where: 'foot' });
+    const files = await Promise.all(r.blobs.map(async ([n, b]) => ({ name: n, size: b.size, b64: await toB64(b) })));
+    return {
+      ok: !checks.some((c) => c.level === 'error'), built: true, checks,
+      name: r.name, html: r.html, zip: await toB64(r.zip), size_kb: sizeKb, images_kb: r.imgKb,
+      images: files, links: linksOf(r.html), letter: clone(st),
+    };
+  };
+  // каталог блоков для агента: код, группа, название, когда брать, статус, параметры с умолчаниями
+  const catalog = () => M.CATALOG.flatMap((g) => g.items.map((it) => {
+    const p = probe(it.c) || { keys: [], defs: {} };
+    const fields = {};
+    p.keys.forEach((k) => { fields[k] = p.defs[k] === undefined ? '' : p.defs[k]; });
+    return { code: it.c, group: g.id, group_name: g.name, name: it.nm, note: it.note || '', status: it.st, status_name: (M.STATUS[it.st] || [])[0] || '', warn: !!it.warn, footer: g.id === 'foot', parametric: !!probe(it.c), fields,
+      labels: Object.fromEntries(p.keys.map((k) => [k, LABELS[k] || k])),
+      options: Object.assign(p.keys.includes('ill') ? { ill: [false].concat(Object.keys(M.HEROES)) } : {}, /^mod\.(wide|under)$/.test(it.c) ? { img: Object.keys(M.HEROES) } : {}) };
+  }));
+  const illustrations = () => Object.keys(M.HEROES || {}).map((k) => ({ id: k, name: M.HEROES[k][1] }));
+  const layouts = () => M.LAYOUTS.map((L) => ({ id: L.id, name: L.name, cat: L.cat, note: L.note || '', theme: L.theme, parts: clone(L.parts), foot: L.foot }));
+
   update();
-  window.CVMBuilder = { get state() { return st; }, exportInline, exportCss, probe };
+  window.CVMBuilder = { get state() { return st; }, exportInline, exportCss, probe, lint, check, load, run, catalog, layouts, illustrations };
 })();

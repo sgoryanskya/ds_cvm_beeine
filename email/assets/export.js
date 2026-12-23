@@ -585,7 +585,7 @@ ${cv.footer(foot)}
     return new Blob(parts.concat(central, [e.buffer]), { type: 'application/zip' });
   };
   const archiveName = (o) => {
-    const nm = String(o.name || o.subject || 'письмо').trim().replace(/[\\/:*?"<>|«»]+/g, '').replace(/\s+/g, '-').slice(0, 60);
+    const nm = String(o.name || o.subject || 'письмо').trim().replace(/[«»"']+/g, '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 60);
     return `cbm_n${o.camp || '000000'}${o.variant ? '-' + o.variant : ''}-B2B-${nm}`;
   };
   const pack = async (res, opt) => {
@@ -599,7 +599,7 @@ ${cv.footer(foot)}
     const imgKb = Math.round(blobs.reduce((s, [, b]) => s + b.size, 0) / 1024);
     if (imgKb > 1024) res.warn.push(`Картинки весят ${imgKb} КБ: на мобильном интернете письмо будет открываться медленно, в сверстанных письмах обычно до 550 КБ`);
     blobs.forEach(([n, b]) => { if (b.size > 300 * 1024) res.warn.push(`${n} весит ${Math.round(b.size / 1024)} КБ: сожмите до 300 КБ`); });
-    return { zip, name: archiveName(opt) + '.zip', preview, kb, imgKb, count: blobs.length };
+    return { zip, name: archiveName(opt) + '.zip', preview, kb, imgKb, count: blobs.length, blobs };
   };
 
   window.CVMExport = { build, pack, archiveName, link };
