@@ -444,6 +444,10 @@ ${inner}
 <!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]-->
 </td></tr>`;
 
+  // антибот: метка {antibot} в скрытом блоке, как в сверстанных письмах с ноября 2026 (161142, 164807, 165056, 165502, 166020–166022).
+  // Платформа подставляет вместо нее свою ловушку для ботов, человек ее не видит. Стоит в первом юридическом блоке подвала, в каждом письме
+  const ANTIBOT = `<div class="mail_preheader" style="font-size:0px;color:#282828;line-height:0px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;mso-hide:all">{antibot}</div>`;
+
   Conv.prototype.footer = function (el) {
     if (!el) return '';
     const dk = this.o.theme === 'dk';
@@ -473,7 +477,7 @@ ${inner}
     });
     legal.forEach(([fill, ps], j) => {
       const last = j === legal.length - 1;
-      const body = ps.map((p, i) => `<p style="padding:0;Margin:0 0 ${i < ps.length - 1 ? 5 : 0}px;">${this.kids(p, getComputedStyle(p))}</p>`).join('') + (last ? '<img height="1" width="1" src="{messageopened}" border="0" alt="">' : '');
+      const body = ps.map((p, i) => `<p style="padding:0;Margin:0 0 ${i < ps.length - 1 ? 5 : 0}px;">${this.kids(p, getComputedStyle(p))}</p>`).join('') + (j === 0 ? ANTIBOT : '') + (last ? '<img height="1" width="1" src="{messageopened}" border="0" alt="">' : '');
       out.push(`<tr><td align="center" valign="top" bgcolor="${fill}" style="background:${fill};">
 <!--[if (gte mso 9)|(IE)]><table width="640" border="0" cellspacing="0" cellpadding="0"><tr><td width="100%" valign="top"><![endif]-->
 ${T('width="100%" style="max-width:640px;min-width:300px;"', `<tr><td align="center" valign="middle" style="padding:18px 20px;font-size:11px;line-height:15px;font-family:Arial,sans-serif;color:#787878;"><div style="max-width:640px;Margin:0 auto;text-align:center;">${body}</div></td></tr>`)}
@@ -482,7 +486,7 @@ ${T('width="100%" style="max-width:640px;min-width:300px;"', `<tr><td align="cen
     });
     if (!legal.length) {
       this.warn.add('В подвале нет юридического блока: пиксель открытия {messageopened} и ссылка {unsubscribe} поставлены отдельной строкой');
-      out.push(`<tr><td align="center" style="padding:10px 20px 20px;font-size:11px;line-height:15px;font-family:Arial,sans-serif;color:#787878;"><a href="{unsubscribe}" style="color:#5E9FCA;text-decoration:underline;">Отписаться</a><img height="1" width="1" src="{messageopened}" border="0" alt=""></td></tr>`);
+      out.push(`<tr><td align="center" style="padding:10px 20px 20px;font-size:11px;line-height:15px;font-family:Arial,sans-serif;color:#787878;"><a href="{unsubscribe}" style="color:#5E9FCA;text-decoration:underline;">Отписаться</a>${ANTIBOT}<img height="1" width="1" src="{messageopened}" border="0" alt=""></td></tr>`);
     }
     return out.join('\n');
   };
@@ -527,6 +531,8 @@ ${cv.footer(foot)}
 </body>
 </html>
 `;
+    // антибот в каждом архиве, даже без подвала
+    const html2 = html.includes('{antibot}') ? html : html.replace('<!-- фон --></td></tr></table><!-- фон -->', ANTIBOT + '\n<!-- фон --></td></tr></table><!-- фон -->');
     // одинаковые файлы кладем один раз
     // картинки без подписи: если почта не покажет картинку, на ее месте останется пусто
     const noAlt = (html.match(/<img[^>]*width="(\d{3})"[^>]*alt=""/g) || []).length;
@@ -535,7 +541,7 @@ ${cv.footer(foot)}
     if (cv.btn > 2) cv.warn.add(`В письме ${cv.btn} кнопок: в сверстанных письмах их одна или две`);
     const seen = new Set();
     const files = cv.files.filter((f) => (seen.has(f.name) ? false : seen.add(f.name)));
-    return { html, files, warn: Array.from(cv.warn) };
+    return { html: html2, files, warn: Array.from(cv.warn) };
   };
 
   // ---------- картинки и архив ----------
