@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Маркетолог B2B-рассылок</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="assets/email.css">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+  .sec .intro{padding:0}
+  .hero2{padding-block:40px 56px}
+  .hero2 .display{margin-top:10px}
+  .hero2 .lede{margin-top:20px}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  html{scroll-padding-top:76px}
+  .cmd{margin:20px 0 0;padding:18px 20px;border-radius:var(--r-s);background:var(--ink);color:#fff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+  .cmd code{background:none;padding:0;color:inherit}
+  .team{list-style:none;counter-reset:t;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+  .team li{counter-increment:t;display:grid;grid-template-columns:32px 150px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+  .team li::before{content:counter(t);color:var(--mut);font-weight:700}
+  .team span{color:var(--sub)}
+  .team code{font-size:13px}
+  @media (max-width:760px){.team li{grid-template-columns:24px minmax(0,1fr);gap:4px 12px}.team span,.team code{grid-column:2;justify-self:start}}
+  .cal{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:24px}
+  .cal form{display:grid;gap:14px}
+  .cal .hint{margin-top:4px}
+  .out h3{font-size:24px;line-height:1.25}
+  .out dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;margin:20px 0 0;font-size:15px}
+  .out dt{color:var(--sub)}
+  .out dd{margin:0;font-weight:700;text-align:right}
+  .ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+  .ab article{min-width:0}
+  .ab h3{font-size:19px}
+  .ab .env{color:var(--sub);font-size:15px;margin:6px 0 14px}
+  .ab .env b{color:var(--ink)}
+  .ab .pv{overflow:hidden;border-radius:var(--r-s);border:1px solid var(--line)}
+  .ab .z{width:720px;zoom:var(--z,.75)}
+  @media (max-width:760px){.cal,.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="../buzz/index.html">Канал в Buzz</a>
+    <a href="index.html" aria-current="page">Письма</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap">
+  <nav class="etabs" aria-label="Раздел «Письма»">
+    <a href="index.html">Гайд</a>
+    <a href="copy.html">Тексты</a>
+    <a href="catalog.html">Компоненты <i>169</i></a>
+    <a href="layouts.html">Макеты <i>20</i></a>
+    <a href="knowledge.html">База знаний</a>
+    <a href="market.html">Рынок</a>
+    <a href="builder.html">Конструктор</a>
+    <a href="marketer.html" aria-current="page">Маркетолог</a>
+  </nav>
+  <section class="hero2">
+    <p class="eyebrow">Раздел «Письма» · агент</p>
+    <h1 class="display">Маркетолог</h1>
+    <p class="lede">Агент ведет B2B-рассылку от задачи до передачи в запуск: формулирует гипотезу, выбирает тест, пишет темы и тексты, собирает письмо из блоков дизайн-системы, проверяет его и готовит документ для тех, кто запускает</p>
+    <div class="acts"><a class="btn pri" href="#start">Как запустить</a><a class="btn" href="#calc">Рассчитать тест</a><a class="btn" href="#example">Посмотреть пример</a></div>
+  </section>
+
+  <section class="sec" id="start">
+    <h2>Как запустить</h2>
+    <p class="intro">Откройте папку дизайн-системы в Claude Code и опишите задачу. Чем точнее факты, тем меньше вопросов вернется</p>
+    <pre class="cmd"><code>/b2b-marketer Письмо действующим клиентам без Облачной АТС, малый бизнес.
+Цель: заявка. Адресов 24 000, сейчас кликает 2,5%.
+Условия и цены: …  Страница: https://…</code></pre>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="panel"><h3>Что дать на входе</h3><p>Продукт и цель, сегмент, размер базы, текущие клики, условия и цены с источником, ссылку на страницу, срок</p></div>
+      <div class="panel"><h3>Что получите</h3><p>Архивы вариантов для рассылки, превью, темы и прехедеры, план теста и документ для запуска</p></div>
+      <div class="panel"><h3>Что остается за человеком</h3><p>Подтвердить факты и согласие получателей, отправить тестовое письмо и нажать кнопку. Сам агент ничего не отправляет</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <h2>Команда</h2>
+    <p class="intro">Маркетолог руководит субагентами. Каждый отвечает за свой результат, а все решения лежат в одном файле кампании</p>
+    <ol class="team">
+      <li><b>Стратег</b><span>Сегмент, роль читателя, боль, оффер и три гипотезы с оценкой</span><code>b2b-strategist</code></li>
+      <li><b>Тестировщик</b><span>Что проверять, на какой метрике и хватит ли базы</span><code>b2b-experimenter</code></li>
+      <li><b>Дизайнер</b><span>Структура письма из каталога, место для каждого текста</span><code>b2b-designer</code></li>
+      <li><b>Копирайтер</b><span>Темы, прехедеры, тексты и кнопки по правилам отдела</span><code>b2b-copywriter</code></li>
+      <li><b>Верстальщик</b><span>Архив для рассылки, превью на компьютере и телефоне, ссылки и метки</span><code>b2b-coder</code></li>
+      <li><b>Контролер</b><span>Смотрит на письмо глазами клиента, редактора и юриста. Файлы не меняет</span><code>b2b-critic</code></li>
+      <li><b>Выпускающий</b><span>Документ, по которому рассылку запустят без вопросов</span><code>b2b-launcher</code></li>
+      <li><b>Аналитик</b><span>Итоги теста после рассылки и вывод для следующей кампании</span><code>b2b-analyst</code></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="calc">
+    <h2>Хватит ли базы для теста</h2>
+    <p class="intro">В B2B базы небольшие, и многие тесты не могут дать ответа еще до отправки. Этот же расчет делает агент</p>
+    <div class="cal">
+      <form class="panel" onsubmit="return false">
+        <div><label class="f" for="c-base">Адресов в сегменте</label><input type="text" inputmode="numeric" id="c-base" value="24000"></div>
+        <div><label class="f" for="c-rate">Сейчас кликают, % от доставленных</label><input type="text" inputmode="decimal" id="c-rate" value="2,5"></div>
+        <div><label class="f" for="c-lift">Какой прирост ищем, %</label><input type="text" inputmode="decimal" id="c-lift" value="30"><p class="hint">Относительный: с 2,5% до 3,25% это +30%</p></div>
+        <div><label class="f" for="c-k">Вариантов</label><select id="c-k"><option>2</option><option>3</option><option>4</option></select></div>
+        <div><label class="f" for="c-co">Контактов на одну компанию</label><input type="text" inputmode="decimal" id="c-co" value="1,6"><p class="hint">Коллеги ведут себя похоже, поэтому выборка нужна больше. Сходство принято за 0,05</p></div>
+      </form>
+      <div class="panel out" aria-live="polite" id="c-out"></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">Уровень значимости 5% с поправкой на число вариантов, мощность 80%</p>
+  </section>
+
+  <section class="sec" id="check">
+    <h2>Что проверяется само</h2>
+    <p class="intro">С ошибкой письмо не получит статус «готово к запуску»</p>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="panel"><h3>Факты</h3><p>Каждое число и обещание вроде «бесплатно» или «скидка» должно быть в фактах брифа. Неподтвержденный факт держит документ черновиком</p></div>
+      <div class="panel"><h3>Чистота теста</h3><p>Варианты отличаются только тем, что проверяем. Если меняли тему, а разошелся и текст, это ошибка</p></div>
+      <div class="panel"><h3>Образцы</h3><p>В письме не остался текст, цена или имя из примера в каталоге</p></div>
+      <div class="panel"><h3>Тексты</h3><p>Правила отдела: буква «ё», точки, склонение билайн бизнеса, длина темы и прехедера</p></div>
+      <div class="panel"><h3>Блоки</h3><p>Только из каталога, без архивных и без желтых заливок в светлом письме</p></div>
+      <div class="panel"><h3>Итоги</h3><p>Победителя нет, если событий мало, группы разошлись с планом или вместе с кликами выросли отписки</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="example">
+    <h2>Пример: две концепции одного письма</h2>
+    <p class="intro">Письмо о функциях против письма о ситуации клиента. Пример учебный: база, доли и даты условные, факты ждут подтверждения</p>
+    <div class="ab" id="ab"></div>
+    <p style="margin-top:20px"><a href="../campaigns/example-ats/handoff.html">Документ для запуска этого примера</a></p>
+  </section>
+
+  <section class="sec">
+    <h2>Где хранить кампании</h2>
+    <p class="intro">Репозиторий публичный, поэтому рабочие кампании в него не попадают: в них планы, размеры сегментов и результаты. Они остаются в папке <code>campaigns</code> на вашем компьютере, в git лежит только этот пример</p>
+  </section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Письма» · маркетолог · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a></div></footer>
+<script src="../buzz/assets/illustrations.js"></script>
+<script src="assets/blocks.js"></script>
+<script src="assets/blocks-ext.js"></script>
+<script src="assets/blocks-more.js"></script>
+<script src="assets/blocks-market.js"></script>
+<script src="assets/registry.js"></script>
+<script src="../tools/lib/stats.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.CVMStats, M = window.CVMMail;
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (id) { return parseFloat($(id).value.replace(/[\s\u00a0]/g, '').replace(',', '.')); };
+  var nf = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+  // ---------- калькулятор ----------
+  function calc() {
+    var base = num('c-base'), p = num('c-rate') / 100, lift = num('c-lift') / 100, k = +$('c-k').value, co = num('c-co');
+    var out = $('c-out');
+    if (!(base > 0 && p > 0 && p < 1 && lift > 0 && co >= 1 && p * (1 + lift) < 1)) { out.innerHTML = '<h3>Проверьте числа</h3><p>Доли от 0 до 100%, контактов на компанию не меньше одного</p>'; return; }
+    var a = { p: p, comparisons: k - 1, de: S.deff(co) };
+    var need = S.sampleSize({ p: p, lift: lift, comparisons: k - 1, de: a.de }), can = Math.floor(base / k);
+    var seen = S.mde({ p: p, n: can, comparisons: k - 1, de: a.de });
+    var t, d;
+    if (need > can) { t = 'Базы не хватает'; d = 'Повторите ту же проверку в ' + Math.ceil(need / can) + ' рассылках, сравните более разные письма или отправьте одно лучшее'; }
+    else if (need * k <= base * 0.6) { t = 'Хватит части базы'; d = 'Проверьте на ' + nf(need * k) + ' адресах, победителя отправьте остальным ' + nf(base - need * k); }
+    else { t = 'Хватает, если отправить на всю базу'; d = 'Разделите сегмент поровну и отправьте варианты одновременно'; }
+    out.innerHTML = '<h3>' + t + '</h3><p>' + d + '</p><dl><dt>Нужно на вариант</dt><dd>' + nf(need) + '</dd><dt>Есть на вариант</dt><dd>' + nf(can) + '</dd><dt>Самый малый заметный прирост</dt><dd>' + (seen == null ? 'нет' : '+' + Math.ceil(seen * 100) + '%') + '</dd></dl>';
+  }
+  ['c-base', 'c-rate', 'c-lift', 'c-k', 'c-co'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  calc();
+  // ---------- пример ----------
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var box = $('ab');
+  Promise.all(['A', 'B'].map(function (v) { return fetch('../campaigns/example-ats/letters/' + v + '.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); })).then(function (L) {
+    box.innerHTML = L.map(function (l, i) {
+      var html = M.parts.body(l.parts.map(function (p) { return M.get(p[0], p[1]); }).join('')) + M.get(l.foot);
+      return '<article><h3>' + (i ? 'Вариант B: ситуация клиента' : 'Вариант A: функции продукта') + '</h3><p class="env"><b>' + esc(l.subject) + '</b><br>' + esc(l.preheader) + '</p><div class="pv" inert><div class="z"><div class="ml">' + html + '</div></div></div></article>';
+    }).join('');
+    var fit = function () { document.querySelectorAll('.ab .pv').forEach(function (el) { el.style.setProperty('--z', el.clientWidth / 720); }); };
+    fit(); window.addEventListener('resize', fit);
+  }).catch(function () { box.innerHTML = '<p class="muted">Письма примера видны на сайте или через локальный сервер: файл с диска браузер загрузить не дает</p>'; });
+})();
+</script>
+</body>
+</html>
