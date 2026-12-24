@@ -1,0 +1,25 @@
+{
+  "element": "concept",
+  "unit": "company",
+  "metric": "ctr",
+  "variants": 2,
+  "notes": [],
+  "groups": {
+    "A": 12000,
+    "B": 12000
+  },
+  "alpha": 0.05,
+  "power": 0.8,
+  "design_effect": 1.03,
+  "base": 24000,
+  "baseline": 0.0253,
+  "target_lift": 0.3,
+  "need_per_variant": 7928,
+  "available_per_variant": 12000,
+  "detectable_lift": 0.2408,
+  "enough": true,
+  "design": "split",
+  "per_variant": 12000,
+  "rest": 0,
+  "title": "Тест на всей базе: по 12 000 на вариант"
+}
