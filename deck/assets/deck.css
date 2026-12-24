@@ -92,3 +92,8 @@
 .check label{display:flex;gap:10px;font-size:15px;padding:6px 8px;border-radius:10px;cursor:pointer}
 .check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--vi);flex:none}
 .check input:checked+span{color:var(--mut);text-decoration:line-through}
+
+/* быстрый путь: простые шаблоны одним файлом */
+.dk-easy{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0;padding:18px 22px;border-radius:20px;background:var(--y-soft)}
+.dk-easy p{margin:0;flex:1 1 300px}
+.legend h3{margin:22px 0 6px}

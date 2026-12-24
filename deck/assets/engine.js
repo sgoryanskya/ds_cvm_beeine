@@ -93,12 +93,16 @@
 
   // ---------- измерение текста ----------
   const mx = canvas(8, 8).getContext('2d');
-  const FAM = 'BeelineSans, Arial, sans-serif';
+  // шрифт: Beeline Sans нужно установить, Arial есть на любом Mac и Windows. Размеры текста считаются по выбранному
+  const FONTS = { beeline: { name: 'Beeline Sans', css: 'BeelineSans,Arial,sans-serif', lh: 1.085 }, arial: { name: 'Arial', css: "Arial,'Liberation Sans',Helvetica,sans-serif", lh: 1.149 } };
+  let font = 'beeline';
+  const setFont = (f) => { if (FONTS[f] && f !== font) font = f; };
+  const fam = () => FONTS[font].css, fw = (w) => (font === 'arial' ? (w >= 500 ? 700 : 400) : w);
   const ls = (s) => (s >= 60 ? -.035 : s >= 30 ? -.02 : 0);
   const wCache = new Map();
   const tw = (t, s, w) => {
-    const k = t + '|' + w; let v = wCache.get(k);
-    if (v === undefined) { mx.font = `${w} 100px ${FAM}`; v = mx.measureText(t).width / 100; wCache.set(k, v); }
+    const k = t + '|' + fw(w) + font; let v = wCache.get(k);
+    if (v === undefined) { mx.font = `${fw(w)} 100px ${fam()}`; v = mx.measureText(t).width / 100; wCache.set(k, v); }
     return (v + ls(s) * t.length) * s * 1.008;
   };
   // предлоги и короткие слова не остаются в конце строки
@@ -218,6 +222,13 @@
         y += ph;
       });
       return { y, k };
+    }
+    // поле шаблона: в PowerPoint это заполнитель, его видно в «Создать слайд». kind: title, body, pic. Текст должен помещаться и в Beeline Sans, и в Arial
+    field(b, t, o) {
+      o = { s: 24, w: 400, lh: 1.3, a: 'l', v: 't', kind: 'body', ...o }; const list = Array.isArray(t) ? t : String(t || '').split('\n'), ind = o.bl ? o.s * 1.1 : 0, gap = o.s * (o.bl ? .45 : .35);
+      const was = font, big = ['beeline', 'arial'].some((f) => { setFont(f); let h = gap * (list.length - 1), bad = false; list.forEach((l) => { const m = wrap(l, o.s, o.w, b.w - ind); h += m.n * o.s * o.lh; bad = bad || m.wide > b.w - ind; }); return h > b.h + 2 || bad; }); setFont(was);
+      if (big && o.kind !== 'pic') this.warn.push('поле не помещается: ' + list[0]);
+      return this.add({ k: 'field', x: b.x, y: b.y, w: b.w, h: b.h, list, s: o.s, fw: o.w, lh: o.lh, a: o.a, v: o.v, bl: o.bl, ind, gap, kind: o.kind, hint: o.hint, r: o.r || 0, bg: o.bg, c: o.c || b.ink || this.T.ink });
     }
     text(b, t, o) {
       o = o || {}; const s0 = o.s || 20;
@@ -357,14 +368,18 @@
         const fr = i.glass ? frost(S, i) : ''; if (fr) { const bg = bgOf(S); return `<div class="gl" style="${box(i)}border-radius:${n1(i.r)}px;background:#${S.T.base}${bg ? ` url(${bg.url}) ${n1(-i.x)}px ${n1(-i.y)}px/${S.W}px ${S.H}px` : ''}">${fr}<i style="inset:0;border-radius:${n1(i.r)}px;background:${css(i.fill)};${ln}"></i></div>`; }
         return `<div style="${box(i)}border-radius:${i.k === 'oval' ? '50%' : n1(i.r) + 'px'};background:${css(i.fill, i.op)};${ln}${dash}"></div>`;
       }
-      case 'text': return `<div class="t" style="${box(i)}font:${i.fw} ${i.s}px/${i.lh} BeelineSans,Arial,sans-serif;color:#${i.c};letter-spacing:${ls(i.s)}em;text-align:${{ l: 'left', c: 'center', r: 'right' }[i.a]};${i.v === 'm' ? 'display:flex;align-items:center;justify-content:' + { l: 'flex-start', c: 'center', r: 'flex-end' }[i.a] + ';' : ''}${i.one ? 'white-space:nowrap' : ''}">${esc(i.t)}</div>`;
+      case 'text': return `<div class="t" style="${box(i)}font:${fw(i.fw)} ${i.s}px/${i.lh} ${fam()};color:#${i.c};letter-spacing:${ls(i.s)}em;text-align:${{ l: 'left', c: 'center', r: 'right' }[i.a]};${i.v === 'm' ? 'display:flex;align-items:center;justify-content:' + { l: 'flex-start', c: 'center', r: 'flex-end' }[i.a] + ';' : ''}${i.one ? 'white-space:nowrap' : ''}">${esc(i.t)}</div>`;
+      case 'field': {
+        if (i.kind === 'pic') { const q = Math.min(72, i.w * .3, i.h * .3); return `<div style="${box(i)}border-radius:${n1(i.r)}px;background:#${i.bg};display:flex;align-items:center;justify-content:center"><svg width="${n1(q)}" height="${n1(q * .8)}" viewBox="0 0 50 40" fill="none" stroke="#${i.c}" stroke-width="3.5" stroke-linejoin="round"><rect x="2" y="2" width="46" height="36" rx="6"/><circle cx="14" cy="13" r="3.5"/><path d="M4 33l14-13 9 8 8-10 11 14"/></svg></div>`; }
+        return `<div class="t" style="${box(i)}font:${fw(i.fw)} ${i.s}px/${i.lh} ${fam()};color:#${i.c};letter-spacing:${ls(i.s)}em;text-align:${{ l: 'left', c: 'center', r: 'right' }[i.a]};display:flex;flex-direction:column;justify-content:${{ t: 'flex-start', m: 'center', b: 'flex-end' }[i.v]};gap:${n1(i.gap)}px">${i.list.map((l, k) => `<span style="position:relative;padding-left:${n1(i.ind)}px">${i.bl ? `<span style="position:absolute;left:0">${i.bl === 'n' ? k + 1 + '.' : '•'}</span>` : ''}${esc(nb(l))}</span>`).join('')}</div>`;
+      }
       case 'img': { const src = i.key === 'orb' ? orbImg(i.kind).url : LOGO[i.key]; return `<img alt="" src="${src}" style="${box(i)}">`; }
       case 'icon': return `<div style="${box(i)}">${root.CVMIll.ink(i.id, i.w, '#' + i.c)}</div>`;
       case 'line': { const x = Math.min(i.x1, i.x2) - 14, y = Math.min(i.y1, i.y2) - 14, w = Math.abs(i.x1 - i.x2) + 28, h = Math.abs(i.y1 - i.y2) + 28, a = Math.atan2(i.y2 - i.y1, i.x2 - i.x1), e = [i.x2 - x, i.y2 - y], q = 6 + i.lw * 2.2; const p = (d) => `${n1(e[0] - Math.cos(a + d) * q)} ${n1(e[1] - Math.sin(a + d) * q)}`; return `<svg style="left:${n1(x)}px;top:${n1(y)}px" width="${n1(w)}" height="${n1(h)}"><path d="M${n1(i.x1 - x)} ${n1(i.y1 - y)}L${n1(e[0])} ${n1(e[1])}${i.arrow ? `M${p(.5)}L${n1(e[0])} ${n1(e[1])}L${p(-.5)}` : ''}" fill="none" stroke="#${i.c}" stroke-width="${i.lw}" stroke-linecap="round" stroke-linejoin="round"${i.dash ? ' stroke-dasharray="2 9"' : ''}/></svg>`; }
       case 'poly': { const xs = i.pts.map((p) => p[0]), ys = i.pts.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys); return `<svg style="left:${n1(x)}px;top:${n1(y)}px" width="${n1(Math.max(...xs) - x)}" height="${n1(Math.max(...ys) - y)}"><path d="M${i.pts.map((p) => n1(p[0] - x) + ' ' + n1(p[1] - y)).join('L')}Z" fill="#${i.fill}"${i.op != null ? ` opacity="${i.op}"` : ''}/></svg>`; }
-      case 'chart': return `<svg style="left:${n1(i.x)}px;top:${n1(i.y)}px;font-family:BeelineSans,Arial" width="${n1(i.w)}" height="${n1(i.h)}">${chartHTML(i)}</svg>`;
+      case 'chart': return `<svg style="left:${n1(i.x)}px;top:${n1(i.y)}px;font-family:${fam()}" width="${n1(i.w)}" height="${n1(i.h)}">${chartHTML(i)}</svg>`;
       case 'table': {
-        const cell = (c, x, y, w, h, head, a) => { const col = head ? i.sub : c.c || (c.good === 1 ? i.goodC : c.good === 0 ? i.badC : i.ink); const mark = c.good != null ? `<svg class="ar" width="${i.fs * .7}" height="${i.fs * .7}" viewBox="0 0 10 10"><path d="${/^[−-]/.test(c.t) ? 'M0 1H10L5 9Z' : 'M0 9H10L5 1Z'}" fill="#${col}"/></svg>` : ''; return `<div class="t c" style="left:${n1(x)}px;top:${n1(y)}px;width:${n1(w)}px;height:${n1(h)}px;padding:0 ${i.p}px;font:${head ? 500 : c.b || c.good != null ? 700 : 400} ${head ? i.hs : i.fs}px/1.2 BeelineSans,Arial,sans-serif;color:#${col};${c.fill ? `background:#${c.fill};` : ''}justify-content:${a === 'r' ? 'flex-end;text-align:right' : a === 'c' ? 'center;text-align:center' : 'flex-start'}">${mark}<span>${esc(c.t)}</span></div>`; };
+        const cell = (c, x, y, w, h, head, a) => { const col = head ? i.sub : c.c || (c.good === 1 ? i.goodC : c.good === 0 ? i.badC : i.ink); const mark = c.good != null ? `<svg class="ar" width="${i.fs * .7}" height="${i.fs * .7}" viewBox="0 0 10 10"><path d="${/^[−-]/.test(c.t) ? 'M0 1H10L5 9Z' : 'M0 9H10L5 1Z'}" fill="#${col}"/></svg>` : ''; return `<div class="t c" style="left:${n1(x)}px;top:${n1(y)}px;width:${n1(w)}px;height:${n1(h)}px;padding:0 ${i.p}px;font:${fw(head ? 500 : c.b || c.good != null ? 700 : 400)} ${head ? i.hs : i.fs}px/1.2 ${fam()};color:#${col};${c.fill ? `background:#${c.fill};` : ''}justify-content:${a === 'r' ? 'flex-end;text-align:right' : a === 'c' ? 'center;text-align:center' : 'flex-start'}">${mark}<span>${esc(c.t)}</span></div>`; };
         let s = '', x = i.x;
         i.C.forEach((c, k) => { if (i.hh) s += cell(c, x, i.y, i.W[k], i.hh, 1, c.a); i.R.forEach((r, j) => { s += cell(r[k], x, i.y + i.hh + j * i.rh, i.W[k], i.rh, 0, c.a); }); x += i.W[k]; });
         i.R.forEach((r, j) => { if (j || i.hh) s += `<div style="left:${n1(i.x)}px;top:${n1(i.y + i.hh + j * i.rh)}px;width:${n1(i.w)}px;height:1px;background:#${i.line}"></div>`; });
@@ -375,5 +390,5 @@
   };
   const html = (S) => `<div class="sl" style="width:${S.W}px;height:${S.H}px;background:#${S.T.base}${S.T.blobs.length ? ` url(${bgImg(S.T.id, S.fmt, S.v).url}) 0 0/100% 100%` : ''}">${S.items.map((i) => item(i, S)).join('')}</div>`;
   const ready = Promise.all([400, 500, 700, 900].map((w) => document.fonts.load(`${w} 40px BeelineSans`, 'Аб1'))).then(() => wCache.clear(), () => {});
-  root.CVMSlide = { FORMATS, THEMES, ACC, TINT, Slide, html, bgImg, orbImg, tw, ls, ready, LOGO, IMG, frostImg, fmtN };
+  root.CVMSlide = { FORMATS, THEMES, ACC, TINT, Slide, html, bgImg, orbImg, tw, ls, wrap, nb, FONTS, setFont, font: () => font, ready, LOGO, IMG, frostImg, fmtN };
 })(window);
