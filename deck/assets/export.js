@@ -47,7 +47,7 @@
         s.addText(t, { ...b, w: (i.w + pad) / IN, margin: 0, fontSize: Math.round(i.s * 7.5) / 10, color: i.c, align: { l: 'left', c: 'center', r: 'right' }[i.a], valign: i.v === 'm' ? 'middle' : 'top', charSpacing: X.ls(i.s) * i.s * .75, lineSpacingMultiple: Math.round(i.lh / 1.085 * 100) / 100, wrap: !i.one, fit: 'none', lang: 'ru-RU', ...face(i.fw) });
       } else if (i.k === 'img') {
         if (i.key === 'orb') s.addImage({ data: X.orbImg(i.kind).data, ...b });
-        else s.addImage({ data: await raster(i.key, await (await fetch(X.LOGO[i.key])).text(), 888, 136), ...b });
+        else s.addImage({ data: await raster(i.key, await (await fetch(X.LOGO[i.key])).text(), ...(i.key === 'ball' ? [1200, 1200] : [888, 136])), ...b });
       } else if (i.k === 'icon') s.addImage({ data: await icon(i.id, i.c), ...b });
       else if (i.k === 'line') s.addShape('line', { x: Math.min(i.x1, i.x2) / IN, y: Math.min(i.y1, i.y2) / IN, w: Math.abs(i.x1 - i.x2) / IN, h: Math.abs(i.y1 - i.y2) / IN, flipH: i.x2 < i.x1, flipV: i.y2 < i.y1, line: { color: i.c, width: i.lw * .75, dashType: i.dash ? 'sysDot' : 'solid', endArrowType: i.arrow ? 'triangle' : 'none' } });
       else if (i.k === 'poly') { const xs = i.pts.map((q) => q[0]), ys = i.pts.map((q) => q[1]), x = Math.min(...xs), y = Math.min(...ys); s.addShape('custGeom', { x: x / IN, y: y / IN, w: (Math.max(...xs) - x) / IN, h: (Math.max(...ys) - y) / IN, fill: fillOf(i.fill, i.op), points: [...i.pts.map((q, k) => ({ x: (q[0] - x) / IN, y: (q[1] - y) / IN, moveTo: k === 0 })), { close: true }] }); }

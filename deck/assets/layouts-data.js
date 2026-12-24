@@ -11,7 +11,7 @@
   const s1 = (S, vals, c, name) => [{ name: name || 'значение', vals, c: c || S.T.hi }];
   const two = (S) => [S.T.hi, S.T.id === 'yellow' ? '9A7600' : S.T.dark ? 'C9CDCD' : A.blue];
   const three = (S) => [S.T.hi, S.T.id === 'yellow' ? '9A7600' : S.T.dark ? '8FB4FF' : A.blue, S.T.id === 'yellow' ? 'FFFFFF' : S.T.dark ? 'F2A3C6' : A.pink];
-  const lcOf = (c) => (['FFC800', 'FFFFFF', 'C9CDCD', '8FB4FF', 'F2A3C6', 'C9CBCB', 'C6C4BC', 'BFC7D6', 'C99A00'].includes(c) ? '141414' : 'FFFFFF');
+  const lcOf = (c) => (['FFC800', 'FFFFFF', 'C9CDCD', '8FB4FF', 'F2A3C6', 'C9CBCB', 'C6C4BC', 'BFC7D6', 'CBC8BE', 'C99A00'].includes(c) ? '141414' : 'FFFFFF');
   // график на плашке или прямо на фоне
   const wrap = (S, b, plate) => (plate ? S.panel(b, 'card', 28) : b);
   // боковой вывод

@@ -17,6 +17,10 @@
   const LIGHT = { ink: '141414', sub: '5F6363', line: 'DCDDDD', hi: 'FFC800', ctx: 'C9CBCB', track: 'E4E6E6', good: '1B7A43', bad: 'C2332B', goodF: '2E9E5B', badF: 'E5483F' };
   const THEMES = {
     light: { ...LIGHT, id: 'light', name: 'Светлая', base: 'FFFFFF', blobs: [], card: 'F3F3F3' },
+    biz: { ...LIGHT, id: 'biz', name: 'Билайн бизнес', base: 'FFFFFF', still: 1, hs: 48, sub: '5F6363', blobs: [['200,203,205', .46, 1.02, 1.04, .62]], card: 'FFFFFF', edge: 'E1E2E2', black: '141414' },
+    black: { id: 'black', name: 'Черная', dark: 1, base: '141414', hs: 48, ink: 'FFFFFF', sub: 'CDD0D0', line: '4A4E4E', hi: 'FFC800', ctx: '8D9292', track: '3F4242', good: '8FE3AF', bad: 'FFB3AC', goodF: '5CCB8A', badF: 'FF8379', blobs: [], card: '2A2C2C' },
+    cream: { ...LIGHT, id: 'cream', name: 'Кремовая', glass: 1, base: 'FFFEFB', sub: '565A5A', line: 'E6E0CF', ctx: 'CBC8BE', track: 'EFEAD9',
+      blobs: [['255,222,120', .62, .98, .04, .5], ['255,234,170', .5, .02, 1, .45], ['255,246,220', .6, .5, .5, .5]], card: g2('FFFFFF', .9, 'FBF7EC', .7) },
     warm: { ...LIGHT, id: 'warm', name: 'Стекло теплое', glass: 1, base: 'FFF9EA', sub: '565A5A', line: 'E3DCC8', ctx: 'C6C4BC', track: 'EDE6D2',
       blobs: [['255,200,0', .75, .9, .12, .62], ['255,168,120', .5, .08, .95, .55], ['255,226,130', .7, .35, .1, .5], ['190,215,255', .55, .72, 1.02, .5]], card: g2('FFFFFF', .84, 'FFFFFF', .5) },
     cool: { ...LIGHT, id: 'cool', name: 'Стекло холодное', glass: 1, base: 'F1F5FF', sub: '565A5A', line: 'D5DCEC', ctx: 'BFC7D6', track: 'DDE4F2',
@@ -44,7 +48,7 @@
     const T = THEMES[th], F = FORMATS[f], c = canvas(F.w / 2, F.h / 2), x = c.getContext('2d'), R = Math.max(F.w, F.h);
     x.scale(.5, .5); x.fillStyle = '#' + T.base; x.fillRect(0, 0, F.w, F.h);
     T.blobs.forEach((b) => {
-      const px = (v & 1 ? 1 - b[2] : b[2]) * F.w, py = (v & 2 ? 1 - b[3] : b[3]) * F.h, r = b[4] * R;
+      const px = (v & 1 && !T.still ? 1 - b[2] : b[2]) * F.w, py = (v & 2 && !T.still ? 1 - b[3] : b[3]) * F.h, r = b[4] * R;
       const g = x.createRadialGradient(px, py, 0, px, py, r);
       Array.from({ length: 17 }, (_, i) => i / 16).forEach((s) => g.addColorStop(s, `rgba(${b[0]},${(b[1] * Math.pow(Math.cos(s * Math.PI / 2), 2)).toFixed(3)})`));
       x.fillStyle = g; x.fillRect(0, 0, F.w, F.h);
@@ -149,7 +153,9 @@
     orbIn(b, kind, max) { const d = Math.min(b.w, b.h, max || 1e4) * .96; return this.orb(b.x + b.w / 2, b.y + b.h / 2, d, kind); }
     // главный шар: на желтом фоне графитовый
     main() { return this.T.id === 'yellow' ? 'd' : 'y'; }
-    second() { return this.T.id === 'light' ? null : 'glass'; }
+    second() { return this.T.glass ? 'glass' : null; }
+    // фирменный полосатый шар: крупно в углу обложки или мелко как знак
+    ball(cx, cy, d) { return this.add({ k: 'img', key: 'ball', x: cx - d / 2, y: cy - d / 2, w: d, h: d }); }
     // кружок со знаком или номером: [заливка, цвет знака]. Ярких элементов на слайде не больше трех, поэтому в длинных списках кружки спокойные
     dot(tone) { const T = this.T, y = T.id === 'yellow'; if (tone === 'y' || tone === 'dark') return y ? ['FFC800', '141414'] : ['FFFFFF', '141414']; this.mk++; if (this.calm) return T.dark ? ['6B6F6F', 'FFFFFF'] : ['FFFFFF', '141414']; return y ? ['3F4242', 'FFFFFF'] : ['FFC800', '141414']; }
     // дуга кольца от a до b (доли круга)
@@ -160,11 +166,11 @@
       if (tone === 'y' && T.id === 'yellow') tone = 'dark';
       const r = Math.min(this.o.r || 32, b.h * .32, b.w * .32);
       if (tone === 'y' || (tone === 'dark' && T.id === 'yellow')) this.br++;
-      let fill = T.card, ink = T.ink, sub = T.sub, line = T.glass ? { c: 'FFFFFF', a: T.dark ? .34 : .95 } : null;
-      if (tone === 'y') { fill = T.glass ? g2('FFDE66', .97, 'FFC800', .92) : 'FFC800'; ink = '141414'; sub = '3A3000'; if (T.dark) line = { c: 'FFFFFF', a: .6 }; }
-      else if (tone === 'dark') { fill = T.dark ? g2('FFFFFF', .34, 'FFFFFF', .18) : g2('5D6262', .98, '3F4242', .98); ink = 'FFFFFF'; sub = 'E3E5E5'; line = T.glass ? { c: 'FFFFFF', a: .4 } : null; }
+      let fill = T.card, ink = T.ink, sub = T.sub, line = T.glass ? { c: 'FFFFFF', a: T.dark ? .34 : .95 } : T.edge ? { c: T.edge, a: 1 } : null;
+      if (tone === 'y') { fill = T.glass ? g2('FFDE66', .97, 'FFC800', .92) : 'FFC800'; ink = '141414'; sub = '3A3000'; line = T.glass ? { c: 'FFFFFF', a: T.dark ? .6 : .95 } : null; }
+      else if (tone === 'dark') { fill = T.black ? T.black : T.dark && !T.glass ? '3F4242' : T.dark ? g2('FFFFFF', .34, 'FFFFFF', .18) : g2('5D6262', .98, '3F4242', .98); ink = 'FFFFFF'; sub = 'E3E5E5'; line = T.glass ? { c: 'FFFFFF', a: .4 } : null; }
       else if (TINT[tone] || tone === 'white') { fill = tone === 'white' ? 'FFFFFF' : T.glass ? g2('FFFFFF', .95, TINT[tone], .95) : TINT[tone]; ink = '141414'; sub = '565A5A'; if (tone === 'white' && !T.glass) line = { c: 'DCDDDD', a: 1 }; }
-      this.rect(b, { r, fill, line, glass: T.glass && tone === 'card' ? 1 : 0, sh: T.glass ? 1 : 0 });
+      this.rect(b, { r, fill, line, glass: T.glass && tone === 'card' ? 1 : 0, sh: T.glass || T.edge ? 1 : 0 });
       const q = p == null ? Math.max(16, Math.min(30, b.w * .1, b.h * .13)) : p;
       return { x: b.x + q, y: b.y + q, w: b.w - 2 * q, h: b.h - 2 * q, ink, sub, tone };
     }
@@ -236,7 +242,7 @@
       if (lg && !this.tall) this.logo(this.W - m - 176, m);
       if (lg && this.tall) this.logo(m, m);
       const y0 = m - 4 + (lg && this.tall ? 48 : 0), W = this.W - 2 * m - (lg && !this.tall ? 210 : 0);
-      const parts = [{ t: title, s: this.tall ? 44 : 40, w: 700, max: 3, lh: 1.08 }];
+      const parts = [{ t: title, s: this.tall ? 44 : this.W < 1000 ? 40 : this.T.hs || 40, w: 700, max: 3, lh: 1.08 }];
       if (o.sub) parts.push({ t: o.sub, s: 20, c: 'sub', gap: 8 });
       const r = this.flow({ x: m, y: y0, w: W, h: this.tall ? 210 : 138 }, parts);
       if (o.foot !== false) this.foot(o.foot);
@@ -342,7 +348,7 @@
       return c.toDataURL('image/png');
     });
   };
-  const LOGO = { 'logo-light': '../email/assets/img/logo-light.svg', 'logo-dark': '../email/assets/img/logo-dark.svg' };
+  const LOGO = { 'logo-light': '../email/assets/img/logo-light.svg', 'logo-dark': '../email/assets/img/logo-dark.svg', ball: 'assets/img/ball.svg' };
   const item = (i, S) => {
     switch (i.k) {
       case 'rect': case 'oval': {
