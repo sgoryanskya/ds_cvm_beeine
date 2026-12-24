@@ -690,6 +690,7 @@
       if (st.foot === 'footer.short') checks.push({ level: 'info', rule: 'unsubscribe.service', message: 'Сервисный подвал без отписки: так можно только для писем без рекламы (уведомления, счета, плановые работы). Для акции и продажи нужен footer.std', where: 'foot' });
       else checks.push({ level: 'error', rule: 'unsubscribe', message: 'В письме нет ссылки {unsubscribe}: в рекламном письме отписка обязательна (38‑ФЗ, ст. 18)', where: 'foot' });
     }
+    if (!r.html.includes('{antibot}')) checks.push({ level: 'error', rule: 'antibot', message: 'В письме нет метки {antibot}: без нее платформа не отсеет клики ботов', where: 'foot' });
     if (!r.html.includes('{messageopened}')) checks.push({ level: 'warn', rule: 'pixel', message: 'Нет пикселя {messageopened}: открытия не посчитаются', where: 'foot' });
     const files = await Promise.all(r.blobs.map(async ([n, b]) => ({ name: n, size: b.size, b64: await toB64(b) })));
     return {
