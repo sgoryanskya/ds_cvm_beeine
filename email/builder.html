@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Конструктор писем</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="assets/email.css">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+  .tool{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start;padding-block:20px 60px}
+  @media (max-width:1080px){.tool{grid-template-columns:minmax(0,1fr)}}
+  .side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  @media (max-width:1080px){.side{position:static;max-height:none}}
+  .fld{margin-top:12px}
+  .fld:first-child{margin-top:0}
+  .rowb{display:flex;gap:6px}
+  .rowb select{flex:1;min-width:0}
+  .sh{font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .bl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+  .bl li{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px 4px 4px 10px;background:var(--surface)}
+  .bl li[aria-current="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .bl .nm{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:6px 0;color:var(--ink)}
+  .bl .nm small{display:block;font-size:11px;color:var(--mut);font-family:ui-monospace,Menlo,monospace}
+  .bl .nm .wn{color:#B26A00}
+  .ib{flex:none;width:30px;height:30px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:15px;cursor:pointer;color:var(--sub)}
+  .ib:hover{background:var(--surface-2);color:var(--ink)}
+  .ib[disabled]{opacity:.3;cursor:default;background:transparent}
+  .ed{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#FCFBFE}
+  .ed h3{font-size:15px;font-weight:700}
+  .ed .desc{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+  .ed .fld label.f{display:flex;justify-content:space-between;gap:8px}
+  .ed .fld label.f code{font-size:11px;color:var(--mut);font-weight:400}
+  .ed textarea{min-height:64px;font-size:14px}
+  .ed textarea.js{font-family:ui-monospace,Menlo,monospace;font-size:12px;min-height:110px}
+  .ed .bad{border-color:#D33}
+  .chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500}
+  .stage-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .stage-h h1{font-size:22px;font-weight:700;margin-right:auto}
+  .stage{background:var(--surface-2);border-radius:var(--r);padding:24px 0;overflow:auto}
+  .frame{margin:0 auto;width:720px;transition:width .2s}
+  .frame.w360{width:360px}
+  .frame [data-i]{cursor:pointer}
+  .frame [data-i]:hover{outline:2px dashed rgba(107,78,255,.45);outline-offset:2px}
+  .frame [data-sel]{outline:3px solid var(--vi,#6B4EFF)!important;outline-offset:2px}
+  .checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .checks .pill{height:auto;min-height:26px;white-space:normal;padding:4px 10px;line-height:1.3}
+  .checks .pill.err{background:#FDE7E7;color:#B3261E}
+  .empty-l{padding:60px 20px;text-align:center;color:var(--mut)}
+  dialog{border:0;border-radius:22px;padding:0;max-width:min(960px,calc(100vw - 32px));width:100%;box-shadow:0 30px 80px -20px rgba(20,10,70,.5)}
+  dialog::backdrop{background:rgba(20,16,40,.45)}
+  .dlg{padding:22px}
+  .dlg h2{font-size:22px}
+  .dlg textarea{min-height:340px;font-family:ui-monospace,Menlo,monospace;font-size:12px;margin-top:12px}
+  .dlg .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+  .dlg .seg{margin-top:12px}
+  .msg-st{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.45}
+  .msg-st ul{margin:6px 0 0 18px;padding:0}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="../buzz/index.html">Канал в Buzz</a>
+    <a href="index.html" aria-current="page">Письма</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <nav class="etabs" aria-label="Раздел «Письма»">
+    <a href="index.html">Гайд</a>
+    <a href="catalog.html">Компоненты <i>169</i></a>
+    <a href="layouts.html">Макеты <i>20</i></a>
+    <a href="market.html">Рынок</a>
+    <a href="builder.html" aria-current="page">Конструктор</a>
+  </nav>
+</div>
+
+<div class="wrap tool">
+  <aside class="side" aria-label="Настройки письма">
+    <div class="fld"><label class="f" for="start">Начать с</label>
+      <div class="rowb"><select id="start"></select><button class="btn" id="apply-start" type="button">Собрать</button></div>
+      <div class="hint">Макет заменяет текущее письмо. Черновик хранится в этом браузере</div>
+    </div>
+    <div class="fld"><label class="f" for="subject">Тема письма</label><input type="text" id="subject" placeholder="До 60 знаков"></div>
+    <div class="fld"><label class="f" for="pre">Прехедер</label><input type="text" id="pre" placeholder="Текст рядом с темой в списке писем"></div>
+    <div class="fld"><label class="f" for="theme">Письмо</label>
+      <select id="theme"><option value="l">Светлое</option><option value="dk">Темное</option></select>
+    </div>
+
+    <div class="sh">Блоки письма</div>
+    <ol class="bl" id="blocks" aria-label="Блоки письма"></ol>
+    <div class="fld"><label class="f" for="add">Добавить блок</label>
+      <div class="rowb"><select id="add"></select><button class="btn" id="add-btn" type="button">Добавить</button></div>
+      <div class="hint">Блок встанет после выбранного. Все варианты с превью в <a href="catalog.html" target="_blank" rel="noopener">каталоге компонентов</a></div>
+    </div>
+    <div class="fld"><label class="f" for="foot">Подвал</label><select id="foot"></select></div>
+
+    <div id="editor"></div>
+
+    <details class="fld" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+      <summary style="font-weight:700;cursor:pointer">Кампания и ссылки для архива</summary>
+      <div class="fld" style="display:grid;grid-template-columns:1fr 90px;gap:8px">
+        <div><label class="f" for="c-n">Номер кампании</label><input type="text" id="c-n" data-camp="n" placeholder="160020" inputmode="numeric"></div>
+        <div><label class="f" for="c-v">Вариант</label><input type="text" id="c-v" data-camp="v" placeholder="A"></div>
+      </div>
+      <div class="fld"><label class="f" for="c-url">Ссылка кнопки и имиджа</label><input type="text" id="c-url" data-camp="url" placeholder="https://beeline.ru/business/..."></div>
+      <div class="fld" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><label class="f" for="c-utm">utm_campaign</label><input type="text" id="c-utm" data-camp="utm" placeholder="contactai"></div>
+        <div><label class="f" for="c-src">utm_source</label><input type="text" id="c-src" data-camp="source" placeholder="cvm"></div>
+      </div>
+      <div class="hint">Из номера получаются имена архива и картинок (cbm_n160020-A-B2B-…, picture_n160020.jpg). К ссылке добавятся utm_medium=email, utm_content=${Подмеханика}, utm_term (img, but, link) и camp=${Номер_кампании}</div>
+    </details>
+  </aside>
+
+  <section aria-label="Превью">
+    <div class="stage-h">
+      <h1 id="ltitle">Письмо</h1>
+      <div class="seg" role="group" aria-label="Ширина" id="seg-w"><button type="button" data-v="720">Десктоп 720</button><button type="button" data-v="360">Телефон 360</button></div>
+      <div class="seg" role="group" aria-label="Тема почты" id="seg-t"><button type="button" data-v="own">Как задано</button><button type="button" data-v="inv">Инверсия почты</button></div>
+      <button class="btn" type="button" id="open-json">JSON</button>
+      <button class="btn pri" type="button" id="export">Выгрузить HTML</button>
+    </div>
+    <div class="stage"><div class="frame" id="frame"></div></div>
+    <div class="checks" id="checks" aria-label="Проверка письма"></div>
+  </section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Письма» · конструктор писем · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
+
+<dialog id="dj"><div class="dlg">
+  <h2>Письмо в формате JSON</h2>
+  <p class="muted small" style="margin-top:6px">Тот же формат, что у макетов в <code>layouts.js</code>: блоки списком <code>[код, параметры]</code> и подвал. Скопируйте, чтобы сохранить письмо, или вставьте JSON, который собрал Claude, и нажмите «Применить»</p>
+  <textarea id="json" spellcheck="false" aria-label="JSON письма"></textarea>
+  <div class="msg-st" id="json-st"></div>
+  <div class="acts"><button class="btn" type="button" id="json-copy">Копировать</button><button class="btn" type="button" id="json-close">Закрыть</button><button class="btn pri" type="button" id="json-apply">Применить</button></div>
+</div></dialog>
+
+<dialog id="dx"><div class="dlg">
+  <h2>HTML письма</h2>
+  <div class="seg" role="group" aria-label="Вариант выгрузки" id="seg-x"><button type="button" data-v="zip">Архив для рассылки</button><button type="button" data-v="inline">Инлайн-стили</button><button type="button" data-v="css">Стили в &lt;style&gt;</button></div>
+  <div class="msg-st" id="dx-note"></div>
+  <textarea id="html" spellcheck="false" readonly aria-label="HTML письма"></textarea>
+  <div class="acts"><button class="btn" type="button" id="dx-copy">Копировать</button><button class="btn" type="button" id="dx-open">Открыть в новой вкладке</button><button class="btn" type="button" id="dx-close">Закрыть</button><a class="btn pri" id="dx-dl" href="#" download="letter.zip">Скачать .zip</a></div>
+</div></dialog>
+
+<script src="../buzz/assets/illustrations.js"></script>
+<script src="assets/blocks.js"></script>
+<script src="assets/blocks-ext.js"></script>
+<script src="assets/blocks-more.js"></script>
+<script src="assets/blocks-market.js"></script>
+<script src="assets/registry.js"></script>
+<script src="assets/layouts.js"></script>
+<script src="assets/export-head.js"></script>
+<script src="assets/export.js"></script>
+<script src="assets/builder.js"></script>
+</body>
+</html>

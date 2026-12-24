@@ -1,0 +1,563 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Письмо CVM B2B для tools/email-build.js",
+ "description": "Формат «JSON» конструктора email/builder.html. Файл генерирует tools/email-catalog.js, руками не править",
+ "type": "object",
+ "required": [
+  "subject",
+  "preheader",
+  "parts",
+  "foot",
+  "camp"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "name": {
+   "type": "string",
+   "description": "Название кампании: из него имя архива"
+  },
+  "subject": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Тема, до 60 знаков, лучше 30–45: на телефоне видно около 40"
+  },
+  "preheader": {
+   "type": "string",
+   "minLength": 1,
+   "description": "Прехедер, 40–100 знаков: продолжает тему, а не повторяет ее"
+  },
+  "theme": {
+   "enum": [
+    "l",
+    "dk"
+   ],
+   "default": "l",
+   "description": "l светлое письмо, dk темное"
+  },
+  "parts": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 2,
+    "items": false,
+    "prefixItems": [
+     {
+      "type": "string",
+      "enum": [
+       "first.ill",
+       "first.illdate",
+       "first.text",
+       "first.textdate",
+       "first.partner",
+       "mkt.usage",
+       "mkt.limit",
+       "mkt.limit2",
+       "mkt.login",
+       "mkt.bill",
+       "mkt.billauto",
+       "mkt.trial",
+       "mkt.renew",
+       "mkt.action",
+       "mkt.news",
+       "mkt.digest",
+       "mkt.letter",
+       "mkt.help",
+       "mkt.nps",
+       "mkt.yesno",
+       "mkt.foot",
+       "info.text",
+       "info.list",
+       "info.lead",
+       "info.center",
+       "info.sections",
+       "info.divided",
+       "info.example",
+       "info.ps",
+       "info.plain",
+       "text.cols",
+       "text.more",
+       "text.faq",
+       "text.state",
+       "text.sign",
+       "text.post",
+       "text.glyph",
+       "list.num",
+       "list.numy",
+       "list.icons",
+       "list.iconpl",
+       "rows.border",
+       "list.ink",
+       "list.checks",
+       "list.cross",
+       "list.chips",
+       "list.twocol",
+       "list.dash",
+       "steps.line",
+       "steps.lead",
+       "steps.desc",
+       "steps.plates",
+       "steps.chain",
+       "steps.boxes",
+       "steps.row",
+       "steps.big",
+       "steps.icons",
+       "steps.cards",
+       "steps.progress",
+       "steps.progress2",
+       "steps.progress3",
+       "steps.current",
+       "steps.done",
+       "steps.stepper",
+       "adv.checks",
+       "adv.checklead",
+       "adv.facts",
+       "adv.cols",
+       "adv.plate",
+       "adv.dots",
+       "adv.two",
+       "adv.stack",
+       "adv.grid4",
+       "adv.yellow",
+       "adv.icons3",
+       "stats.col",
+       "stats.row",
+       "stats.rowy",
+       "stats.price",
+       "stats.big",
+       "stats.grid",
+       "stats.inline",
+       "frame.dashed",
+       "frame.solid",
+       "frame.notes",
+       "frame.soft",
+       "frame.line",
+       "frame.grey",
+       "frame.icon",
+       "frame.chat",
+       "frame.terms",
+       "frame.info",
+       "frame.accent",
+       "frame.deadline",
+       "frame.pair",
+       "divider.dots",
+       "divider.space",
+       "divider.label",
+       "divider.line",
+       "divider.dashed",
+       "divider.num",
+       "divider.icon",
+       "divider.yellow",
+       "divider.or",
+       "divider.heading",
+       "mod.right",
+       "mod.left",
+       "mod.head",
+       "mod.mini",
+       "mod.top",
+       "mod.wide",
+       "mod.under",
+       "tiles.grid",
+       "tiles.icons",
+       "tiles.g3",
+       "tiles.left",
+       "tiles.ways",
+       "tiles.links",
+       "tiles.btn",
+       "tiles.soft",
+       "tiles.row4",
+       "tiles.photo",
+       "offer.price",
+       "offer.old",
+       "offer.promo",
+       "offer.compare",
+       "offer.boxes",
+       "offer.plates",
+       "offer.big",
+       "offer.three",
+       "offer.timer",
+       "offer.list",
+       "offer.coupon",
+       "offer.gift",
+       "mod.product",
+       "mod.products",
+       "product.sale",
+       "product.grid",
+       "fresh.quote",
+       "people.one",
+       "people.two",
+       "people.manager",
+       "people.big",
+       "people.team",
+       "people.review",
+       "cta.one",
+       "cta.two",
+       "cta.note",
+       "cta.banner",
+       "cta.img",
+       "cta.line",
+       "cta.stores",
+       "cta.consult",
+       "cta.limit",
+       "cta.model",
+       "cta.bold"
+      ],
+      "description": "Код блока из email/catalog.json"
+     },
+     {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Параметры блока: ключи из fields в catalog.json. Пустой объект значит текст как в образце. _html: готовая разметка блока из конструктора",
+      "properties": {
+       "ill": {
+        "description": "Иллюстрация: id из illustrations.json или false",
+        "anyOf": [
+         {
+          "enum": [
+           "monitoring",
+           "gifts",
+           "unlimited",
+           "femto",
+           "abonement",
+           "medicine"
+          ]
+         },
+         {
+          "const": false
+         }
+        ]
+       },
+       "_html": {
+        "type": "string"
+       }
+      }
+     }
+    ]
+   },
+   "description": "Блоки сверху вниз, без подвала. Первым блок группы first"
+  },
+  "foot": {
+   "enum": [
+    "foot.apps",
+    "foot.contacts",
+    "foot.min",
+    "foot.unsub",
+    "footer.equip",
+    "footer.kit",
+    "footer.partner",
+    "footer.short",
+    "footer.std",
+    "mkt.foot"
+   ],
+   "description": "Подвал с отпиской: footer.std для обычных писем, footer.short для письма от человека"
+  },
+  "camp": {
+   "type": "object",
+   "required": [
+    "n",
+    "url",
+    "utm"
+   ],
+   "additionalProperties": false,
+   "description": "Данные кампании для архива и ссылок",
+   "properties": {
+    "n": {
+     "type": "string",
+     "pattern": "^\\d{5,7}$",
+     "description": "Номер кампании, например 170001: имя архива cbm_n<n>-… и картинок picture_n<n>"
+    },
+    "v": {
+     "type": "string",
+     "pattern": "^[A-Z]?$",
+     "description": "Вариант теста: A, B, C, D. Пусто, если теста нет"
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https://\\S+$",
+     "description": "Целевая ссылка кнопки, имиджа и ссылок в тексте, без UTM: метки конструктор добавит сам"
+    },
+    "utm": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_\\-]+$",
+     "description": "utm_campaign"
+    },
+    "source": {
+     "type": "string",
+     "default": "cvm",
+     "description": "utm_source, по умолчанию cvm"
+    }
+   }
+  },
+  "meta": {
+   "type": "object",
+   "additionalProperties": true,
+   "description": "Поля агента: гипотеза, метрика, сегмент, идея варианта. Попадают в паспорт как есть"
+  },
+  "variants": {
+   "type": "array",
+   "description": "Варианты A/B-теста: поля варианта заменяют общие, camp сливается по ключам",
+   "items": {
+    "type": "object",
+    "required": [
+     "v"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "v": {
+      "type": "string",
+      "pattern": "^[A-Z]$"
+     },
+     "name": {
+      "type": "string",
+      "description": "Название кампании: из него имя архива"
+     },
+     "subject": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Тема, до 60 знаков, лучше 30–45: на телефоне видно около 40"
+     },
+     "preheader": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Прехедер, 40–100 знаков: продолжает тему, а не повторяет ее"
+     },
+     "theme": {
+      "enum": [
+       "l",
+       "dk"
+      ],
+      "default": "l",
+      "description": "l светлое письмо, dk темное"
+     },
+     "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 2,
+       "items": false,
+       "prefixItems": [
+        {
+         "type": "string",
+         "enum": [
+          "first.ill",
+          "first.illdate",
+          "first.text",
+          "first.textdate",
+          "first.partner",
+          "mkt.usage",
+          "mkt.limit",
+          "mkt.limit2",
+          "mkt.login",
+          "mkt.bill",
+          "mkt.billauto",
+          "mkt.trial",
+          "mkt.renew",
+          "mkt.action",
+          "mkt.news",
+          "mkt.digest",
+          "mkt.letter",
+          "mkt.help",
+          "mkt.nps",
+          "mkt.yesno",
+          "mkt.foot",
+          "info.text",
+          "info.list",
+          "info.lead",
+          "info.center",
+          "info.sections",
+          "info.divided",
+          "info.example",
+          "info.ps",
+          "info.plain",
+          "text.cols",
+          "text.more",
+          "text.faq",
+          "text.state",
+          "text.sign",
+          "text.post",
+          "text.glyph",
+          "list.num",
+          "list.numy",
+          "list.icons",
+          "list.iconpl",
+          "rows.border",
+          "list.ink",
+          "list.checks",
+          "list.cross",
+          "list.chips",
+          "list.twocol",
+          "list.dash",
+          "steps.line",
+          "steps.lead",
+          "steps.desc",
+          "steps.plates",
+          "steps.chain",
+          "steps.boxes",
+          "steps.row",
+          "steps.big",
+          "steps.icons",
+          "steps.cards",
+          "steps.progress",
+          "steps.progress2",
+          "steps.progress3",
+          "steps.current",
+          "steps.done",
+          "steps.stepper",
+          "adv.checks",
+          "adv.checklead",
+          "adv.facts",
+          "adv.cols",
+          "adv.plate",
+          "adv.dots",
+          "adv.two",
+          "adv.stack",
+          "adv.grid4",
+          "adv.yellow",
+          "adv.icons3",
+          "stats.col",
+          "stats.row",
+          "stats.rowy",
+          "stats.price",
+          "stats.big",
+          "stats.grid",
+          "stats.inline",
+          "frame.dashed",
+          "frame.solid",
+          "frame.notes",
+          "frame.soft",
+          "frame.line",
+          "frame.grey",
+          "frame.icon",
+          "frame.chat",
+          "frame.terms",
+          "frame.info",
+          "frame.accent",
+          "frame.deadline",
+          "frame.pair",
+          "divider.dots",
+          "divider.space",
+          "divider.label",
+          "divider.line",
+          "divider.dashed",
+          "divider.num",
+          "divider.icon",
+          "divider.yellow",
+          "divider.or",
+          "divider.heading",
+          "mod.right",
+          "mod.left",
+          "mod.head",
+          "mod.mini",
+          "mod.top",
+          "mod.wide",
+          "mod.under",
+          "tiles.grid",
+          "tiles.icons",
+          "tiles.g3",
+          "tiles.left",
+          "tiles.ways",
+          "tiles.links",
+          "tiles.btn",
+          "tiles.soft",
+          "tiles.row4",
+          "tiles.photo",
+          "offer.price",
+          "offer.old",
+          "offer.promo",
+          "offer.compare",
+          "offer.boxes",
+          "offer.plates",
+          "offer.big",
+          "offer.three",
+          "offer.timer",
+          "offer.list",
+          "offer.coupon",
+          "offer.gift",
+          "mod.product",
+          "mod.products",
+          "product.sale",
+          "product.grid",
+          "fresh.quote",
+          "people.one",
+          "people.two",
+          "people.manager",
+          "people.big",
+          "people.team",
+          "people.review",
+          "cta.one",
+          "cta.two",
+          "cta.note",
+          "cta.banner",
+          "cta.img",
+          "cta.line",
+          "cta.stores",
+          "cta.consult",
+          "cta.limit",
+          "cta.model",
+          "cta.bold"
+         ],
+         "description": "Код блока из email/catalog.json"
+        },
+        {
+         "type": "object",
+         "additionalProperties": true,
+         "description": "Параметры блока: ключи из fields в catalog.json. Пустой объект значит текст как в образце. _html: готовая разметка блока из конструктора",
+         "properties": {
+          "ill": {
+           "description": "Иллюстрация: id из illustrations.json или false",
+           "anyOf": [
+            {
+             "enum": [
+              "monitoring",
+              "gifts",
+              "unlimited",
+              "femto",
+              "abonement",
+              "medicine"
+             ]
+            },
+            {
+             "const": false
+            }
+           ]
+          },
+          "_html": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      },
+      "description": "Блоки сверху вниз, без подвала. Первым блок группы first"
+     },
+     "foot": {
+      "enum": [
+       "foot.apps",
+       "foot.contacts",
+       "foot.min",
+       "foot.unsub",
+       "footer.equip",
+       "footer.kit",
+       "footer.partner",
+       "footer.short",
+       "footer.std",
+       "mkt.foot"
+      ],
+      "description": "Подвал с отпиской: footer.std для обычных писем, footer.short для письма от человека"
+     },
+     "camp": {
+      "type": "object"
+     },
+     "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Поля агента: гипотеза, метрика, сегмент, идея варианта. Попадают в паспорт как есть"
+     }
+    }
+   }
+  }
+ }
+}
