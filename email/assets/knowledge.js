@@ -147,9 +147,6 @@
     if (f) { e.preventDefault(); toFact(f.hash.slice(1)); }
   });
 
-  const tab = $('.etabs [aria-current]');
-  tab.parentNode.scrollLeft = tab.offsetLeft - 60;
-
   const hash = decodeURIComponent(location.hash);
   if (hash.startsWith('#h-')) show(hash.slice(3));
   else if (/^#F-/.test(hash)) { const el = $(hash); if (el) el.scrollIntoView(); }

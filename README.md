@@ -10,7 +10,7 @@
 | Канал CVM в Buzz | готово | `buzz/index.html`, конструктор `buzz/constructor.html` |
 | Письма (email-рассылки) | готово | гайд `email/index.html`, 169 компонентов `email/catalog.html`, 20 макетов `email/layouts.html`, разбор рынка `email/market.html` |
 | Конструктор писем | первая версия | `email/builder.html` |
-| Презентации | есть шаблон планерки, перенести | ссылка на главной |
+| Тексты, база знаний, агент-маркетолог | первая версия | `email/copy.html`, `email/knowledge.html`, `email/marketer.html` |
 | Презентации: гайд и слайды | первая версия, на проверке | гайд `deck/index.html`, 308 слайдов `deck/layouts.html` |
 
 ## Как выложить на GitHub Pages
@@ -27,6 +27,8 @@
 ```
 index.html                 главная дизайн-системы, разделы и общие основы
 assets/site.css            оболочка сайта
+assets/nav.js              меню сайта и вкладки разделов: один список MENU на все страницы
+.nojekyll                  GitHub Pages отдает файлы как есть, без сборки Jekyll
 assets/fonts/              Beeline Sans: Regular, Medium, Bold, Black
 tokens/tokens.json         цвета, шрифт, отступы, радиусы, форматы
 email/index.html           раздел «Письма»: 22 раздела (основа, компоненты, сборка, процесс), витрины с вариантами, темой и шириной
@@ -91,6 +93,14 @@ email/AGENT.md             как агенту собрать и провери�
 email/catalog.json, layouts.json, illustrations.json, letter.schema.json   генерируются tools/email-catalog.js
 email/examples/letter-ab.json   пример письма с двумя вариантами темы
 ```
+
+## Меню
+
+Шапка, меню на телефоне и вкладки разделов собираются из списка `MENU` в `assets/nav.js`, в самих страницах их нет
+
+- **Новая страница**: строка в `items` нужной группы и адрес в `tabs` раздела
+- **Подключение**: сразу после `<header class="bar">` строка `<script src="../assets/nav.js"></script>`, на главной без `../`
+- Счетчики блоков, писем и слайдов в меню это поле `n`, при изменении каталога правим вручную
 
 ## Презентации
 

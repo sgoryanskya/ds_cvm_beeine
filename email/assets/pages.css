@@ -1,18 +1,9 @@
 /* Дизайн-система CVM B2B · раздел «Письма» · оболочка страниц «Компоненты» и «Макеты»
-   Вкладки раздела, панель фильтров, плитки с уменьшенными превью и окно просмотра. Стили самих писем в email.css */
+   Панель фильтров, плитки с уменьшенными превью и окно просмотра. Стили самих писем в email.css */
 
 html{scroll-behavior:smooth;scroll-padding-top:150px}
 @media (max-width:899px){html{scroll-padding-top:76px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* вкладки раздела: Гайд, Компоненты, Макеты */
-.etabs{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.etabs::-webkit-scrollbar{display:none}
-.etabs a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;color:var(--sub);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px}
-.etabs a i{font-style:normal;font-weight:500;font-size:12px;line-height:18px;color:var(--mut);background:var(--surface-2);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
-.etabs a:hover{color:var(--ink)}
-.etabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--y)}
-.etabs a[aria-current="page"] i{background:var(--y-soft);color:#8A6200}
 
 .intro{padding-block:40px 24px;max-width:860px}
 .intro .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}

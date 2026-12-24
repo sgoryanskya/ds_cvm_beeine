@@ -8,6 +8,14 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
   .hub-hero{padding-block:64px 40px}
+  .todo-h{font-size:22px;font-weight:700;margin-top:40px}
+  .todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  @media (max-width:900px){.todo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.todo{grid-template-columns:minmax(0,1fr);gap:8px}}
+  .todo a{display:block;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;line-height:1.35}
+  .todo a:hover{border-color:var(--y);box-shadow:var(--shadow)}
+  .todo b{display:block;font-size:17px}
+  .todo span{display:block;margin-top:2px;font-size:14px;color:var(--sub)}
   .secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
   @media (max-width:900px){.secs{grid-template-columns:minmax(0,1fr)}}
   .sc{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -32,22 +40,24 @@
 </style>
 </head>
 <body>
-<header class="bar"><div class="wrap">
-  <a class="logo" href="index.html"><i></i>Дизайн-система CVM</a>
-  <nav class="nav" aria-label="Разделы">
-    <a href="buzz/index.html">Канал в Buzz</a>
-    <a href="buzz/constructor.html">Конструктор постов</a>
-    <a href="deck/index.html">Презентации</a>
-    <a href="email/index.html">Письма</a>
-    <a href="email/builder.html">Конструктор писем</a>
-  </nav>
-</div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="index.html"><i></i>Дизайн-система CVM</a></div></header>
+<script src="assets/nav.js"></script>
 
 <main class="wrap">
   <section class="hub-hero">
     <div class="eyebrow">билайн бизнес · отдел CVM B2B</div>
     <h1 class="display" style="margin-top:14px;max-width:14ch">Дизайн-система CVM B2B</h1>
     <p class="lede" style="margin-top:18px">Единые правила и инструменты для всего, что делает отдел: email-рассылки, презентации и канал в Buzz. Один бренд билайна, свои материалы для каждого канала</p>
+
+    <h2 class="todo-h">Что нужно сделать</h2>
+    <nav class="todo" aria-label="Частые задачи">
+      <a href="email/builder.html"><b>Собрать письмо</b><span>Конструктор и архив для рассылки</span></a>
+      <a href="email/copy.html"><b>Проверить текст</b><span>Email и СМС по нашим правилам</span></a>
+      <a href="email/knowledge.html"><b>Найти гипотезу</b><span>База знаний по B2B-рассылкам</span></a>
+      <a href="deck/layouts.html"><b>Собрать презентацию</b><span>308 слайдов, выгрузка в PowerPoint</span></a>
+      <a href="buzz/constructor.html"><b>Сделать пост в Buzz</b><span>Карточки и скачивание PNG</span></a>
+      <a href="email/marketer.html"><b>Запустить кампанию</b><span>Агент-маркетолог ведет до передачи</span></a>
+    </nav>
 
     <div class="secs">
       <article class="sc main">
@@ -97,7 +107,7 @@
   <section class="sec">
     <h2>Дальше</h2>
     <div class="road">
-      <div><b>Перенести презентации</b>Каталог 102 макетов с кодами и правилами, ссылка на шаблон</div>
+      <div><b>Сверить слайды с шаблоном планерки</b>Поля, кегли и состав 102 макетов из файла PowerPoint</div>
       <div><b>Общие токены</b>Один файл <code>tokens/tokens.json</code> для всех разделов и для Figma</div>
     </div>
   </section>
