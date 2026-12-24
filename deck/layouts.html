@@ -18,7 +18,7 @@
   <section class="intro">
     <div class="eyebrow">Раздел «Презентации» · макеты</div>
     <h1 class="display" style="margin-top:14px">Макеты слайдов</h1>
-    <p class="lede" style="margin-top:18px"><span data-n></span> слайдов для планерок, кампаний и отчетов. Каждый есть в пяти темах и четырех форматах, скачивается в PowerPoint с живым текстом, графиками и таблицами</p>
+    <p class="lede" style="margin-top:18px"><span data-n></span> слайдов для планерок, кампаний и отчетов. Каждый есть в восьми темах и четырех форматах, скачивается в PowerPoint с живым текстом, графиками и таблицами</p>
     <div class="acts"><button type="button" class="btn pri" id="dl-all">Скачать в PPTX</button><a class="btn" href="index.html#build">Готовые наборы</a></div>
   </section>
 
@@ -26,11 +26,13 @@
     <div class="seg seg-t" role="group" aria-label="Тема"></div>
     <div class="seg seg-f" role="group" aria-label="Формат"></div>
     <div class="seg"><button type="button" data-k="logo" data-v="1">Логотип</button></div>
+    <div class="seg seg-n" role="group" aria-label="Шрифт"></div>
     <span class="grow"></span>
     <input type="search" id="q" placeholder="Найти: воронка, срок, Е21" aria-label="Поиск по макетам">
   </div>
   <div class="cats dk-c" id="cats" role="group" aria-label="Раздел макетов"></div>
 
+  <div class="dk-easy"><p><b>Нужен простой файл, который удобно отправить другим?</b> Простые шаблоны одним файлом, шрифт Arial, для Mac и Windows</p><button type="button" class="btn pri" id="dl-easy">Скачать простые шаблоны</button></div>
   <div class="tiles dk-t" id="lay"></div>
   <p class="empty" id="empty" hidden>Ничего не нашли. Попробуйте другое слово или раздел «Все»</p>
 
@@ -38,7 +40,12 @@
     <h2 id="lg-h">Как собрать презентацию</h2>
     <p>Нажмите «+» на нужных слайдах: они встанут в подборку в том порядке, в котором вы их добавили. Подборка скачивается одним файлом в выбранной теме и формате и сохраняется в этом браузере</p>
     <p>Тема «Как в макете» оставляет каждому слайду свой фон. Для одной встречи лучше выбрать одну-две темы, правила есть <a href="index.html#themes">в гайде</a></p>
-    <p>Тексты, имена и цифры на слайдах условные. Чтобы файл выглядел как на сайте, на компьютере нужен шрифт Beeline Sans</p>
+    <p>Тексты, имена и цифры на слайдах условные. Номера слайдов в файле настоящие и меняются сами</p>
+    <h3 id="font">Какой шрифт выбрать</h3>
+    <p><b>Arial</b> есть на любом Mac и Windows. Берите его, если файл уйдет другим людям</p>
+    <p><b>Beeline Sans</b> фирменный, но должен стоять на каждом компьютере, где откроют файл. Без него PowerPoint подставит другой шрифт и строки сдвинутся. Простые шаблоны сделаны с запасом и это выдержат</p>
+    <h3 id="simple">Простые шаблоны в PowerPoint</h3>
+    <p>Скачайте раздел «Простые шаблоны» целиком. В этом файле откройте «Главная», «Создать слайд» и выберите нужный. Нажмите на текст и пишите, для фото нажмите на серое поле. Графики и таблицы стоят на готовых слайдах, такие слайды копируйте</p>
   </section>
 </div>
 </main>
@@ -69,10 +76,13 @@
 <script src="../buzz/assets/illustrations.js"></script>
 <script src="assets/engine.js"></script>
 <script src="assets/layouts.js"></script>
+<script src="assets/layouts-simple.js"></script>
 <script src="assets/layouts-open.js"></script>
 <script src="assets/layouts-data.js"></script>
 <script src="assets/layouts-text.js"></script>
 <script src="assets/layouts-work.js"></script>
+<script src="assets/layouts-client.js"></script>
+<script src="assets/layouts-brand.js"></script>
 <script src="assets/export.js"></script>
 <script src="assets/deck.js"></script>
 </body>

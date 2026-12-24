@@ -17,6 +17,10 @@
   const LIGHT = { ink: '141414', sub: '5F6363', line: 'DCDDDD', hi: 'FFC800', ctx: 'C9CBCB', track: 'E4E6E6', good: '1B7A43', bad: 'C2332B', goodF: '2E9E5B', badF: 'E5483F' };
   const THEMES = {
     light: { ...LIGHT, id: 'light', name: 'Светлая', base: 'FFFFFF', blobs: [], card: 'F3F3F3' },
+    biz: { ...LIGHT, id: 'biz', name: 'Билайн бизнес', base: 'FFFFFF', still: 1, hs: 48, sub: '5F6363', blobs: [['200,203,205', .46, 1.02, 1.04, .62]], card: 'FFFFFF', edge: 'E1E2E2', black: '141414' },
+    black: { id: 'black', name: 'Черная', dark: 1, base: '141414', hs: 48, ink: 'FFFFFF', sub: 'CDD0D0', line: '4A4E4E', hi: 'FFC800', ctx: '8D9292', track: '3F4242', good: '8FE3AF', bad: 'FFB3AC', goodF: '5CCB8A', badF: 'FF8379', blobs: [], card: '2A2C2C' },
+    cream: { ...LIGHT, id: 'cream', name: 'Кремовая', glass: 1, base: 'FFFEFB', sub: '565A5A', line: 'E6E0CF', ctx: 'CBC8BE', track: 'EFEAD9',
+      blobs: [['255,222,120', .62, .98, .04, .5], ['255,234,170', .5, .02, 1, .45], ['255,246,220', .6, .5, .5, .5]], card: g2('FFFFFF', .9, 'FBF7EC', .7) },
     warm: { ...LIGHT, id: 'warm', name: 'Стекло теплое', glass: 1, base: 'FFF9EA', sub: '565A5A', line: 'E3DCC8', ctx: 'C6C4BC', track: 'EDE6D2',
       blobs: [['255,200,0', .75, .9, .12, .62], ['255,168,120', .5, .08, .95, .55], ['255,226,130', .7, .35, .1, .5], ['190,215,255', .55, .72, 1.02, .5]], card: g2('FFFFFF', .84, 'FFFFFF', .5) },
     cool: { ...LIGHT, id: 'cool', name: 'Стекло холодное', glass: 1, base: 'F1F5FF', sub: '565A5A', line: 'D5DCEC', ctx: 'BFC7D6', track: 'DDE4F2',
@@ -44,7 +48,7 @@
     const T = THEMES[th], F = FORMATS[f], c = canvas(F.w / 2, F.h / 2), x = c.getContext('2d'), R = Math.max(F.w, F.h);
     x.scale(.5, .5); x.fillStyle = '#' + T.base; x.fillRect(0, 0, F.w, F.h);
     T.blobs.forEach((b) => {
-      const px = (v & 1 ? 1 - b[2] : b[2]) * F.w, py = (v & 2 ? 1 - b[3] : b[3]) * F.h, r = b[4] * R;
+      const px = (v & 1 && !T.still ? 1 - b[2] : b[2]) * F.w, py = (v & 2 && !T.still ? 1 - b[3] : b[3]) * F.h, r = b[4] * R;
       const g = x.createRadialGradient(px, py, 0, px, py, r);
       Array.from({ length: 17 }, (_, i) => i / 16).forEach((s) => g.addColorStop(s, `rgba(${b[0]},${(b[1] * Math.pow(Math.cos(s * Math.PI / 2), 2)).toFixed(3)})`));
       x.fillStyle = g; x.fillRect(0, 0, F.w, F.h);
@@ -89,12 +93,16 @@
 
   // ---------- измерение текста ----------
   const mx = canvas(8, 8).getContext('2d');
-  const FAM = 'BeelineSans, Arial, sans-serif';
+  // шрифт: Beeline Sans нужно установить, Arial есть на любом Mac и Windows. Размеры текста считаются по выбранному
+  const FONTS = { beeline: { name: 'Beeline Sans', css: 'BeelineSans,Arial,sans-serif', lh: 1.085 }, arial: { name: 'Arial', css: "Arial,'Liberation Sans',Helvetica,sans-serif", lh: 1.149 } };
+  let font = 'beeline';
+  const setFont = (f) => { if (FONTS[f] && f !== font) font = f; };
+  const fam = () => FONTS[font].css, fw = (w) => (font === 'arial' ? (w >= 500 ? 700 : 400) : w);
   const ls = (s) => (s >= 60 ? -.035 : s >= 30 ? -.02 : 0);
   const wCache = new Map();
   const tw = (t, s, w) => {
-    const k = t + '|' + w; let v = wCache.get(k);
-    if (v === undefined) { mx.font = `${w} 100px ${FAM}`; v = mx.measureText(t).width / 100; wCache.set(k, v); }
+    const k = t + '|' + fw(w) + font; let v = wCache.get(k);
+    if (v === undefined) { mx.font = `${fw(w)} 100px ${fam()}`; v = mx.measureText(t).width / 100; wCache.set(k, v); }
     return (v + ls(s) * t.length) * s * 1.008;
   };
   // предлоги и короткие слова не остаются в конце строки
@@ -149,7 +157,9 @@
     orbIn(b, kind, max) { const d = Math.min(b.w, b.h, max || 1e4) * .96; return this.orb(b.x + b.w / 2, b.y + b.h / 2, d, kind); }
     // главный шар: на желтом фоне графитовый
     main() { return this.T.id === 'yellow' ? 'd' : 'y'; }
-    second() { return this.T.id === 'light' ? null : 'glass'; }
+    second() { return this.T.glass ? 'glass' : null; }
+    // фирменный полосатый шар: крупно в углу обложки или мелко как знак
+    ball(cx, cy, d) { return this.add({ k: 'img', key: 'ball', x: cx - d / 2, y: cy - d / 2, w: d, h: d }); }
     // кружок со знаком или номером: [заливка, цвет знака]. Ярких элементов на слайде не больше трех, поэтому в длинных списках кружки спокойные
     dot(tone) { const T = this.T, y = T.id === 'yellow'; if (tone === 'y' || tone === 'dark') return y ? ['FFC800', '141414'] : ['FFFFFF', '141414']; this.mk++; if (this.calm) return T.dark ? ['6B6F6F', 'FFFFFF'] : ['FFFFFF', '141414']; return y ? ['3F4242', 'FFFFFF'] : ['FFC800', '141414']; }
     // дуга кольца от a до b (доли круга)
@@ -160,11 +170,11 @@
       if (tone === 'y' && T.id === 'yellow') tone = 'dark';
       const r = Math.min(this.o.r || 32, b.h * .32, b.w * .32);
       if (tone === 'y' || (tone === 'dark' && T.id === 'yellow')) this.br++;
-      let fill = T.card, ink = T.ink, sub = T.sub, line = T.glass ? { c: 'FFFFFF', a: T.dark ? .34 : .95 } : null;
-      if (tone === 'y') { fill = T.glass ? g2('FFDE66', .97, 'FFC800', .92) : 'FFC800'; ink = '141414'; sub = '3A3000'; if (T.dark) line = { c: 'FFFFFF', a: .6 }; }
-      else if (tone === 'dark') { fill = T.dark ? g2('FFFFFF', .34, 'FFFFFF', .18) : g2('5D6262', .98, '3F4242', .98); ink = 'FFFFFF'; sub = 'E3E5E5'; line = T.glass ? { c: 'FFFFFF', a: .4 } : null; }
+      let fill = T.card, ink = T.ink, sub = T.sub, line = T.glass ? { c: 'FFFFFF', a: T.dark ? .34 : .95 } : T.edge ? { c: T.edge, a: 1 } : null;
+      if (tone === 'y') { fill = T.glass ? g2('FFDE66', .97, 'FFC800', .92) : 'FFC800'; ink = '141414'; sub = '3A3000'; line = T.glass ? { c: 'FFFFFF', a: T.dark ? .6 : .95 } : null; }
+      else if (tone === 'dark') { fill = T.black ? T.black : T.dark && !T.glass ? '3F4242' : T.dark ? g2('FFFFFF', .34, 'FFFFFF', .18) : g2('5D6262', .98, '3F4242', .98); ink = 'FFFFFF'; sub = 'E3E5E5'; line = T.glass ? { c: 'FFFFFF', a: .4 } : null; }
       else if (TINT[tone] || tone === 'white') { fill = tone === 'white' ? 'FFFFFF' : T.glass ? g2('FFFFFF', .95, TINT[tone], .95) : TINT[tone]; ink = '141414'; sub = '565A5A'; if (tone === 'white' && !T.glass) line = { c: 'DCDDDD', a: 1 }; }
-      this.rect(b, { r, fill, line, glass: T.glass && tone === 'card' ? 1 : 0, sh: T.glass ? 1 : 0 });
+      this.rect(b, { r, fill, line, glass: T.glass && tone === 'card' ? 1 : 0, sh: T.glass || T.edge ? 1 : 0 });
       const q = p == null ? Math.max(16, Math.min(30, b.w * .1, b.h * .13)) : p;
       return { x: b.x + q, y: b.y + q, w: b.w - 2 * q, h: b.h - 2 * q, ink, sub, tone };
     }
@@ -213,6 +223,13 @@
       });
       return { y, k };
     }
+    // поле шаблона: в PowerPoint это заполнитель, его видно в «Создать слайд». kind: title, body, pic. Текст должен помещаться и в Beeline Sans, и в Arial
+    field(b, t, o) {
+      o = { s: 24, w: 400, lh: 1.3, a: 'l', v: 't', kind: 'body', ...o }; const list = Array.isArray(t) ? t : String(t || '').split('\n'), ind = o.bl ? o.s * 1.1 : 0, gap = o.s * (o.bl ? .45 : .35);
+      const was = font, big = ['beeline', 'arial'].some((f) => { setFont(f); let h = gap * (list.length - 1), bad = false; list.forEach((l) => { const m = wrap(l, o.s, o.w, b.w - ind); h += m.n * o.s * o.lh; bad = bad || m.wide > b.w - ind; }); return h > b.h + 2 || bad; }); setFont(was);
+      if (big && o.kind !== 'pic') this.warn.push('поле не помещается: ' + list[0]);
+      return this.add({ k: 'field', x: b.x, y: b.y, w: b.w, h: b.h, list, s: o.s, fw: o.w, lh: o.lh, a: o.a, v: o.v, bl: o.bl, ind, gap, kind: o.kind, hint: o.hint, r: o.r || 0, bg: o.bg, c: o.c || b.ink || this.T.ink });
+    }
     text(b, t, o) {
       o = o || {}; const s0 = o.s || 20;
       if (o.one) { this.add({ k: 'text', ...b, t: String(t), s: s0, fw: o.w || 400, lh: 1.1, c: o.c || b.ink || this.T.ink, a: o.a || 'l', v: o.v || 'm', one: 1 }); return; }
@@ -236,7 +253,7 @@
       if (lg && !this.tall) this.logo(this.W - m - 176, m);
       if (lg && this.tall) this.logo(m, m);
       const y0 = m - 4 + (lg && this.tall ? 48 : 0), W = this.W - 2 * m - (lg && !this.tall ? 210 : 0);
-      const parts = [{ t: title, s: this.tall ? 44 : 40, w: 700, max: 3, lh: 1.08 }];
+      const parts = [{ t: title, s: this.tall ? 44 : this.W < 1000 ? 40 : this.T.hs || 40, w: 700, max: 3, lh: 1.08 }];
       if (o.sub) parts.push({ t: o.sub, s: 20, c: 'sub', gap: 8 });
       const r = this.flow({ x: m, y: y0, w: W, h: this.tall ? 210 : 138 }, parts);
       if (o.foot !== false) this.foot(o.foot);
@@ -342,7 +359,7 @@
       return c.toDataURL('image/png');
     });
   };
-  const LOGO = { 'logo-light': '../email/assets/img/logo-light.svg', 'logo-dark': '../email/assets/img/logo-dark.svg' };
+  const LOGO = { 'logo-light': '../email/assets/img/logo-light.svg', 'logo-dark': '../email/assets/img/logo-dark.svg', ball: 'assets/img/ball.svg' };
   const item = (i, S) => {
     switch (i.k) {
       case 'rect': case 'oval': {
@@ -351,14 +368,18 @@
         const fr = i.glass ? frost(S, i) : ''; if (fr) { const bg = bgOf(S); return `<div class="gl" style="${box(i)}border-radius:${n1(i.r)}px;background:#${S.T.base}${bg ? ` url(${bg.url}) ${n1(-i.x)}px ${n1(-i.y)}px/${S.W}px ${S.H}px` : ''}">${fr}<i style="inset:0;border-radius:${n1(i.r)}px;background:${css(i.fill)};${ln}"></i></div>`; }
         return `<div style="${box(i)}border-radius:${i.k === 'oval' ? '50%' : n1(i.r) + 'px'};background:${css(i.fill, i.op)};${ln}${dash}"></div>`;
       }
-      case 'text': return `<div class="t" style="${box(i)}font:${i.fw} ${i.s}px/${i.lh} BeelineSans,Arial,sans-serif;color:#${i.c};letter-spacing:${ls(i.s)}em;text-align:${{ l: 'left', c: 'center', r: 'right' }[i.a]};${i.v === 'm' ? 'display:flex;align-items:center;justify-content:' + { l: 'flex-start', c: 'center', r: 'flex-end' }[i.a] + ';' : ''}${i.one ? 'white-space:nowrap' : ''}">${esc(i.t)}</div>`;
+      case 'text': return `<div class="t" style="${box(i)}font:${fw(i.fw)} ${i.s}px/${i.lh} ${fam()};color:#${i.c};letter-spacing:${ls(i.s)}em;text-align:${{ l: 'left', c: 'center', r: 'right' }[i.a]};${i.v === 'm' ? 'display:flex;align-items:center;justify-content:' + { l: 'flex-start', c: 'center', r: 'flex-end' }[i.a] + ';' : ''}${i.one ? 'white-space:nowrap' : ''}">${esc(i.t)}</div>`;
+      case 'field': {
+        if (i.kind === 'pic') { const q = Math.min(72, i.w * .3, i.h * .3); return `<div style="${box(i)}border-radius:${n1(i.r)}px;background:#${i.bg};display:flex;align-items:center;justify-content:center"><svg width="${n1(q)}" height="${n1(q * .8)}" viewBox="0 0 50 40" fill="none" stroke="#${i.c}" stroke-width="3.5" stroke-linejoin="round"><rect x="2" y="2" width="46" height="36" rx="6"/><circle cx="14" cy="13" r="3.5"/><path d="M4 33l14-13 9 8 8-10 11 14"/></svg></div>`; }
+        return `<div class="t" style="${box(i)}font:${fw(i.fw)} ${i.s}px/${i.lh} ${fam()};color:#${i.c};letter-spacing:${ls(i.s)}em;text-align:${{ l: 'left', c: 'center', r: 'right' }[i.a]};display:flex;flex-direction:column;justify-content:${{ t: 'flex-start', m: 'center', b: 'flex-end' }[i.v]};gap:${n1(i.gap)}px">${i.list.map((l, k) => `<span style="position:relative;padding-left:${n1(i.ind)}px">${i.bl ? `<span style="position:absolute;left:0">${i.bl === 'n' ? k + 1 + '.' : '•'}</span>` : ''}${esc(nb(l))}</span>`).join('')}</div>`;
+      }
       case 'img': { const src = i.key === 'orb' ? orbImg(i.kind).url : LOGO[i.key]; return `<img alt="" src="${src}" style="${box(i)}">`; }
       case 'icon': return `<div style="${box(i)}">${root.CVMIll.ink(i.id, i.w, '#' + i.c)}</div>`;
       case 'line': { const x = Math.min(i.x1, i.x2) - 14, y = Math.min(i.y1, i.y2) - 14, w = Math.abs(i.x1 - i.x2) + 28, h = Math.abs(i.y1 - i.y2) + 28, a = Math.atan2(i.y2 - i.y1, i.x2 - i.x1), e = [i.x2 - x, i.y2 - y], q = 6 + i.lw * 2.2; const p = (d) => `${n1(e[0] - Math.cos(a + d) * q)} ${n1(e[1] - Math.sin(a + d) * q)}`; return `<svg style="left:${n1(x)}px;top:${n1(y)}px" width="${n1(w)}" height="${n1(h)}"><path d="M${n1(i.x1 - x)} ${n1(i.y1 - y)}L${n1(e[0])} ${n1(e[1])}${i.arrow ? `M${p(.5)}L${n1(e[0])} ${n1(e[1])}L${p(-.5)}` : ''}" fill="none" stroke="#${i.c}" stroke-width="${i.lw}" stroke-linecap="round" stroke-linejoin="round"${i.dash ? ' stroke-dasharray="2 9"' : ''}/></svg>`; }
       case 'poly': { const xs = i.pts.map((p) => p[0]), ys = i.pts.map((p) => p[1]), x = Math.min(...xs), y = Math.min(...ys); return `<svg style="left:${n1(x)}px;top:${n1(y)}px" width="${n1(Math.max(...xs) - x)}" height="${n1(Math.max(...ys) - y)}"><path d="M${i.pts.map((p) => n1(p[0] - x) + ' ' + n1(p[1] - y)).join('L')}Z" fill="#${i.fill}"${i.op != null ? ` opacity="${i.op}"` : ''}/></svg>`; }
-      case 'chart': return `<svg style="left:${n1(i.x)}px;top:${n1(i.y)}px;font-family:BeelineSans,Arial" width="${n1(i.w)}" height="${n1(i.h)}">${chartHTML(i)}</svg>`;
+      case 'chart': return `<svg style="left:${n1(i.x)}px;top:${n1(i.y)}px;font-family:${fam()}" width="${n1(i.w)}" height="${n1(i.h)}">${chartHTML(i)}</svg>`;
       case 'table': {
-        const cell = (c, x, y, w, h, head, a) => { const col = head ? i.sub : c.c || (c.good === 1 ? i.goodC : c.good === 0 ? i.badC : i.ink); const mark = c.good != null ? `<svg class="ar" width="${i.fs * .7}" height="${i.fs * .7}" viewBox="0 0 10 10"><path d="${/^[−-]/.test(c.t) ? 'M0 1H10L5 9Z' : 'M0 9H10L5 1Z'}" fill="#${col}"/></svg>` : ''; return `<div class="t c" style="left:${n1(x)}px;top:${n1(y)}px;width:${n1(w)}px;height:${n1(h)}px;padding:0 ${i.p}px;font:${head ? 500 : c.b || c.good != null ? 700 : 400} ${head ? i.hs : i.fs}px/1.2 BeelineSans,Arial,sans-serif;color:#${col};${c.fill ? `background:#${c.fill};` : ''}justify-content:${a === 'r' ? 'flex-end;text-align:right' : a === 'c' ? 'center;text-align:center' : 'flex-start'}">${mark}<span>${esc(c.t)}</span></div>`; };
+        const cell = (c, x, y, w, h, head, a) => { const col = head ? i.sub : c.c || (c.good === 1 ? i.goodC : c.good === 0 ? i.badC : i.ink); const mark = c.good != null ? `<svg class="ar" width="${i.fs * .7}" height="${i.fs * .7}" viewBox="0 0 10 10"><path d="${/^[−-]/.test(c.t) ? 'M0 1H10L5 9Z' : 'M0 9H10L5 1Z'}" fill="#${col}"/></svg>` : ''; return `<div class="t c" style="left:${n1(x)}px;top:${n1(y)}px;width:${n1(w)}px;height:${n1(h)}px;padding:0 ${i.p}px;font:${fw(head ? 500 : c.b || c.good != null ? 700 : 400)} ${head ? i.hs : i.fs}px/1.2 ${fam()};color:#${col};${c.fill ? `background:#${c.fill};` : ''}justify-content:${a === 'r' ? 'flex-end;text-align:right' : a === 'c' ? 'center;text-align:center' : 'flex-start'}">${mark}<span>${esc(c.t)}</span></div>`; };
         let s = '', x = i.x;
         i.C.forEach((c, k) => { if (i.hh) s += cell(c, x, i.y, i.W[k], i.hh, 1, c.a); i.R.forEach((r, j) => { s += cell(r[k], x, i.y + i.hh + j * i.rh, i.W[k], i.rh, 0, c.a); }); x += i.W[k]; });
         i.R.forEach((r, j) => { if (j || i.hh) s += `<div style="left:${n1(i.x)}px;top:${n1(i.y + i.hh + j * i.rh)}px;width:${n1(i.w)}px;height:1px;background:#${i.line}"></div>`; });
@@ -369,5 +390,5 @@
   };
   const html = (S) => `<div class="sl" style="width:${S.W}px;height:${S.H}px;background:#${S.T.base}${S.T.blobs.length ? ` url(${bgImg(S.T.id, S.fmt, S.v).url}) 0 0/100% 100%` : ''}">${S.items.map((i) => item(i, S)).join('')}</div>`;
   const ready = Promise.all([400, 500, 700, 900].map((w) => document.fonts.load(`${w} 40px BeelineSans`, 'Аб1'))).then(() => wCache.clear(), () => {});
-  root.CVMSlide = { FORMATS, THEMES, ACC, TINT, Slide, html, bgImg, orbImg, tw, ls, ready, LOGO, IMG, frostImg, fmtN };
+  root.CVMSlide = { FORMATS, THEMES, ACC, TINT, Slide, html, bgImg, orbImg, tw, ls, wrap, nb, FONTS, setFont, font: () => font, ready, LOGO, IMG, frostImg, fmtN };
 })(window);
