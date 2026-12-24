@@ -20,7 +20,7 @@
   const pickL = (id) => (DEMO[id] ? { theme: DEMO[id][0], fn: DEMO[id][1], o: {}, v: 0 } : D.get(id));
   X.ready.then(() => $$('[data-s]').forEach((el) => draw(el, D.build(pickL(el.dataset.s), el.dataset.f, el.dataset.t, el.dataset.logo === '1' ? true : undefined))));
   $$('[data-set]').forEach((b) => b.addEventListener('click', () => { try { const s = JSON.parse(localStorage.getItem('cvm-deck') || '{}'); s.set = SETS[b.dataset.set].slice(); localStorage.setItem('cvm-deck', JSON.stringify(s)); } catch (e) { /* хранилище недоступно */ } location.href = 'layouts.html#set'; }));
-  const SETS = { plan: ['А01', 'В01', 'Д02', 'Е03', 'Р11', 'П16', 'Н01', 'Р07'], camp: ['А16', 'П04', 'П01', 'П14', 'П07', 'Ж11', 'П24', 'П26', 'Р18'], test: ['А04', 'П01', 'П19', 'П08', 'П16', 'Е23', 'Р08', 'Р17'] };
+  const SETS = { easy: ['Ш02', 'Ш08', 'Ш37', 'Ш42', 'Ш45', 'Ш17', 'Ш50', 'Ш51', 'Ш09'], plan: ['А01', 'В01', 'Д02', 'Е03', 'Р11', 'П16', 'Н01', 'Р07'], camp: ['А16', 'П04', 'П01', 'П14', 'П07', 'Ж11', 'П24', 'П26', 'Р18'], test: ['А04', 'П01', 'П19', 'П08', 'П16', 'Е23', 'Р08', 'Р17'] };
 
   const lay = $('#lay'); if (!lay) return;
   // ---------- состояние ----------

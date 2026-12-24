@@ -25,7 +25,7 @@
     ], tabs: ['email/index.html', 'email/builder.html', 'email/copy.html', 'email/catalog.html', 'email/layouts.html', 'email/knowledge.html', 'email/market.html', 'email/marketer.html'] },
     { t: 'Презентации', groups: [
       { items: [
-        { t: 'Макеты слайдов', tab: 'Макеты', d: 'Выбрать слайды и скачать PowerPoint', href: 'deck/layouts.html', n: 415 },
+        { t: 'Макеты слайдов', tab: 'Макеты', d: 'Выбрать слайды и скачать PowerPoint', href: 'deck/layouts.html', n: 466 },
         { t: 'Гайд по презентациям', tab: 'Гайд', d: 'Стекло, темы, цвет, графики', href: 'deck/index.html' }
       ] }
     ], tabs: ['deck/index.html', 'deck/layouts.html'] },
