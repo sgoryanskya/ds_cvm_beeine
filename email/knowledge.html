@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>База знаний B2B-рассылок</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="assets/email.css">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/knowledge.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="../buzz/index.html">Канал в Buzz</a>
+    <a href="index.html" aria-current="page">Письма</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap">
+  <nav class="etabs" aria-label="Раздел «Письма»">
+    <a href="index.html">Гайд</a>
+    <a href="catalog.html">Компоненты <i>169</i></a>
+    <a href="layouts.html">Макеты <i>20</i></a>
+    <a href="knowledge.html" aria-current="page">База знаний</a>
+    <a href="market.html">Рынок</a>
+  </nav>
+
+  <section class="intro">
+    <div class="eyebrow">Раздел «Письма» · база знаний · декабрь 2026</div>
+    <h1 class="display" style="margin-top:14px">Что проверять в B2B-рассылках</h1>
+    <p class="lede" style="margin-top:18px">Исследования, практика крупных игроков и гипотезы для клиентов билайн бизнеса. У каждой гипотезы есть основание, две темы с прехедерами, макет письма и метрика</p>
+    <div class="tally" id="tally"></div>
+    <div class="acts"><a class="btn pri" href="#hyp">К гипотезам</a><a class="btn" href="#plan">План на 12 недель</a><a class="btn" href="market.html">Разбор писем рынка</a></div>
+  </section>
+
+  <section class="sec" id="main">
+    <h2>Шесть выводов</h2>
+    <p class="intro">То, что меняет решения о рассылках. Номера ведут к источникам</p>
+    <div class="kn-con" id="con"></div>
+  </section>
+
+  <section class="sec" id="plan">
+    <h2>План на 12 недель</h2>
+    <p class="intro">Порядок учитывает не только оценку, но и готовность данных. Недели идут внахлест: пока один тест набирает ответы, готовится следующий</p>
+    <ol class="kn-plan" id="plan-l"></ol>
+  </section>
+
+  <section class="sec" id="seg">
+    <h2>Кому пишем</h2>
+    <p class="intro">Размер компании меняет письмо сильнее, чем отрасль: от него зависит, кто решает и нужен ли менеджер</p>
+    <div class="grid g3" id="seg-l"></div>
+  </section>
+
+  <section class="sec" id="map">
+    <h2>Карта рассылок</h2>
+    <p class="intro">Семь этапов жизни клиента. Число справа показывает, сколько гипотез готово для этапа, и открывает их список</p>
+    <div class="kn-map" id="map-l"></div>
+  </section>
+
+  <section class="sec" id="who">
+    <h2>Что делают крупные игроки</h2>
+    <p class="intro">«Видели» значит настоящее письмо или его тема. «Описано» значит рассказ компании, подрядчика или подборки. «Предложение» значит, что писем в открытом доступе нет, и мы смотрели акции и продукты</p>
+    <div class="seg kn-f" id="who-f" role="group" aria-label="Группа компаний"></div>
+    <div class="kn-who" id="who-l"></div>
+  </section>
+
+  <section class="sec" id="hyp">
+    <h2>Гипотезы</h2>
+    <p class="intro">Нажмите на гипотезу, чтобы увидеть темы вариантов, макет, нужные данные и риск. Оценка от 1 до 1 000 экспертная: влияние × уверенность × простота. Квадратные скобки в темах это заготовки, вместо них подставляют данные клиента</p>
+    <div class="kn-ctl" role="region" aria-label="Фильтр гипотез">
+      <div class="seg" id="hyp-f" role="group" aria-label="Этап"></div>
+      <label class="kn-sel">Порядок <select id="hyp-s"><option value="score">По оценке</option><option value="id">По этапам</option></select></label>
+      <input type="search" id="hyp-q" placeholder="Продукт, сегмент или слово" aria-label="Поиск по гипотезам">
+    </div>
+    <p class="small muted" id="hyp-n" role="status"></p>
+    <div class="kn-hyps" id="hyp-l"></div>
+  </section>
+
+  <section class="sec" id="test">
+    <h2>Как проверять</h2>
+    <p class="intro">Сначала считаем, хватит ли клиентов. Чем меньше ожидаемая разница, тем больше нужна группа</p>
+    <form class="kn-calc" id="calc">
+      <div><label class="f" for="c-b">Сейчас, %</label><input type="text" inputmode="decimal" id="c-b" value="2,53"><p class="hint">Клик от доставленных. По умолчанию телеком у Brevo, лучше взять свои последние 8 недель</p></div>
+      <div><label class="f" for="c-l">Ждем рост, %</label><input type="text" inputmode="decimal" id="c-l" value="20"><p class="hint">Относительный: 20% превращает 2,5% в 3,0%</p></div>
+      <output id="c-o" for="c-b c-l"></output>
+    </form>
+    <h3 class="kn-h3">Правила теста</h3>
+    <div class="kn-rules" id="rules"></div>
+    <div class="grid g2" style="margin-top:32px">
+      <div><h3 class="kn-h3" style="margin-top:0">Метрики</h3><div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Роль</th></tr></thead><tbody id="met"></tbody></table></div></div>
+      <div><h3 class="kn-h3" style="margin-top:0">Когда остановить</h3><div class="table-wrap"><table><thead><tr><th>Событие</th><th>Что делать</th></tr></thead><tbody id="stop"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="disp">
+    <h2>О чем спорят источники</h2>
+    <p class="intro">Здесь нельзя взять чужой ответ. Последняя колонка показывает, с чего начинаем мы</p>
+    <div class="table-wrap"><table class="kn-disp"><thead><tr><th>Вопрос</th><th>За</th><th>Против</th><th>Наше решение до теста</th></tr></thead><tbody id="disp-l"></tbody></table></div>
+  </section>
+
+  <section class="sec" id="facts">
+    <h2>Факты и источники</h2>
+    <p class="intro">A эксперимент или официальное требование, B статистика рынка или большой опрос, C кейс компании, D мнение или эвристика. «Пересказ» значит, что первоисточник мы не читали</p>
+    <div class="seg kn-f" id="fact-f" role="group" aria-label="Тема фактов"></div>
+    <div class="kn-facts" id="fact-l"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Чего мы не знаем</h2>
+    <div class="grid g3" style="margin-top:20px">
+      <div class="panel"><h3>Писем операторов</h3><p>МТС Бизнес, МегаФон, Т2 и Ростелеком не публикуют письма клиентам. Подпишите рабочий ящик на их рассылки, и через месяц разбор станет точнее</p></div>
+      <div class="panel"><h3>Своих цифр</h3><p>Бенчмарка именно для B2B-телекома в России в открытом доступе не нашли. Нужны наши клики, заявки и отписки за последние 8 недель</p></div>
+      <div class="panel"><h3>Доли роботов</h3><p>87,3% кликов роботов у Omeda это не наша база. Свою долю покажет скрытая ссылка-ловушка в двух-трех письмах</p></div>
+    </div>
+    <p class="small muted" style="margin-top:24px">Данные страницы лежат в <code>email/knowledge/</code>, как их дополнять и читать агенту, написано в <a href="https://github.com/sgoryanskya/ds_cvm_beeine/blob/main/email/knowledge/README.md">README базы</a></p>
+  </section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Письма» · база знаний · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
+
+<dialog class="vw kn-dlg" id="dlg" aria-labelledby="d-t"></dialog>
+
+<script src="../buzz/assets/illustrations.js"></script>
+<script src="assets/blocks.js"></script>
+<script src="assets/blocks-ext.js"></script>
+<script src="assets/blocks-more.js"></script>
+<script src="assets/blocks-market.js"></script>
+<script src="assets/registry.js"></script>
+<script src="assets/layouts.js"></script>
+<script src="assets/kb-data.js"></script>
+<script src="assets/knowledge.js"></script>
+</body>
+</html>
