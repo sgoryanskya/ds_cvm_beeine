@@ -30,6 +30,14 @@
         { t: 'Гайд по презентациям', tab: 'Гайд', d: 'Стекло, темы, цвет, графики', href: 'deck/index.html' }
       ] }
     ], tabs: ['deck/index.html', 'deck/layouts.html'] },
+    { t: 'Сайты', groups: [
+      { items: [
+        { t: 'Шаблоны страниц', tab: 'Шаблоны', d: 'Одностраничники в пяти стилях', href: 'web/templates.html', n: 15 },
+        { t: 'Запуск в OpenCode', tab: 'Запуск', d: 'Собрать запрос для нейросети', href: 'web/start.html' },
+        { t: 'Проверка страницы', tab: 'Проверка', d: 'Замечания и один готовый файл', href: 'web/check.html' },
+        { t: 'Гайд по сайтам', tab: 'Гайд', d: 'Позиционирование, бренд, стили', href: 'web/index.html' }
+      ] }
+    ], tabs: ['web/index.html', 'web/templates.html', 'web/start.html', 'web/check.html'] },
     { t: 'Канал в Buzz', groups: [
       { items: [
         { t: 'Конструктор постов', tab: 'Конструктор', d: 'Собрать карточки и скачать PNG', href: 'buzz/constructor.html' },
