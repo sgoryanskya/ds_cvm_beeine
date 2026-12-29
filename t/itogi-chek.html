@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Квартал одним чеком</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Чек · отсылка: итоги периода как чек из магазина. Покупки это результаты, скидка это экономия, возврат это отмененное, сдача это перенос.
+   Метафору держим до конца: у каждого раздела чека свой смысл, шутки ради строк не добавляем */
+body{background:var(--y)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px clamp(32px,6vw,112px);align-items:start;padding-bottom:var(--sec)}
+.side{position:sticky;top:0;min-height:min(100svh,860px);display:flex;flex-direction:column;padding-block:clamp(24px,5vw,72px) 40px}
+.side .t-lead{max-width:30ch;margin-top:28px}
+.side .total{margin-top:auto;padding-top:40px}
+.side .total b{display:block;font-weight:900;font-size:clamp(72px,9.4vw,148px);line-height:.85;letter-spacing:-.055em;margin-bottom:12px}
+@media (max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{position:static;min-height:0;padding-bottom:12px}.side .total{display:none}}
+
+/* щель принтера и бумага */
+.printer{position:relative}
+.printer:before{content:"";position:absolute;z-index:2;left:-14px;right:-14px;top:0;height:22px;border-radius:11px;background:var(--ink)}
+.feed{overflow:hidden;padding:11px 0 24px}
+.paper{position:relative;background:var(--w);padding:56px clamp(20px,3.4vw,44px) 64px;font-size:17px;line-height:1.35;font-variant-numeric:tabular-nums;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/22px 51% repeat-x,linear-gradient(#000 0 0) top/100% 50% no-repeat;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/22px 51% repeat-x,linear-gradient(#000 0 0) top/100% 50% no-repeat}
+@media (prefers-reduced-motion:no-preference){.paper{animation:print 2.6s steps(26,end) .15s both}@keyframes print{from{transform:translateY(-62%)}to{transform:none}}}
+.paper header{text-align:center;padding-bottom:28px}
+.paper header img{margin:0 auto 18px;width:190px;height:auto}
+.dash{border:0;border-top:2px dashed var(--ink);margin:0}
+.paper h2{font-weight:700;font-size:17px;padding-block:22px 6px}
+
+.item{padding-block:14px}
+.line{display:flex;align-items:baseline;gap:8px}
+.line>:first-child{font-weight:700;font-size:20px;line-height:1.2}
+.line i{flex:1;border-bottom:2px dotted var(--g3);transform:translateY(-4px);min-width:16px}
+.line b{font-weight:700;font-size:24px;white-space:nowrap;letter-spacing:-.02em}
+.item:last-of-type{padding-bottom:22px}
+.item p{color:var(--sub);margin-top:6px;max-width:42ch}
+.sum{padding-block:26px}
+.sum .line>:first-child{font-weight:900;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.04em}
+.sum .line b{font-weight:900;font-size:clamp(44px,5vw,64px);letter-spacing:-.05em}
+.sum .line i{border:0}
+.block{padding-bottom:22px}
+.code{display:block;width:100%;height:92px;margin-top:30px}
+.thanks{text-align:center;padding-top:18px}
+.stamp{position:absolute;right:clamp(12px,3vw,36px);bottom:52px;width:140px;height:140px;border:4px solid var(--y);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;line-height:1.1;transform:rotate(-14deg);background:var(--w);pointer-events:none}
+</style>
+</head>
+<body data-template="itogi-chek">
+<header class="wrap k-head" id="top"><a class="k-logo" href="#top"><img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Команда допродаж<br>Для внутреннего использования</p></header>
+
+<main class="wrap stage">
+  <!-- БЛОК 1. Заголовок и главная цифра. Стоят на месте, пока едет чек -->
+  <div class="side">
+    <h1 class="t-h1">Квартал одним чеком</h1>
+    <p class="t-lead">Что взяли в работу, на чем сэкономили и что вернули обратно с июля по сентябрь</p>
+    <p class="total"><b data-count>1 148</b>подключений за квартал, на 96 больше плана</p>
+  </div>
+
+  <div class="printer"><div class="feed"><article class="paper">
+    <header><img src="../kit/logo.svg" width="222" height="34" alt=""><p>Чек № 3 за 2026 год<br>1 июля – 30 сентября<br>Кассир: Имя Фамилия</p></header>
+    <hr class="dash">
+
+    <!-- БЛОК 2. Покупки: 4–6 результатов. Название, число и одна строка, как получилось. Числа складываются в «Итого» -->
+    <h2>Покупки</h2>
+    <div class="item"><div class="line"><span>Облачная АТС</span><i></i><b>402</b></div><p>Предлагали тем, кто звонит с мобильного больше 200 раз в месяц</p></div>
+    <div class="item"><div class="line"><span>Интернет в офис</span><i></i><b>318</b></div><p>Звонили после заявки в течение часа</p></div>
+    <div class="item"><div class="line"><span>Дополнительные номера</span><i></i><b>271</b></div><p>Клиент добавляет сам в кабинете, без звонка</p></div>
+    <div class="item"><div class="line"><span>Видеонаблюдение</span><i></i><b>157</b></div><p>Первый квартал продаж, начали с магазинов и складов</p></div>
+    <hr class="dash">
+
+    <!-- БЛОК 3. Итого. Сумма строк выше и сравнение с планом -->
+    <div class="sum"><div class="line"><span>Итого</span><i></i><b>1 148</b></div><div class="line" style="margin-top:12px"><span style="font:inherit">План на квартал</span><i style="border-bottom:2px dotted var(--g3)"></i><b style="font-size:20px;font-weight:700;letter-spacing:0">1 052</b></div></div>
+    <hr class="dash">
+
+    <!-- БЛОК 4. Скидка: что сэкономили. Возврат: что отменили и почему. Сдача: что перенесли. По 1–2 строки -->
+    <div class="block"><h2>Скидка</h2><div class="item"><div class="line"><span>Время на заявку</span><i></i><b>−11 мин</b></div><p>Договор собирается из карточки клиента, руками ничего не переносим</p></div></div>
+    <hr class="dash">
+    <div class="block"><h2>Возврат</h2><div class="item"><div class="line"><span>СМС с тремя предложениями</span><i></i><b>1 тест</b></div><p>Отвечали втрое реже, чем на одно предложение. Больше так не делаем</p></div></div>
+    <hr class="dash">
+    <div class="block"><h2>Сдача</h2><div class="item"><div class="line"><span>Оплата в кабинете</span><i></i><b>в ноябрь</b></div><p>Ждем проверку от безопасности, остальное готово</p></div></div>
+    <hr class="dash">
+
+    <!-- БЛОК 5. Спасибо: кому и за что, без общих слов -->
+    <div class="thanks"><h2>Спасибо за покупку</h2><p>Поддержке за вечерние смены в августе, аналитикам за список магазинов, юристам за договор на одну страницу</p></div>
+    <svg class="code" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h4v60H0zM8 0h2v60H8zM14 0h7v60h-7zM25 0h2v60h-2zM31 0h4v60h-4zM38 0h2v60h-2zM44 0h9v60h-9zM57 0h3v60h-3zM63 0h2v60h-2zM69 0h5v60h-5zM80 0h2v60h-2zM85 0h7v60h-7zM96 0h3v60h-3zM103 0h2v60h-2zM108 0h2v60h-2zM114 0h8v60h-8zM126 0h3v60h-3zM133 0h5v60h-5zM142 0h2v60h-2zM148 0h4v60h-4zM156 0h9v60h-9zM168 0h2v60h-2zM174 0h3v60h-3zM181 0h6v60h-6zM191 0h2v60h-2zM196 0h4v60h-4zM204 0h2v60h-2zM210 0h8v60h-8zM222 0h3v60h-3zM229 0h2v60h-2zM235 0h5v60h-5zM244 0h3v60h-3zM251 0h7v60h-7zM262 0h2v60h-2zM268 0h4v60h-4zM276 0h2v60h-2zM282 0h6v60h-6zM292 0h3v60h-3zM298 0h2v60h-2z" fill="#141414"/></svg>
+    <div class="stamp" aria-hidden="true">Сверено<br>с финансами</div>
+  </article></div></div>
+</main>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot on-dark"><div class="wrap">
+  <img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Руководитель команды допродаж</p></div>
+  <div><p>Данные на 30 сентября 2026</p><p>Источник: CRM, отчет «Подключения»</p></div>
+  <p class="sample">Пример шаблона, цифры и тексты условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

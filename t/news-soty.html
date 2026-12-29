@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>12 изменений за месяц</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Соты · абстракция: поле из шестиугольников складывается в число или короткое слово. По полю идет волна, под курсором соты загораются */
+body{background:var(--ink);color:var(--w)}
+.comb{position:relative;height:min(100svh,940px);min-height:600px;overflow:hidden}
+#comb{position:absolute;inset:0;width:100%;height:100%}
+.comb .wrap{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.comb a{pointer-events:auto}
+.comb .low{display:flex;flex-wrap:wrap;gap:12px 64px;align-items:flex-end;justify-content:space-between;padding-bottom:clamp(28px,3.4vw,52px)}
+.comb h1,.comb .low p{background:var(--ink);box-shadow:0 0 0 14px var(--ink)}
+.comb h1{max-width:11ch}
+.comb .low p{max-width:32ch}
+
+.list{display:grid;gap:0}
+.gr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 56px;padding-block:clamp(32px,4vw,60px);border-top:2px solid #4A4A4A}
+.gr:last-child{border-bottom:2px solid #4A4A4A}
+.gr ul{display:grid;gap:0}
+.gr li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding-block:18px;align-items:start}
+.gr li+li{border-top:1px solid #333}
+.gr li:first-child{padding-top:0}
+/* номер в соте */
+.hx{width:52px;height:60px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#333;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.gr li:hover .hx,.hx.y{background:var(--y);color:var(--ink)}
+.gr h3{padding-top:4px}
+.gr li p{color:#C9C9CE;margin-top:6px;max-width:60ch}
+@media (max-width:820px){.gr{grid-template-columns:minmax(0,1fr)}}
+
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.one .cell{width:min(100%,520px);aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--ink);color:var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;justify-self:end}
+.one .cell b{font-weight:900;font-size:clamp(96px,13vw,204px);line-height:.8;letter-spacing:-.065em}
+.one .cell p{margin-top:18px;color:var(--w);max-width:18ch;line-height:1.3}
+@media (max-width:820px){.one{grid-template-columns:minmax(0,1fr)}.one .cell{justify-self:center;width:78%}}
+</style>
+</head>
+<body data-template="news-soty" class="on-dark">
+
+<main>
+<!-- БЛОК 1. Поле. data-text это число или слово до 4 знаков, из которого сложатся соты. Ниже заголовок и период -->
+<section class="comb" id="top">
+  <canvas id="comb" data-text="12" role="img" aria-label="Число 12, сложенное из сот"></canvas>
+  <div class="wrap">
+    <div class="k-head"><a class="k-logo" href="#top"><img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Новости продукта<br>Для внутреннего использования</p></div>
+    <div class="low"><h1 class="t-h2">изменений за один месяц</h1><p class="t-lead">Что поменялось в январе в кабинете, тарифах и поддержке, от самого заметного к мелочам</p></div>
+  </div>
+</section>
+
+<!-- БЛОК 2. Список. 2–4 группы, в сумме столько пунктов, сколько обещано в числе. Самое важное в каждой группе с желтой сотой (y) -->
+<section class="sec"><div class="wrap list">
+  <h2 class="vh">Список изменений</h2>
+  <div class="gr"><h3 class="t-h2">Кабинет</h3><ul>
+    <li><span class="hx y">1</span><div><h4 class="t-h3">Акты и счета в одном разделе</h4><p>Клиент скачивает все документы за месяц одной кнопкой</p></div></li>
+    <li><span class="hx">2</span><div><h4 class="t-h3">Доступ для бухгалтера</h4><p>Видит только деньги и документы, номера ему не показываем</p></div></li>
+    <li><span class="hx">3</span><div><h4 class="t-h3">Поиск по номеру</h4><p>Хватает последних четырех цифр</p></div></li>
+    <li><span class="hx">4</span><div><h4 class="t-h3">Темная тема</h4><p>Включается сама вместе с темой телефона</p></div></li>
+  </ul></div>
+  <div class="gr"><h3 class="t-h2">Тарифы</h3><ul>
+    <li><span class="hx y">5</span><div><h4 class="t-h3">Общий пакет минут на компанию</h4><p>Больше не нужно считать, кому сколько досталось</p></div></li>
+    <li><span class="hx">6</span><div><h4 class="t-h3">Смена тарифа с любого дня</h4><p>Пересчитываем по дням, ждать первого числа не нужно</p></div></li>
+    <li><span class="hx">7</span><div><h4 class="t-h3">Роуминг включается заранее</h4><p>Клиент выбирает дату вылета</p></div></li>
+    <li><span class="hx">8</span><div><h4 class="t-h3">Архивные тарифы видно в карточке</h4><p>С датой, до которой они работают</p></div></li>
+  </ul></div>
+  <div class="gr"><h3 class="t-h2">Поддержка</h3><ul>
+    <li><span class="hx y">9</span><div><h4 class="t-h3">Ответ в чате за две минуты</h4><p>Раньше было одиннадцать</p></div></li>
+    <li><span class="hx">10</span><div><h4 class="t-h3">История обращений у всех</h4><p>Клиенту не нужно рассказывать все сначала</p></div></li>
+    <li><span class="hx">11</span><div><h4 class="t-h3">Звонок в удобное время</h4><p>Выбор окна в один час</p></div></li>
+    <li><span class="hx">12</span><div><h4 class="t-h3">Оценка после разговора</h4><p>Один вопрос вместо пяти</p></div></li>
+  </ul></div>
+</div></section>
+
+<!-- БЛОК 3. Главное изменение: число и что с ним делать -->
+<section class="sec on-y"><div class="wrap one">
+  <div><h2 class="t-h1">Начните с общего пакета минут</h2><p class="t-lead" style="margin-block:24px 32px">О нем клиенты спрашивали чаще всего. Расскажите тем, у кого больше пяти номеров, готовый текст письма уже есть</p><a class="btn ink" href="mailto:pochta@example.ru?subject=Пришлите%20текст%20про%20общий%20пакет">Попросить текст письма</a></div>
+  <div class="cell"><b data-count>340</b><p>раз клиенты просили об этом за прошлый год</p></div>
+</div></section>
+</main>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot on-dark"><div class="wrap">
+  <img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Команда продукта, pochta@example.ru</p></div>
+  <div><p>Изменения за январь 2027</p><p>Следующий выпуск 1 марта</p></div>
+  <p class="sample">Пример шаблона, изменения и цифры условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+<script>
+window.Kit=window.Kit||{calm:true,seen:function(e,f){f()}};
+// поле сот: текст из data-text рисуется на скрытом холсте, соты под буквами становятся желтыми
+(function(){
+  var c=document.getElementById('comb'),x=c.getContext('2d'),W,H,D,R,cells,mx=-999,my=-999,calm=Kit.calm;
+  function build(){D=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*D;c.height=H*D;R=W<700?9:Math.max(13,W/92);
+    var o=document.createElement('canvas'),k=o.getContext('2d',{willReadFrequently:true});o.width=W;o.height=H;var t=c.dataset.text,fs=Math.min(H*.82,W*(W<700?.86:.5));k.font='900 '+fs+'px "Beeline Sans",Arial';var w=k.measureText(t).width,lim=W*(W<700?.9:.72);if(w>lim){fs*=lim/w;k.font='900 '+fs+'px "Beeline Sans",Arial';w=k.measureText(t).width}
+    k.fillStyle='#fff';k.textBaseline='alphabetic';k.fillText(t,(W-w)/2,H*(W<700?.40:.44)+fs*.35);var d=k.getImageData(0,0,W,H).data;cells=[];
+    var dx=R*Math.sqrt(3),dy=R*1.5,row=0;for(var y=-R;y<H+R;y+=dy,row++)for(var X=(row%2)*dx/2-dx;X<W+dx;X+=dx){var on=X>=0&&y>=0&&X<W&&y<H&&d[((y|0)*W+(X|0))*4+3]>120;cells.push([X,y,on,Math.random(),0])}}
+  function hex(a,b,r){x.beginPath();for(var i=0;i<6;i++){var q=Math.PI/3*i+Math.PI/6;x.lineTo(a+Math.cos(q)*r,b+Math.sin(q)*r)}x.closePath();x.fill()}
+  function draw(t){x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);var intro=calm?1:Math.min(1,t/1.5);
+    cells.forEach(function(e){var w=Math.sin(e[0]*.006+e[1]*.009-t*.9),m=Math.max(0,1-Math.hypot(e[0]-mx,e[1]-my)/130);e[4]+=((m>0?m:0)-e[4])*.14;
+      var show=intro>=1?1:Math.max(0,Math.min(1,(intro*1.5-e[3])*3));
+      if(e[2]){x.fillStyle='#FFC800';x.globalAlpha=(.88+.12*w)*show;hex(e[0],e[1],R*(.9+.05*w)*(.4+.6*show))}
+      else{var v=38+Math.round(12*(w+1)*.5+e[3]*6);if(e[4]>.03){x.fillStyle='#fff';x.globalAlpha=.1+e[4]*.75;hex(e[0],e[1],R*(.86+.1*e[4]))}else{x.fillStyle='rgb('+v+','+v+','+v+')';x.globalAlpha=1;hex(e[0],e[1],R*.86)}}});x.globalAlpha=1}
+  var on=true,t0;function loop(t){t0=t0||t;draw((t-t0)/1000);if(on)requestAnimationFrame(loop)}
+  c.parentNode.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});c.parentNode.addEventListener('pointerleave',function(){mx=my=-999});
+  var fr=document.fonts&&document.fonts.load?document.fonts.load('900 100px "Beeline Sans"'):Promise.resolve();
+  fr.then(function(){build();addEventListener('resize',function(){build();if(calm)draw(9)});if(calm){draw(9);return}new IntersectionObserver(function(e){var was=on;on=e[0].isIntersecting;if(on&&!was)requestAnimationFrame(loop)}).observe(c);requestAnimationFrame(loop)});
+})();
+</script>
+</body>
+</html>

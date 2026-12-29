@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Как перевести клиента в новый кабинет</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Инструкция · деловой стиль: шаги, которые можно отмечать. Слева счетчик прогресса, справа карточки шагов. По такой странице работают, а не читают */
+body{background:var(--g1)}
+.head{background:var(--w);padding-bottom:clamp(40px,5vw,72px)}
+.head h1{font-weight:700;font-size:clamp(40px,6.2vw,96px);line-height:.95;letter-spacing:-.042em;max-width:15ch;padding-top:clamp(28px,4vw,64px)}
+.head ul{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:32px}
+.head li b{margin-right:8px}
+
+.work{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:32px 56px;padding-block:clamp(40px,5vw,72px) var(--sec)}
+.prog{position:sticky;top:32px;align-self:start}
+.ring{position:relative;width:148px;height:148px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.prog ol{margin-top:28px;display:grid;gap:2px}
+.prog a{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:8px 0;text-decoration:none;line-height:1.3;color:var(--sub)}
+.prog a:hover{color:var(--ink)}
+.prog a:before{content:"";width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--g3);margin-top:1px}
+.prog .ok a{color:var(--ink)}.prog .ok a:before{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23141414' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.4 3 3 6-6.4'/%3E%3C/svg%3E");box-shadow:none}
+@media (max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.prog{position:static;display:flex;gap:24px;align-items:center}.prog ol{display:none}.ring{width:92px;height:92px}.ring b{font-size:22px}}
+
+.st{background:var(--w);border-radius:var(--r);padding:clamp(22px,3vw,44px);scroll-margin-top:24px}
+.st+.st{margin-top:14px}
+.st>h2{display:grid;grid-template-columns:clamp(56px,7.6vw,108px) minmax(0,1fr);align-items:start;font-weight:700;font-size:clamp(25px,2.7vw,40px);line-height:1.08;letter-spacing:-.028em}
+.st>h2 i{font-style:normal;font-weight:900;font-size:clamp(56px,6vw,92px);line-height:.78;letter-spacing:-.05em}
+.st .tx{margin:20px 0 0 clamp(56px,7.6vw,108px);max-width:62ch}
+.st .tx>*+*{margin-top:16px}
+.st .tx ul li{padding-left:22px;position:relative}.st .tx ul li+li{margin-top:8px}
+.st .tx ul li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--y);border-radius:50%}
+@media (max-width:900px){.st .tx{margin-left:0}}
+.note{background:var(--lemon);border-radius:var(--r-s);padding:16px 20px}
+.note b{display:block}
+.copy{background:var(--g1);border-radius:var(--r-s);padding:18px 20px;display:grid;gap:14px;justify-items:start}
+.copy .btn{min-height:44px;font-size:16px;padding:8px 18px;border-radius:12px}
+.done{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:700}
+.done input{appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--ink);border-radius:9px;cursor:pointer;flex:none}
+.done input:checked{background:var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-8.6'/%3E%3C/svg%3E") center/100%}
+
+.help{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 56px}
+@media (max-width:900px){.help{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-template="guide-instrukciya">
+<!-- БЛОК 1. Заголовок «Как сделать…», сколько займет, что понадобится, когда применять -->
+<header class="head" id="top"><div class="wrap">
+  <div class="k-head"><a class="k-logo" href="#top"><img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Инструкция для менеджеров<br>Для внутреннего использования</p></div>
+  <h1>Как перевести клиента в новый кабинет</h1>
+  <ul><li><b>15 минут</b>на одного клиента</li><li><b>Понадобятся</b>ИНН и почта директора</li><li><b>Обновлено</b>14 января 2027</li></ul>
+</div></header>
+
+<main class="wrap work">
+<!-- СЧЕТЧИК. Список собирается сам из заголовков шагов -->
+<aside class="prog no-print"><div class="ring"><svg viewBox="0 0 148 148" aria-hidden="true"><circle cx="74" cy="74" r="66" fill="none" stroke="#E3E3E6" stroke-width="16"/><circle id="arc" cx="74" cy="74" r="66" fill="none" stroke="#FFC800" stroke-width="16" stroke-linecap="round" stroke-dasharray="0 415"/></svg><b id="cnt" aria-live="polite">0 из 5</b></div><ol id="lst"></ol></aside>
+
+<!-- БЛОК 2. Шаги, 3–8. Заголовок с глагола, внутри только то, что нужно сделать. note это предупреждение, copy это готовый текст с кнопкой, в конце каждого шага отметка -->
+<div id="steps">
+  <section class="st"><h2><i>1</i><span>Проверьте, готов ли клиент</span></h2><div class="tx"><p>Откройте карточку и посмотрите три вещи:</p><ul><li>договор действует и подписан</li><li>нет долга за прошлый месяц</li><li>указана почта директора, а не общая</li></ul><p class="note"><b>Есть долг?</b>Сначала закройте его. Кабинет не даст перенести историю платежей, и клиент увидит пустой раздел</p><label class="done"><input type="checkbox">Карточка готова</label></div></section>
+  <section class="st"><h2><i>2</i><span>Предупредите клиента</span></h2><div class="tx"><p>Напишите за день до переноса. Текст можно взять готовый:</p><div class="copy"><p id="msg">Здравствуйте! Завтра до 12:00 перенесем вас в новый кабинет. Номера и тарифы не меняются, входить нужно будет по почте директора. Если будут вопросы, я на связи</p><button class="btn ink" type="button" data-copy="msg">Скопировать</button></div><label class="done"><input type="checkbox">Клиент знает о переносе</label></div></section>
+  <section class="st"><h2><i>3</i><span>Запустите перенос</span></h2><div class="tx"><p>В карточке нажмите «Перенести в новый кабинет». Перенос идет от трех до десяти минут, страницу можно закрыть</p><p>Когда все закончится, статус сменится на «Перенесен»</p><label class="done"><input type="checkbox">Статус «Перенесен»</label></div></section>
+  <section class="st"><h2><i>4</i><span>Сверьте данные</span></h2><div class="tx"><p>Откройте кабинет глазами клиента и сравните со старым:</p><ul><li>число номеров</li><li>последний счет</li><li>список сотрудников с доступом</li></ul><p class="note"><b>Номеров меньше, чем было?</b>Ничего не удаляйте. Сделайте снимок экрана и напишите в чат переноса</p><label class="done"><input type="checkbox">Все сошлось</label></div></section>
+  <section class="st"><h2><i>5</i><span>Позвоните клиенту</span></h2><div class="tx"><p>Попросите войти при вас и найти последний счет. Если клиент справился сам, перенос закончен</p><label class="done"><input type="checkbox">Клиент вошел</label></div></section>
+</div>
+</main>
+
+<!-- БЛОК 3. Если не получилось: частые поломки и к кому идти -->
+<section class="sec" style="background:var(--w)"><div class="wrap help">
+  <h2 class="t-h2">Если не получилось</h2>
+  <div class="faq">
+    <details><summary>Перенос идет дольше десяти минут</summary><p>Обновите страницу. Если статус не изменился, напишите в чат переноса и укажите ИНН</p></details>
+    <details><summary>Клиент не получил письмо для входа</summary><p>Проверьте почту в карточке и папку «Спам» у клиента. Письмо можно отправить еще раз из раздела «Доступ»</p></details>
+    <details><summary>Клиент просит вернуть старый кабинет</summary><p>До 1 апреля это возможно: кнопка «Вернуть» там же, где был перенос. Спросите, чего не хватило, и передайте нам</p></details>
+  </div>
+</div></section>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot on-dark"><div class="wrap">
+  <img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Чат переноса</b></p><p>Отвечаем с 9:00 до 19:00</p></div>
+  <div><p><b>Имя Фамилия</b></p><p>Отвечает за инструкцию, pochta@example.ru</p></div>
+  <p class="sample">Пример шаблона, даты и тексты условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+<script>
+window.Kit=window.Kit||{calm:true,seen:function(e,f){f()}};
+// список шагов, кольцо и отметки. Отметки помнит этот браузер
+(function(){var st=[].slice.call(document.querySelectorAll('.st')),l=document.getElementById('lst'),K='bb-'+document.title,m={};try{m=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+st.forEach(function(s,i){s.id='s'+(i+1);var li=document.createElement('li'),a=document.createElement('a');a.href='#s'+(i+1);a.textContent=s.querySelector('h2 span').textContent;li.appendChild(a);l.appendChild(li);var c=s.querySelector('.done input');c.checked=!!m[i];c.addEventListener('change',function(){m[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(m))}catch(e){}up()})});
+function up(){var n=0;st.forEach(function(s,i){var on=s.querySelector('.done input').checked;n+=on;l.children[i].className=on?'ok':''});document.getElementById('cnt').textContent=n+' из '+st.length;var a=document.getElementById('arc');a.style.opacity=n?1:0;a.setAttribute('stroke-dasharray',(415*n/st.length)+' 415')}up()})();
+</script>
+</body>
+</html>

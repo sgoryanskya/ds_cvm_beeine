@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Проверка страницы</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../email/assets/pages.css">
+<link rel="stylesheet" href="assets/web.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a></div></header>
+<script src="../assets/nav.js"></script>
+
+<main>
+<div class="wrap">
+  <section class="intro">
+    <div class="eyebrow">Раздел «Сайты» · проверка</div>
+    <h1 class="display" style="margin-top:14px">Проверить и собрать</h1>
+    <p class="lede" style="margin-top:18px">Перетащите сюда страницу от нейросети. Проверим логотип, шрифт, цвета, тексты и условные данные, а потом соберем всё в один файл, который открывается без интернета. Файл не покидает ваш компьютер</p>
+  </section>
+  <label class="drop" id="drop"><b style="font-size:20px">Перетащите HTML-файл или нажмите, чтобы выбрать</b><p>Подойдет страница, собранная по шаблону из этой системы</p><span class="btn y">Выбрать файл</span><input type="file" id="file" accept=".html,.htm,text/html" class="vh" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+  <p class="hint" style="margin-top:12px;font-size:14px">Хотите посмотреть, как это работает? <button class="btn sm" type="button" id="demo">Проверить пример с ошибками</button></p>
+  <div class="res" id="res" hidden>
+    <section><h2 id="sum" style="font-size:28px"></h2><ul class="iss" id="iss"></ul><div class="acts"><button class="btn pri" type="button" id="dl">Скачать одним файлом</button><button class="btn" type="button" id="ask">Скопировать замечания для нейросети</button></div><p class="hint" id="lost" style="margin-top:12px;font-size:14px"></p></section>
+    <section><div class="seg" id="vw" role="group" aria-label="Ширина" style="margin-bottom:12px"><button type="button" data-w="1440" aria-pressed="true">Компьютер</button><button type="button" data-w="390" aria-pressed="false">Телефон</button></div><div class="pvf" id="pv"></div></section>
+  </div>
+  <section class="legend">
+    <h2>Что проверяем</h2>
+    <p><b>Ошибки</b> нужно исправить: нет логотипа или желтого, чужой шрифт, файлы с чужих сайтов, «Билайн» с большой буквы, длинное тире, незаполненные места и следы шаблона. <b>Советы</b> решаете сами: точка в конце абзаца, длинный текст, канцелярит, похоже на телефон клиента</p>
+    <p>То же из командной строки: <code>node tools/page.js check файл.html</code> и <code>node tools/page.js pack файл.html</code></p>
+  </section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Сайты» · проверка · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
+
+<script src="assets/check.js"></script>
+<script src="assets/pack.js"></script>
+<script src="assets/check-page.js"></script>
+</body>
+</html>

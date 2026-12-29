@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Наша связь: газета отдела, январь</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Газета · отсылка: новости отдела как первая полоса. Черное на белом, колонки, растр на картинке и желтый маркер вместо выделений */
+.mast{border-bottom:6px double var(--ink);text-align:center;padding-bottom:10px}
+.mast .name{font-weight:900;font-size:clamp(58px,14.6vw,232px);line-height:.86;letter-spacing:-.065em;padding-bottom:.09em}
+.strip{display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;padding-block:12px;border-bottom:2px solid var(--ink);font-size:16px;line-height:1.3}
+@media (max-width:640px){.strip span:nth-child(n+3){display:none}}
+
+.front{display:grid;grid-template-columns:minmax(0,8.4fr) minmax(0,3.6fr);gap:0 36px;padding-block:28px clamp(40px,4vw,64px)}
+.lead h1{font-weight:900;font-size:clamp(42px,7.2vw,112px);line-height:.9;letter-spacing:-.048em}
+.lead .t-lead{margin-block:20px 24px;max-width:46ch}
+.cols{columns:3;column-gap:28px;column-rule:1px solid var(--g3);margin-top:26px}
+.cols p{text-align:left;hyphens:auto}
+.cols p+p{text-indent:1.4em}
+.cols p:first-child:first-letter{float:left;font-weight:900;font-size:86px;line-height:.76;padding:7px 8px 0 0;letter-spacing:-.05em}
+.side{border-left:1px solid var(--ink);padding-left:36px;display:flex;flex-direction:column}
+.side article{padding-block:20px;border-bottom:1px solid var(--ink)}
+.side article:first-child{padding-top:0}
+.side .ask{flex:1;border:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-bottom:0}
+.side .ask h2{font-weight:900;font-size:clamp(28px,2.9vw,44px);line-height:.98;letter-spacing:-.036em;margin:0}
+.side h2{font-weight:700;font-size:clamp(22px,1.9vw,28px);line-height:1.08;letter-spacing:-.022em;margin-bottom:8px}
+@media (max-width:980px){.front{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:6px double var(--ink);margin-top:32px;padding-top:24px}.cols{columns:2}}
+@media (max-width:620px){.cols{columns:1}}
+
+/* растр: точки поверх обычной картинки */
+.ht{position:relative;overflow:hidden;background:var(--w);filter:contrast(9) grayscale(1);border-block:2px solid var(--ink)}
+.ht img{width:100%;aspect-ratio:640/300;object-fit:cover;filter:brightness(.98) contrast(.72) blur(1px)}
+.ht:after{content:"";position:absolute;inset:-60%;background:radial-gradient(circle at center,#1a1a1a,#fff) 0 0/7px 7px;mix-blend-mode:hard-light;opacity:.62;transform:rotate(32deg)}
+.cut{font-size:15px;color:var(--sub);margin-top:8px}
+
+.mk{background:linear-gradient(transparent 12%,var(--y) 12%,var(--y) 88%,transparent 88%) 0 0/var(--w1,100%) 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.12em;margin-inline:-.12em}
+.js .mk{--w1:0%;transition:background-size .9s cubic-bezier(.3,.7,.2,1) .2s}
+.js .mk.in{--w1:100%}
+
+.fig{background:var(--y);padding:clamp(24px,3vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 48px;align-items:end}
+.fig b{font-weight:900;font-size:clamp(110px,19vw,300px);line-height:.74;letter-spacing:-.07em}
+@media (max-width:720px){.fig{grid-template-columns:minmax(0,1fr)}}
+
+.second{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 36px;padding-block:clamp(40px,4vw,64px)}
+.second>*{grid-column:span 4}
+.second .wide{grid-column:span 8}
+.second h2{font-weight:900;font-size:clamp(30px,3.6vw,54px);line-height:.95;letter-spacing:-.04em;margin-bottom:16px}
+.second .cols{columns:2;margin-top:0}
+.ads{border:2px solid var(--ink);padding:22px 24px}
+.ads h2{font-size:clamp(24px,2vw,30px);text-align:center;border-bottom:1px solid var(--ink);padding-bottom:12px;letter-spacing:-.025em}
+.ads li{padding-block:12px;border-bottom:1px dashed var(--ink)}.ads li:last-child{border:0;padding-bottom:0}
+.say{grid-column:1/-1!important;border-block:6px double var(--ink);padding-block:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end}
+.say q{quotes:none;font-weight:700;font-size:clamp(30px,4.4vw,68px);line-height:1;letter-spacing:-.036em}
+@media (max-width:980px){.second{grid-template-columns:minmax(0,1fr)}.second>*,.second .wide{grid-column:auto}}
+@media (max-width:620px){.second .cols{columns:1}.say{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-template="news-gazeta">
+<script>document.documentElement.classList.add('js')</script>
+<div class="wrap" id="top">
+<!-- БЛОК 1. Шапка газеты. Название 1–2 слова, номер, дата, «погода» проекта одной фразой -->
+<header>
+  <div class="k-head"><a class="k-logo" href="#top"><img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Для внутреннего использования</p></div>
+  <div class="mast"><p class="name">Наша связь</p></div>
+  <div class="strip"><span>№ 1, январь 2027</span><span>Газета отдела CVM</span><span>Погода в проектах: ясно, к пятнице релиз</span><span>Тираж: все свои</span></div>
+</header>
+
+<main>
+<!-- БЛОК 2. Первая полоса. Главная новость: заголовок с глаголом до 45 знаков, подзаголовок, картинка из kit/img, 3–4 абзаца. Маркером mk выделяем одну мысль. Справа 3–4 короткие новости -->
+<section class="front">
+  <article class="lead">
+    <h1>Отчеты теперь пишут себя сами</h1>
+    <p class="t-lead">Команда аналитики отдала сборку отчетов роботу и вернула себе пятницу</p>
+    <figure><div class="ht"><img src="../kit/img/charts.jpg" width="560" height="416" alt="Планшет с графиками"></div></figure>
+    <div class="cols">
+      <p>Каждую пятницу четыре человека собирали один и тот же отчет: выгрузка, сверка, графики, письмо. На это уходило шесть часов. С 12 января отчет приходит сам в девять утра, а люди занимаются тем, что робот не умеет</p>
+      <p>Началось все с таблицы, которая сломалась в декабре. Чинить ее не стали. Вместо этого Игорь за две недели описал все шаги, а потом <span class="mk" data-in>каждый шаг, который можно объяснить за минуту, отдали роботу</span></p>
+      <p>Первые три отчета проверяли руками. Нашли одну ошибку, и она была в старой таблице, а не в новой</p>
+      <p>Теперь команда собирает список других отчетов, которые пора отпустить. Пришлите свой, если готовы с ним расстаться</p>
+    </div>
+  </article>
+  <aside class="side" aria-label="Коротко">
+    <article><h2>Письма стали короче</h2><p>В среднем 90 слов вместо 160. Дочитывают чаще, чем в ноябре</p></article>
+    <article><h2>У нас новый сосед</h2><p>На третий этаж переехала группа подключений. Чайник общий</p></article>
+    <article><h2>Тихий час работает</h2><p>С 10 до 12 без встреч живем уже месяц. Отменять никто не просил</p></article>
+    <article><h2>Учимся говорить проще</h2><p>Вместо «коммуникация» пишем «письмо» или «звонок». Словарь пополняется</p></article>
+    <article class="ask"><p>Вопрос номера</p><h2>Какой отчет вы отпустили бы первым?</h2></article>
+  </aside>
+</section>
+
+<!-- БЛОК 3. Цифра номера. Одно число и история за ним -->
+<section class="fig"><b data-count>6</b><p class="t-h2">часов в неделю вернулось к аналитикам вместе с пятницей</p></section>
+
+<!-- БЛОК 4. Вторая полоса: история подробнее, объявления отдела, фраза номера -->
+<section class="second">
+  <article class="wide"><h2>Как мы неделю отвечали клиентам вместо поддержки</h2><div class="cols"><p>Пятеро из нас сели на вторую линию и пять дней отвечали на обычные вопросы. Самый частый был не про интернет и не про тариф, а про то, где скачать акт</p><p>После этого мы поменяли три письма и одну кнопку. Вопросов про акт стало меньше вдвое, а у нас появилось правило: раз в квартал каждый проводит день на линии</p></div></article>
+  <aside class="ads"><h2>Объявления</h2><ul><li><b>Ищем</b> того, кто умеет объяснять SQL за чаем</li><li><b>Отдадим</b> 40 презентаций в хорошие руки или в архив</li><li><b>Нашелся</b> синий зонт, лежит у окна</li></ul></aside>
+  <blockquote class="say"><q>Если отчет никто не открыл, его не было</q><p class="t-lead">Марина, аналитик</p></blockquote>
+</section>
+</main>
+</div>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot on-dark"><div class="wrap">
+  <img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Главный редактор, pochta@example.ru</p></div>
+  <div><p>Следующий номер 26 февраля</p><p>Новости присылайте до 20 февраля</p></div>
+  <p class="sample">Пример шаблона, новости и цифры условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

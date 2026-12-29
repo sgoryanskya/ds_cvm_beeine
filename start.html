@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Запуск в OpenCode</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../email/assets/pages.css">
+<link rel="stylesheet" href="assets/web.css">
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a></div></header>
+<script src="../assets/nav.js"></script>
+
+<main>
+<div class="wrap">
+  <section class="intro">
+    <div class="eyebrow">Раздел «Сайты» · запуск</div>
+    <h1 class="display" style="margin-top:14px">Как собрать страницу в OpenCode</h1>
+    <p class="lede" style="margin-top:18px">Верстать и рисовать не нужно. Вы выбираете шаблон, пишете факты, нейросеть собирает страницу по правилам билайн бизнеса</p>
+  </section>
+
+  <section class="sec" style="border:0;padding-top:16px">
+    <div class="steps3">
+      <article><h3>Откройте папку системы</h3><p>Скачайте <a href="https://github.com/sgoryanskya/ds_cvm_beeine/archive/refs/heads/main.zip">архив дизайн-системы</a>, распакуйте и откройте эту папку в OpenCode. Правила он прочитает сам из файла AGENTS.md. Это нужно сделать один раз</p></article>
+      <article><h3>Вставьте запрос</h3><p>Соберите его ниже и вставьте в OpenCode. Если фактов не хватает, нейросеть спросит. Ответы пишите обычными словами</p></article>
+      <article><h3>Проверьте и отправьте</h3><p>Попросите собрать страницу одним файлом или сделайте это на вкладке <a href="check.html">«Проверка»</a>. Файл откроется у коллег без интернета</p></article>
+    </div>
+  </section>
+
+  <section class="sec" id="make">
+    <h2>Запрос для нейросети</h2>
+    <p class="intro">Заполните, что знаете. Пустые места останутся вопросами, их можно дописать прямо в OpenCode</p>
+    <div class="mk">
+      <form class="panel" id="f">
+        <div class="pick"><img id="th" alt="" width="132" height="99"><div><label class="f" for="t">Шаблон</label><select id="t"></select><p class="muted" id="tw"></p></div></div>
+        <div><span class="f" style="display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:6px">Что открыто в OpenCode</span><div class="seg" id="mode" role="group"><button type="button" data-v="folder" aria-pressed="true">Папка системы</button><button type="button" data-v="link" aria-pressed="false">Папки нет, дам ссылку</button></div></div>
+        <div><label class="f" for="topic">О чем страница</label><input type="text" id="topic" placeholder="Итоги пилота чат-бота за третий квартал"></div>
+        <div><label class="f" for="who">Кто будет читать</label><input type="text" id="who" placeholder="Директор направления и руководители групп"></div>
+        <div><label class="f" for="goal">Что человек должен сделать или решить</label><input type="text" id="goal" placeholder="Согласовать запуск на все группы до 20 октября"></div>
+        <div><label class="f" for="facts">Факты</label><textarea class="big" id="facts"></textarea><p class="hint">Без имен клиентов, телефонов, ИНН и закрытых цифр, если эта нейросеть для них не разрешена</p></div>
+      </form>
+      <div class="out"><pre id="out" tabindex="0" aria-label="Готовый запрос"></pre><div class="acts"><button class="btn pri" type="button" id="cp">Скопировать запрос</button><a class="btn" id="see" href="#">Посмотреть шаблон</a></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Что писать дальше</h2>
+    <p class="intro">Первый вариант редко бывает последним. Правьте словами, по одной просьбе за раз</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel"><h3>Про содержание</h3><p>«Заголовок слишком общий, скажи, что изменилось»<br>«Убери блок с командой»<br>«Второй пункт важнее, поставь его первым»</p></div>
+      <div class="panel"><h3>Про вид</h3><p>«Покажи эту же страницу в деловом стиле»<br>«Слишком тесно, раздели на два экрана»<br>«Сделай первый экран черным, как разрешает шаблон»</p></div>
+      <div class="panel"><h3>Про готовый файл</h3><p>«Проверь страницу и покажи замечания»<br>«Собери одним файлом»<br>«Что осталось уточнить?»</p></div>
+    </div>
+    <div class="note">Короткая команда: если открыта папка системы, можно написать <code>/site итоги квартала, шаблон Чек</code>. Команда лежит в скрытой папке <code>.opencode</code>, она есть в архиве</div>
+  </section>
+
+  <section class="sec">
+    <h2>Если что-то пошло не так</h2>
+    <div class="grid g2" style="margin-top:24px">
+      <div class="panel"><h3>Страница не похожа на шаблон</h3><p>Нейросеть собрала ее по памяти. Напишите: «Скопируй файл шаблона и меняй только тексты». Если не помогло, откройте папку системы, а не ссылку</p></div>
+      <div class="panel"><h3>Появились цифры, которых вы не давали</h3><p>Напишите: «Покажи все числа на странице и откуда каждое». Придуманные замените или уберите</p></div>
+      <div class="panel"><h3>У коллеги другой шрифт или нет картинок</h3><p>Вы отправили рабочий файл, а не собранный. Нужен файл с окончанием <code>-gotovo.html</code></p></div>
+      <div class="panel"><h3>OpenCode не видит правила</h3><p>Проверьте, что открыта именно папка, где лежит AGENTS.md, а не папка выше. Или начните запрос со слов «Прочитай web/AGENT.md»</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="safe">
+    <h2>Что не отправлять</h2>
+    <p class="intro">OpenCode работает на вашем компьютере, но текст запроса уходит той нейросети, которую вы к нему подключили</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel"><h3>Данные клиентов</h3><p>Имена, телефоны, ИНН, номера договоров. Для примера хватит «сеть кофеен, 40 точек»</p></div>
+      <div class="panel"><h3>Закрытые цифры</h3><p>Выручку, прогнозы и условия партнеров отправляем только в нейросеть, разрешенную службой безопасности. Иначе ставим условные и заменяем в готовом файле</p></div>
+      <div class="panel"><h3>Страницы в открытый доступ</h3><p>Готовую страницу отправляем файлом. На GitHub и открытый хостинг внутренние страницы не выкладываем</p></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Сайты» · запуск · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/start.js"></script>
+</body>
+</html>

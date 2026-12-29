@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Год команды в плитках</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Плитки · пастель: каждая плитка это один факт. Пастель только в фоне, текст черный, желтый у главной плитки и у знаков */
+.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(clamp(150px,14.2vw,208px),auto);gap:var(--gap);padding-bottom:var(--gap)}
+.t{position:relative;overflow:hidden;border-radius:36px;padding:clamp(20px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--c,var(--g1));min-width:0}
+.t b{font-weight:900;font-size:clamp(54px,6.2vw,98px);line-height:.82;letter-spacing:-.055em}
+.t p{line-height:1.3;max-width:26ch}
+.t>*{position:relative;z-index:1}
+.t .ill{position:absolute;z-index:0}
+.w6{grid-column:span 6}.w5{grid-column:span 5}.w4{grid-column:span 4}.w3{grid-column:span 3}.h2{grid-row:span 2}
+.pink{--c:var(--pink)}.peach{--c:var(--peach)}.lemon{--c:var(--lemon)}.mint{--c:var(--mint)}.sky{--c:var(--sky)}.lav{--c:var(--lav)}.y{--c:var(--y)}.ink{--c:var(--ink);color:var(--w)}
+.y .ill{width:78%;right:-8%;top:24%;transform:rotate(12deg)}
+@media (max-width:980px){.y .ill{width:46%;right:2%;top:14%}.board{grid-template-columns:repeat(6,minmax(0,1fr))}.w6,.w5{grid-column:span 6}.w4,.w3{grid-column:span 3}}
+@media (max-width:560px){.board{grid-auto-rows:auto}.w4,.w3{grid-column:span 6}.t{min-height:168px}.main{min-height:380px}.t.h2:not(.main){min-height:300px}.main .orb{width:62%;right:-12%;bottom:-6%}}
+
+.main{background:linear-gradient(150deg,var(--lav) 0%,var(--sky) 55%,var(--mint) 100%)}
+.main h1{font-weight:900;font-size:clamp(44px,6.3vw,96px);line-height:.92;letter-spacing:-.045em;max-width:8ch}
+.main p{max-width:21ch}
+/* желтый шар и стеклянные капли: мягкий объем без картинок */
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 26%,#FFF6CF 0%,#FFE169 18%,#FFC800 50%,#F0A800 82%,#DE9200 100%);box-shadow:inset -12px -18px 40px rgba(190,110,0,.35),0 40px 60px -24px rgba(170,110,0,.45)}
+.drop{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 26%,rgba(255,255,255,.12) 60%,rgba(255,255,255,.6) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 18px 30px -14px rgba(60,50,120,.28)}
+.main .orb{width:46%;aspect-ratio:1;right:-5%;bottom:-16%}
+.main .drop:nth-of-type(2){width:13%;aspect-ratio:1;right:40%;bottom:9%}
+.main .drop:nth-of-type(3){width:8%;aspect-ratio:1;right:9%;top:13%}
+@media (prefers-reduced-motion:no-preference){.main .orb{animation:fl 7s ease-in-out infinite alternate}.main .drop{animation:fl 5s ease-in-out infinite alternate-reverse}}
+@keyframes fl{to{transform:translateY(-14px)}}
+
+.months{display:flex;align-items:flex-end;gap:6px;height:100%;min-height:120px}
+.months i{flex:1;height:calc(var(--v)*1%);border-radius:10px;background:#fff;font-style:normal}
+.months i.top{background:var(--y)}
+.quote{font-size:clamp(22px,2.3vw,34px);line-height:1.18;letter-spacing:-.02em;font-weight:700;max-width:22ch!important}
+.people{display:flex;flex-wrap:wrap}
+.people .ava{--s:clamp(44px,3.9vw,56px);margin:0 -9px 6px 0;box-shadow:0 0 0 4px var(--c)}
+.people .ava:nth-child(3n+2){background:var(--w)}.people .ava:nth-child(3n){background:var(--ink);color:var(--w)}
+
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px}
+.next ol{counter-reset:n}
+.next li{counter-increment:n;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding-block:22px;align-items:start}
+.next li+li{border-top:1px solid var(--g2)}
+.next li:before{content:counter(n);width:44px;height:44px;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-weight:700}
+@media (max-width:820px){.next{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-template="itogi-plitki">
+<header class="wrap k-head" id="top"><a class="k-logo" href="#top"><img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Команда сервиса, 2026<br>Для внутреннего использования</p></header>
+
+<main>
+<!-- БЛОК 1. Доска. 9–12 плиток, в каждой одно число или одна фраза. Главная плитка с названием всегда первая. Цвета: розовый люди, персиковый клиенты, мятный результат, голубой процесс, лавандовый продукт. Желтая плитка одна -->
+<div class="wrap board">
+  <section class="t main w6 h2">
+    <div class="orb ill" aria-hidden="true"></div><i class="drop ill" aria-hidden="true"></i><i class="drop ill" aria-hidden="true"></i>
+    <h1>Наш год в плитках</h1>
+    <p class="t-lead">Чем занималась команда сервиса и что из этого получилось</p>
+  </section>
+  <section class="t mint w3"><b data-count>94%</b><p>обращений решили с первого раза</p></section>
+  <section class="t peach w3"><b data-count>2 180</b><p>клиентов перешли на новый кабинет</p></section>
+  <section class="t y w3 h2"><img class="ill" src="../kit/ill/rocket.svg" width="240" height="240" alt=""><p class="t-h3" style="max-width:9ch">Самый большой запуск</p><p>Умная маршрутизация звонков, работала уже через шесть недель</p></section>
+  <section class="t sky w3 h2"><b data-count>17</b><img class="ill" src="../kit/ill/check.svg" width="240" height="240" alt="" style="width:62%;left:19%;top:30%"><p>процессов описали и упростили</p></section>
+  <section class="t lav w6"><p>Заявки по месяцам, пик в октябре</p><div class="months" aria-hidden="true"><i style="--v:38"></i><i style="--v:44"></i><i style="--v:41"></i><i style="--v:52"></i><i style="--v:58"></i><i style="--v:49"></i><i style="--v:55"></i><i style="--v:63"></i><i style="--v:78"></i><i class="top" style="--v:100"></i><i style="--v:86"></i><i style="--v:71"></i></div></section>
+  <section class="t ink w6"><p class="quote">Раньше я ждал ответа до вечера. Теперь успеваю решить вопрос, пока пью кофе</p><p style="color:#B9B9C0">Из отзыва клиента, октябрь</p></section>
+  <section class="t pink w3"><div class="people"><span class="ava">АК</span><span class="ava">МР</span><span class="ava">ИС</span><span class="ava">ЕВ</span><span class="ava">ТД</span></div><p>Нас стало 23, пятеро пришли в этом году</p></section>
+  <section class="t lemon w3"><img class="ill" src="../kit/ill/clock.svg" width="240" height="240" alt="" style="width:32%;right:5%;top:8%"><p>Ответ клиенту</p><b style="font-size:clamp(40px,4.6vw,72px)">6 мин</b></section>
+</div>
+
+<!-- БЛОК 2. Что дальше. 3–4 пункта с глагола -->
+<section class="sec">
+  <div class="wrap next">
+    <h2 class="t-h1">Что сделаем в 2027</h2>
+    <ol>
+      <li><div><h3 class="t-h3">Перенесем в кабинет закрывающие документы</h3><p class="sub">Первый квартал, вместе с финансами</p></div></li>
+      <li><div><h3 class="t-h3">Научим кабинет отвечать на вопросы по счету</h3><p class="sub">Второй квартал</p></div></li>
+      <li><div><h3 class="t-h3">Соберем одну базу знаний вместо четырех</h3><p class="sub">До лета, черновик уже открыт</p></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot on-g"><div class="wrap">
+  <img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Руководитель команды сервиса</p></div>
+  <div><p>Данные за январь – декабрь 2026</p><p>Источник: CRM и кабинет клиента</p></div>
+  <p class="sample">Пример шаблона, цифры и тексты условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

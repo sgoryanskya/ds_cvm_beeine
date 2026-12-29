@@ -1,0 +1,118 @@
+/* билайн бизнес · основа для одностраничников
+   Здесь только то, что общее для всех 15 шаблонов: шрифт, цвета, размеры, шапка, подвал, кнопки, таблица, рост и падение.
+   Оформление конкретного шаблона лежит в его файле, в теге <style>. Этот файл в страницах не меняем */
+@font-face{font-family:"Beeline Sans";src:url(fonts/BeelineSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Beeline Sans";src:url(fonts/BeelineSans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Beeline Sans";src:url(fonts/BeelineSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Beeline Sans";src:url(fonts/BeelineSans-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+
+:root{
+  color-scheme:light;
+  /* бренд */
+  --y:#FFC800; --ink:#141414; --w:#FFFFFF;
+  /* серые */
+  --g1:#F3F3F3; --g2:#E3E3E6; --g3:#C9C9CE; --dark:#3F4242; --sub:#55555E; --mut:#6B6B75;
+  /* пастель: только фоны и иллюстрации */
+  --pink:#FFE4EE; --peach:#FFE6D5; --lemon:#FFF5CC; --mint:#DDF5E8; --sky:#DEEEFF; --lav:#ECE6FF;
+  --pink2:#FFD5E4; --peach2:#FFD8BF; --lemon2:#FFEEAA; --mint2:#C9ECDA; --sky2:#CAE2FF; --lav2:#DDD4FF;
+  /* лучше и хуже, всегда со знаком или словом */
+  --good:#1B7A43; --bad:#C2332B; --good-d:#8FE3AF; --bad-d:#FFB3AC;
+  /* сетка */
+  --pad:clamp(20px,4.4vw,64px); --max:1312px; --sec:clamp(72px,9vw,136px); --gap:clamp(12px,1.5vw,20px);
+  --r:28px; --r-s:16px;
+  --font:"Beeline Sans",Arial,sans-serif;
+}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink);font:400 17px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.on-dark :focus-visible{outline-color:var(--y)}
+section[id],div[id]{scroll-margin-top:24px}
+
+/* колонка: все блоки страницы стоят в одних и тех же краях */
+.wrap{width:100%;max-width:calc(var(--max) + var(--pad)*2);margin-inline:auto;padding-inline:var(--pad)}
+.sec{padding-block:var(--sec)}
+.on-dark{background:var(--ink);color:var(--w)}
+.on-y{background:var(--y);color:var(--ink)}
+.on-g{background:var(--g1)}
+
+/* типографика: пять размеров, больше на странице не нужно */
+.t-mega{font-weight:900;font-size:clamp(88px,24vw,400px);line-height:.8;letter-spacing:-.055em}
+.t-h1{font-weight:900;font-size:clamp(44px,7.6vw,120px);line-height:.93;letter-spacing:-.042em}
+.t-h2{font-weight:700;font-size:clamp(32px,4.5vw,66px);line-height:1;letter-spacing:-.032em}
+.t-h3{font-weight:700;font-size:clamp(21px,2vw,28px);line-height:1.15;letter-spacing:-.018em}
+.t-lead{font-size:clamp(19px,1.75vw,25px);line-height:1.38;letter-spacing:-.008em}
+.t-sm{font-size:15px;line-height:1.45}
+.sub{color:var(--sub)}
+.on-dark .sub{color:#B9B9C0}
+.num{font-variant-numeric:tabular-nums}
+.nb{white-space:nowrap}
+.mark{background:linear-gradient(transparent 8%,var(--y) 8%,var(--y) 92%,transparent 92%);padding-inline:.12em;margin-inline:-.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* шапка: логотип слева, пометка справа */
+.k-head{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;padding-block:clamp(18px,2.2vw,30px)}
+.k-logo{display:block;flex:none}
+.k-logo img{width:clamp(168px,15.5vw,222px);height:auto}
+.k-note{font-size:15px;line-height:1.3;text-align:right}
+
+/* подвал: чья страница, до какого числа верна, к кому идти */
+.k-foot{padding-block:40px;font-size:15px;line-height:1.45}
+.k-foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:24px 40px;align-items:start}
+.k-foot img{width:178px;height:auto}
+.k-foot p+p{margin-top:4px}
+.k-foot .sample{grid-column:1/-1;padding-top:20px;border-top:1px solid currentColor;opacity:.72}
+@media (max-width:720px){.k-foot .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* кнопка: одна форма, три вида */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 28px;border:0;border-radius:16px;background:var(--y);color:var(--ink);font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:#FFD640}
+.btn:active{transform:translateY(1px)}
+.btn.ink{background:var(--ink);color:var(--w)}
+.btn.ink:hover{background:#333}
+.btn.line{background:transparent;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
+.btn.line:hover{background:rgba(127,127,127,.14)}
+@media (max-width:560px){.btn{width:100%}}
+
+/* цифры: рост и падение, цвет значит «лучше» и «хуже» */
+.up,.dn{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.good{color:var(--good)} .bad{color:var(--bad)}
+.on-dark .good{color:var(--good-d)} .on-dark .bad{color:var(--bad-d)}
+
+/* таблица */
+.tbl{width:100%;border-collapse:collapse;font-size:17px;line-height:1.35}
+.tbl th{font-weight:400;font-size:15px;color:var(--sub);text-align:left;vertical-align:bottom}
+.tbl th,.tbl td{padding:14px 16px 14px 0;border-bottom:1px solid var(--g2)}
+.tbl td{vertical-align:top}
+.tbl .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:16px}
+.tbl tbody th{font-size:17px;color:var(--ink);vertical-align:top}
+.on-dark .tbl th{color:#B9B9C0} .on-dark .tbl th,.on-dark .tbl td{border-color:#3A3A3A}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* вопросы и ответы */
+.faq details{border-top:1px solid var(--g3)}
+.faq details:last-child{border-bottom:1px solid var(--g3)}
+.faq summary{display:flex;justify-content:space-between;gap:24px;padding:20px 0;font-weight:700;font-size:clamp(18px,1.5vw,21px);line-height:1.25;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:none;font-weight:400;font-size:30px;line-height:24px}
+.faq details[open] summary:after{content:"−"}
+.faq details p{padding:0 56px 24px 0;max-width:70ch}
+
+/* человек без фотографии: инициалы */
+.ava{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--s,72px);height:var(--s,72px);border-radius:50%;background:var(--y);color:var(--ink);font-weight:700;font-size:calc(var(--s,72px)*.36);letter-spacing:-.02em;line-height:1}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .no-print{display:none!important}
+  .sec{padding-block:32px;break-inside:avoid}
+}

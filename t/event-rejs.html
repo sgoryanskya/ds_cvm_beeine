@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Рейс в 2027 год: стратегическая сессия</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Рейс · отсылка: встреча как полет. Приглашение это посадочный талон, программа это табло, список вещей это ручная кладь.
+   Слова из авиации ставим только там, где они понятны без пояснений */
+body{background:var(--ink);color:var(--w)}
+.gate{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:center;padding-block:24px 56px}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,30%);filter:drop-shadow(0 40px 60px rgba(0,0,0,.5));color:var(--ink)}
+.pass>div{border-radius:32px 0 0 32px;padding:clamp(24px,3.2vw,48px)}
+.pass .a{background:var(--w);
+  -webkit-mask:radial-gradient(circle 17px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 17px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 17px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 17px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass .b{border-radius:0 32px 32px 0;background:var(--y);display:flex;flex-direction:column;gap:24px;position:relative;
+  -webkit-mask:radial-gradient(circle 17px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 17px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 17px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 17px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass .b:before{content:"";position:absolute;left:-1px;top:26px;bottom:26px;border-left:3px dashed var(--ink)}
+.pass h1{font-weight:900;font-size:clamp(52px,10vw,164px);line-height:.82;letter-spacing:-.06em;margin-block:clamp(8px,1.6vw,20px) clamp(28px,4vw,56px)}
+.pass dl{display:grid;grid-template-columns:repeat(4,auto);gap:16px clamp(20px,3vw,48px);justify-content:start}
+.pass dt{font-size:15px;color:var(--sub)}.pass dd{font-weight:700;font-size:clamp(22px,2.2vw,32px);line-height:1.1;letter-spacing:-.022em}
+.pass .b dl{grid-template-columns:repeat(2,auto)}.pass .b dt{color:var(--ink)}
+.pass .bars{margin-top:auto;height:84px;width:100%}
+@media (max-width:820px){
+  .gate{justify-content:flex-start}
+  .pass{grid-template-columns:minmax(0,1fr)}.pass .a{border-radius:28px 28px 0 0}.pass .b{border-radius:0 0 28px 28px}.pass dl{grid-template-columns:repeat(2,auto)}
+  .pass .a{-webkit-mask:radial-gradient(circle 15px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+  .pass .b{-webkit-mask:radial-gradient(circle 15px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
+  .pass .b:before{left:26px;right:26px;top:-1px;bottom:auto;border-left:0;border-top:3px dashed var(--ink)}
+}
+
+/* табло: каждое поле это перекидная карточка с линией посередине */
+.board{display:grid;gap:8px;margin-top:clamp(32px,4vw,56px)}
+.board li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,6fr) minmax(0,2.4fr);gap:8px}
+.fl{position:relative;background:#262626;border-radius:10px;padding:clamp(12px,1.5vw,20px) clamp(12px,1.4vw,22px);font-size:clamp(19px,2.1vw,31px);line-height:1.12;letter-spacing:-.015em;font-variant-numeric:tabular-nums;overflow:hidden;isolation:isolate;color:var(--y);display:flex;align-items:center}
+.fl:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink);opacity:.6;z-index:-1}
+.fl.t{font-weight:700}.fl.s{color:var(--w);font-size:clamp(17px,1.5vw,22px)}
+.fl.now{background:var(--y);color:var(--ink)}.fl.now:after{opacity:.22}
+@media (max-width:820px){.board li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.board li .fl:nth-child(2){grid-column:1/-1;grid-row:2;color:var(--w);font-weight:700}.board li .fl.now{color:var(--ink)}.board li+li{margin-top:12px}.fl.s{justify-content:flex-start}}
+
+.bag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(32px,4vw,56px)}
+.bag li{background:var(--g1);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:8px;min-height:300px}
+.bag img{width:112px;margin:0 0 auto -10px}
+.no{background:var(--ink)!important;color:var(--w)}
+@media (max-width:820px){.bag{grid-template-columns:minmax(0,1fr)}.bag li{min-height:220px}}
+
+.land{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.land .t-lead{margin-bottom:28px}
+@media (max-width:820px){.land{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-template="event-rejs" class="on-dark">
+<header class="wrap k-head" id="top"><a class="k-logo" href="#top"><img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Стратегическая сессия<br>Для внутреннего использования</p></header>
+
+<main>
+<!-- БЛОК 1. Посадочный талон. Куда «летим» (2–4 слова), дата, время, место, пассажир. Поля талона не добавляем, их не больше шести -->
+<section class="gate wrap"><div class="pass">
+  <div class="a"><p class="t-lead">Посадочный талон</p><h1>Рейс в 2027</h1>
+    <dl><div><dt>Дата</dt><dd>22 января</dd></div><div><dt>Посадка</dt><dd>9:30</dd></div><div><dt>Вылет</dt><dd>10:00</dd></div><div><dt>Прилет</dt><dd>16:00</dd></div></dl></div>
+  <div class="b"><dl><div><dt>Выход</dt><dd>Зал «Улей»</dd></div><div><dt>Место</dt><dd>Любое</dd></div></dl><dl><div><dt>Пассажир</dt><dd>Руководитель группы</dd></div></dl>
+    <svg class="bars" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h4v60H0zM8 0h2v60H8zM14 0h7v60h-7zM25 0h2v60h-2zM31 0h4v60h-4zM38 0h2v60h-2zM44 0h9v60h-9zM57 0h3v60h-3zM63 0h2v60h-2zM69 0h5v60h-5zM80 0h2v60h-2zM85 0h7v60h-7zM96 0h3v60h-3zM103 0h2v60h-2zM108 0h2v60h-2zM114 0h8v60h-8zM126 0h3v60h-3zM133 0h5v60h-5zM142 0h2v60h-2zM148 0h4v60h-4zM156 0h9v60h-9zM168 0h2v60h-2zM174 0h3v60h-3zM181 0h6v60h-6zM191 0h2v60h-2zM196 0h4v60h-4z" fill="#141414"/></svg></div>
+</div></section>
+
+<!-- БЛОК 2. Табло. 4–7 строк: время, тема, кто ведет. Одна строка с классом now, это главное событие дня -->
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <h2 class="t-h1">Табло</h2>
+  <ol class="board" id="board">
+    <li><span class="fl t">10:00</span><span class="fl">Где мы сейчас: год в пяти цифрах</span><span class="fl s">Аналитика</span></li>
+    <li><span class="fl t">10:40</span><span class="fl">Что клиенты просят, а мы не делаем</span><span class="fl s">Поддержка</span></li>
+    <li><span class="fl t">11:30</span><span class="fl now">Выбираем три цели на год</span><span class="fl s">Все группы</span></li>
+    <li><span class="fl t">13:00</span><span class="fl">Обед на борту</span><span class="fl s">Столовая</span></li>
+    <li><span class="fl t">14:00</span><span class="fl">От чего отказываемся ради этих целей</span><span class="fl s">Руководители</span></li>
+    <li><span class="fl t">15:20</span><span class="fl">Кто за что отвечает до апреля</span><span class="fl s">Все группы</span></li>
+  </ol>
+</div></section>
+
+<!-- БЛОК 3. Ручная кладь. 2–3 вещи с собой и одна запрещенная (класс no). Знаки из kit/ill -->
+<section class="sec" style="background:var(--w);color:var(--ink)"><div class="wrap">
+  <h2 class="t-h1">Ручная кладь</h2>
+  <ul class="bag">
+    <li><img src="../kit/ill/bulb.svg" width="240" height="240" alt=""><h3 class="t-h3">Одна идея на год</h3><p>Запишите ее в одно предложение, без презентации</p></li>
+    <li><img src="../kit/ill/chart.svg" width="240" height="240" alt=""><h3 class="t-h3">Три своих цифры</h3><p>Чем закончили год и чего ждете от следующего</p></li>
+    <li class="no"><img src="../kit/ill/mail.svg" width="240" height="240" alt=""><h3 class="t-h3">Почту оставляем дома</h3><p>Режим полета до обеда, срочное решит дежурный</p></li>
+  </ul>
+</div></section>
+
+<!-- БЛОК 4. Регистрация. Что сделать, до какого числа, кнопка -->
+<section class="sec on-y"><div class="wrap land">
+  <h2 class="t-h1">Регистрация закрывается 18 января</h2>
+  <div><p class="t-lead">Напишите, что вы летите, и пришлите свою идею. По ним соберем список целей для голосования</p><a class="btn ink" href="mailto:pochta@example.ru?subject=Лечу%20в%202027">Зарегистрироваться</a></div>
+</div></section>
+</main>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot on-dark"><div class="wrap">
+  <img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Командир рейса, pochta@example.ru</p></div>
+  <div><p>Зал «Улей», 4 этаж</p><p>Лифт от главного входа</p></div>
+  <p class="sample">Пример шаблона, имена, даты и тексты условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+<script>
+window.Kit=window.Kit||{calm:true,seen:function(e,f){f()}};
+// табло перебирает буквы, пока не встанет нужный текст
+(function(){if(Kit.calm)return;var A='абвгдежзиклмнопрстуфхцчшэюя0123456789',b=document.getElementById('board'),f=[].slice.call(b.querySelectorAll('.fl'));
+Kit.seen(b,function(){f.forEach(function(el,i){var s=el.textContent,t0=performance.now()+i*55,d=420+s.length*16;el.setAttribute('aria-label',s);
+(function g(t){var k=(t-t0)/d;if(k>=1){el.textContent=s;return}if(k>0){var n=Math.floor(k*s.length),o=s.slice(0,n);for(var j=n;j<s.length;j++)o+=s[j]===' '?' ':A[Math.random()*A.length|0];el.textContent=o}requestAnimationFrame(g)})(t0-1)})},.2)})();
+</script>
+</body>
+</html>

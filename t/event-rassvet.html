@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Светлый день: учимся работать в новом кабинете</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Светлый день · пастель: страница проживает день вместе с программой. Небо меняет цвет от утра к вечеру, желтое солнце идет по дуге */
+body{background:var(--peach)}
+.sky{position:fixed;inset:0;z-index:0}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity .2s linear}
+.sky i:nth-child(1){background:linear-gradient(180deg,var(--w) 0%,var(--peach) 50%,var(--pink) 100%);opacity:1}
+.sky i:nth-child(2){background:linear-gradient(180deg,var(--sky2) 0%,var(--sky) 45%,var(--mint) 100%)}
+.sky i:nth-child(3){background:linear-gradient(180deg,var(--lav2) 0%,var(--pink) 60%,var(--peach) 100%)}
+.sun{position:fixed;z-index:0;left:0;top:0;width:clamp(200px,30vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 26%,#FFF6CF 0%,#FFE169 18%,#FFC800 50%,#F2AC00 84%,#E39A00 100%);box-shadow:inset -14px -22px 48px rgba(190,110,0,.28),0 0 140px 30px rgba(255,214,90,.55);will-change:transform}
+.k-head,main{position:relative;z-index:1}
+.k-foot{position:relative;z-index:1}
+
+.hello{min-height:calc(100svh - 90px);display:flex;flex-direction:column;justify-content:space-between;padding-bottom:clamp(32px,4vw,56px)}
+.hello h1{font-weight:900;font-size:clamp(68px,15vw,240px);line-height:.8;letter-spacing:-.06em;padding-top:clamp(12px,3vw,48px)}
+.hello .row{display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;justify-content:space-between}
+.hello .t-lead{max-width:30ch}
+
+.hour{min-height:92svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:center;padding-block:48px}
+.hour time{font-weight:900;font-size:clamp(84px,17vw,268px);line-height:.78;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:40px;padding:clamp(24px,3.2vw,48px)}
+.card h2{font-weight:700;font-size:clamp(28px,3.4vw,50px);line-height:1.02;letter-spacing:-.032em}
+.card p{margin-top:18px}
+.card .who{display:flex;gap:14px;align-items:center;margin-top:32px;line-height:1.3}
+.card .ava{--s:56px}
+.hour:nth-of-type(odd) time{order:2;text-align:right}
+@media (max-width:820px){.hour{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:56px;align-content:center}.hour:nth-of-type(odd) time{order:0;text-align:left}}
+
+.sign{min-height:100svh;display:flex;align-items:center;justify-content:center;padding-block:80px}
+.sign .card{width:min(100%,820px);background:var(--w);text-align:center}
+.sign .t-lead{margin-inline:auto;max-width:34ch}
+.sign .btn{margin-top:36px}
+.sign ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
+.sign li{padding:10px 18px;border-radius:999px;background:var(--lemon);font-size:16px}
+</style>
+</head>
+<body data-template="event-rassvet">
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="sun" id="sun" aria-hidden="true"></div>
+<header class="wrap k-head" id="top"><a class="k-logo" href="#top"><img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Обучение менеджеров<br>Для внутреннего использования</p></header>
+
+<main id="day">
+<!-- БЛОК 1. Утро. Название 1–3 слова, что за день, дата и место -->
+<section class="hello wrap">
+  <h1>Светлый день</h1>
+  <div class="row"><p class="t-lead">Учимся работать в новом кабинете: без спешки, на своих клиентах, с перерывом на обед</p><p class="t-h3">18 апреля<br>Учебный центр, 3 этаж</p></div>
+</section>
+
+<!-- БЛОК 2. Часы. 3–5 остановок дня: время, тема, что человек унесет с собой, кто ведет -->
+<section class="hour wrap"><time>10:00</time><div class="card"><h2>Находим свое</h2><p class="t-lead">Где теперь карточка клиента, счета и заявки. Пройдем весь кабинет один раз руками</p><p class="who"><span class="ava">ЕВ</span><span><b>Елена В.</b><br>Методолог</span></p></div></section>
+<section class="hour wrap"><time>12:30</time><div class="card"><h2>Подключаем первого клиента</h2><p class="t-lead">Каждый берет свою настоящую заявку и доводит ее до договора. Рядом два наставника</p><p class="who"><span class="ava">ТД</span><span><b>Тимур Д.</b><br>Старший менеджер</span></p></div></section>
+<section class="hour wrap"><time>15:00</time><div class="card"><h2>Разбираем, что пошло не так</h2><p class="t-lead">Собираем ошибки за день и делаем из них памятку. Она останется у вас</p><p class="who"><span class="ava">ИС</span><span><b>Ирина С.</b><br>Поддержка</span></p></div></section>
+
+<!-- БЛОК 3. Вечер. Запись, срок и что взять с собой -->
+<section class="sign wrap"><div class="card">
+  <h2 class="t-h1">Осталось выбрать место</h2>
+  <p class="t-lead">В группе 24 человека. Если мест нет, запишем вас на 25 апреля</p>
+  <ul><li>Ноутбук</li><li>Одна живая заявка</li><li>Вопросы, которые копились</li></ul>
+  <a class="btn ink" href="mailto:pochta@example.ru?subject=Приду%20на%20светлый%20день">Записаться до 14 апреля</a>
+</div></section>
+</main>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot" style="background:var(--w)"><div class="wrap">
+  <img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Учебный центр, pochta@example.ru</p></div>
+  <div><p>Обед и чай за наш счет</p><p>Закончим в 17:00</p></div>
+  <p class="sample">Пример шаблона, имена, даты и тексты условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+<script>
+window.Kit=window.Kit||{calm:true,seen:function(e,f){f()}};
+// солнце идет по дуге слева направо, небо меняется: утро, день, вечер
+(function(){var sun=document.getElementById('sun'),sky=document.querySelectorAll('.sky i'),day=document.getElementById('day'),cur=-1;
+function f(){var H=day.offsetHeight-innerHeight,k=Math.max(0,Math.min(1,scrollY/H)),w=sun.offsetWidth,W=innerWidth,h=innerHeight;
+var x=(W<820?.62:.6)*W-w/2+Math.sin(k*Math.PI*2)*W*.3*(W<820?.6:1)*-1,y=h*.62-w/2-Math.sin(Math.min(1,k*1.15)*Math.PI)*h*.36+Math.max(0,k-.82)/.18*h*.5;
+sun.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+sky[1].style.opacity=Math.max(0,Math.min(1,(k-.12)/.22));sky[2].style.opacity=Math.max(0,Math.min(1,(k-.62)/.24))}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+</script>
+</body>
+</html>

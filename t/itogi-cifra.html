@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Заявок с сайта стало больше на 38%</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Главная цифра · корпоративный стиль: желтый экран, одно число во всю ширину, потом число раскладывается на причины */
+.hero{min-height:100svh;display:flex;flex-direction:column}
+.hero .big{flex:1;display:flex;align-items:center}
+.hero .big b{margin-left:-.03em;font-weight:900;font-size:min(39.4vw,584px,74svh);line-height:.78;letter-spacing:-.065em;white-space:nowrap}
+.hero .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-block:28px 40px;border-top:3px solid var(--ink)}
+.hero .row p b{display:block;font-size:clamp(28px,2.9vw,42px);line-height:1;letter-spacing:-.03em;margin-top:6px}
+@media (max-width:820px){.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .row .t-h2{grid-column:1/-1}}
+
+.why h2{max-width:14ch}
+.bars{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(28px,3vw,44px)}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:12px 40px;align-items:center}
+.bars .bar{height:clamp(64px,8vw,118px);width:calc(var(--v)*1%);min-width:120px;background:#3A3A3A;display:flex;align-items:center;justify-content:flex-end;padding-right:22px;font-weight:900;font-size:clamp(30px,4vw,60px);letter-spacing:-.04em;transform-origin:0 50%}
+.bars li:first-child .bar{background:var(--y);color:var(--ink)}
+.js .bars:not(.in) .bar{transform:scaleX(0)}
+.bars .bar{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.bars li:nth-child(2) .bar{transition-delay:.12s}.bars li:nth-child(3) .bar{transition-delay:.24s}
+@media (max-width:820px){.bars li{grid-template-columns:minmax(0,1fr)}}
+
+.miss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px 40px}
+.miss li{padding-block:28px;border-top:3px solid var(--ink)}
+.miss li p{margin-top:10px;max-width:60ch}
+@media (max-width:820px){.miss{grid-template-columns:minmax(0,1fr)}}
+
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px 40px}
+.facts .tbl td,.facts .tbl tbody th{padding-block:18px;font-size:clamp(17px,1.5vw,21px)}
+.facts .tbl .r b{font-weight:700}
+@media (max-width:820px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+.ask ol{counter-reset:n;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:clamp(40px,5vw,72px)}
+.ask li{counter-increment:n;border-top:3px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:12px}
+.ask li:before{content:counter(n);font-weight:900;font-size:clamp(56px,6vw,92px);line-height:.85;letter-spacing:-.05em}
+.ask .who{margin-top:auto;padding-top:20px;font-size:15px}
+.ask .btn{margin-top:clamp(40px,5vw,64px)}
+@media (max-width:820px){.ask ol{grid-template-columns:minmax(0,1fr);gap:40px}}
+</style>
+</head>
+<body data-template="itogi-cifra">
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- БЛОК 1. Главная цифра. Одно число до 5 знаков (+38%, 1,7 млн, 6 мин), рядом фраза, что оно значит, «было» и «стало» с периодом -->
+<header class="hero on-y" id="top">
+  <div class="wrap k-head"><a class="k-logo" href="#top"><img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Итоги третьего квартала 2026<br>Для внутреннего использования</p></div>
+  <div class="wrap big"><b data-count>+38%</b></div>
+  <div class="wrap"><div class="row">
+    <h1 class="t-h2">Заявок с сайта стало больше на 38%</h1>
+    <p class="t-sm">Второй квартал<b class="num">1 240</b></p>
+    <p class="t-sm">Третий квартал<b class="num">1 711</b></p>
+  </div></div>
+</header>
+
+<main>
+<!-- БЛОК 2. Из чего сложилась цифра. 2–4 причины, их вклад в сумме дает главное число. --v это ширина полосы в процентах, у самой большой 100 -->
+<section class="sec on-dark why">
+  <div class="wrap">
+    <h2 class="t-h1">Рост дали три изменения</h2>
+    <ul class="bars" data-in>
+      <li><div><h3 class="t-h3">Короткая форма</h3><p class="sub">Вместо девяти полей оставили три</p></div><div class="bar" style="--v:100">+21%</div></li>
+      <li><div><h3 class="t-h3">Звонок за 6 минут</h3><p class="sub">Заявка сразу попадает свободному менеджеру</p></div><div class="bar" style="--v:52">+11%</div></li>
+      <li><div><h3 class="t-h3">Страница для ИП</h3><p class="sub">Отдельные условия без лишних тарифов</p></div><div class="bar" style="--v:29">+6%</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- БЛОК 3. Что не получилось. 1–3 пункта: что делали и чему научились. Блок не убираем, он держит доверие -->
+<section class="sec">
+  <div class="wrap miss">
+    <h2 class="t-h2">Что не сработало</h2>
+    <ul>
+      <li><h3 class="t-h3">Чат на странице тарифов</h3><p class="t-lead">За месяц в него написали 14 человек. Клиенты не ждут ответа в окне, они оставляют номер и уходят. Чат сняли, место отдали кнопке обратного звонка</p></li>
+      <li><h3 class="t-h3">Форма в два шага</h3><p class="t-lead">До второго шага дошла половина. Вернули все поля на один экран и убрали лишние</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- БЛОК 4. Таблица. 4–7 строк, у каждой план, факт и разница со знаком -->
+<section class="sec on-g">
+  <div class="wrap facts">
+    <h2 class="t-h2">План и факт</h2>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Показатель</th><th class="r">План</th><th class="r">Факт</th><th class="r">Разница</th></tr></thead>
+      <tbody>
+        <tr><th>Заявки с сайта</th><td class="r">1 500</td><td class="r"><b>1 711</b></td><td class="r"><span class="up good">+14%</span></td></tr>
+        <tr><th>Дозвон с первого раза</th><td class="r">60%</td><td class="r"><b>71%</b></td><td class="r"><span class="up good">+11 п. п.</span></td></tr>
+        <tr><th>Время до звонка</th><td class="r">10 мин</td><td class="r"><b>6 мин</b></td><td class="r"><span class="dn good">−4 мин</span></td></tr>
+        <tr><th>Подключения</th><td class="r">420</td><td class="r"><b>398</b></td><td class="r"><span class="dn bad">−5%</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- БЛОК 5. Решения. До трех, у каждого кто решает и до какого числа -->
+<section class="sec on-y ask">
+  <div class="wrap">
+    <h2 class="t-h1">Нужно решить до 20 октября</h2>
+    <ol>
+      <li><h3 class="t-h3">Перевести на короткую форму все страницы продуктов</h3><p>Работа на две недели, силами текущей команды</p><p class="who"><b>Решает</b> руководитель продукта</p></li>
+      <li><h3 class="t-h3">Добавить двух менеджеров на вечер</h3><p>После 18:00 приходит каждая четвертая заявка, звоним утром</p><p class="who"><b>Решает</b> руководитель продаж</p></li>
+      <li><h3 class="t-h3">Закрыть чат на остальных разделах</h3><p>Освободим 20 часов поддержки в месяц</p><p class="who"><b>Решает</b> руководитель поддержки</p></li>
+    </ol>
+    <a class="btn ink" href="mailto:pochta@example.ru?subject=Итоги%20третьего%20квартала">Ответить автору</a>
+  </div>
+</section>
+</main>
+
+<!-- ПОДВАЛ. Кто автор, на какую дату данные, где источник. Строку sample при сборке удаляем -->
+<footer class="k-foot on-dark"><div class="wrap">
+  <img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Руководитель группы, цифровые каналы</p></div>
+  <div><p>Данные на 30 сентября 2026</p><p>Источник: CRM, отчет «Заявки»</p></div>
+  <p class="sample">Пример шаблона, цифры и тексты условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+</body>
+</html>

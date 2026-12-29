@@ -3,123 +3,274 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Дизайн-система CVM B2B</title>
+<title>Сайты и одностраничники</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="assets/site.css">
-<style>
-  .hub-hero{padding-block:64px 40px}
-  .todo-h{font-size:22px;font-weight:700;margin-top:40px}
-  .todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-  @media (max-width:900px){.todo{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:560px){.todo{grid-template-columns:minmax(0,1fr);gap:8px}}
-  .todo a{display:block;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;line-height:1.35}
-  .todo a:hover{border-color:var(--y);box-shadow:var(--shadow)}
-  .todo b{display:block;font-size:17px}
-  .todo span{display:block;margin-top:2px;font-size:14px;color:var(--sub)}
-  .secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
-  @media (max-width:900px){.secs{grid-template-columns:minmax(0,1fr)}}
-  .sc{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
-  .sc.main{background:linear-gradient(160deg,#FFFFFF 0%,#F4F1FF 100%);border-color:#DCD4FF}
-  .sc h2{font-size:26px;font-weight:700}
-  .sc p{color:var(--sub);font-size:15px}
-  .sc ul{margin:0;padding-left:18px;color:var(--sub);font-size:15px}
-  .sc .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-  .sc .ic{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none}
-  .sc .ic.glass{background:linear-gradient(150deg,#F4F0FF 0%,#B2A0FF 46%,#684CF0 100%);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -6px 14px rgba(60,30,200,.25),0 10px 22px -8px rgba(91,63,240,.55)}
-  .sc .ic svg{display:block}
-  .found{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:24px}
-  @media (max-width:900px){.found{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media (max-width:480px){.found{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .found .c{height:84px;border-radius:16px;border:1px solid var(--line)}
-  .found .l{font-size:14px;margin-top:8px}
-  .found .l code{background:transparent;padding:0;color:var(--mut);font-size:12px}
-  .road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
-  @media (max-width:800px){.road{grid-template-columns:minmax(0,1fr)}}
-  .road div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:15px;color:var(--sub)}
-  .road b{display:block;color:var(--ink);margin-bottom:4px}
-</style>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../email/assets/pages.css">
+<link rel="stylesheet" href="assets/web.css">
 </head>
 <body>
-<header class="bar"><div class="wrap"><a class="logo" href="index.html"><i></i>Дизайн-система CVM</a></div></header>
-<script src="assets/nav.js"></script>
+<header class="bar"><div class="wrap"><a class="logo" href="../index.html"><i></i>Дизайн-система CVM</a></div></header>
+<script src="../assets/nav.js"></script>
 
-<main class="wrap">
-  <section class="hub-hero">
-    <div class="eyebrow">билайн бизнес · отдел CVM B2B</div>
-    <h1 class="display" style="margin-top:14px;max-width:14ch">Дизайн-система CVM B2B</h1>
-    <p class="lede" style="margin-top:18px">Единые правила и инструменты для всего, что делает отдел: email-рассылки, презентации и канал в Buzz. Один бренд билайна, свои материалы для каждого канала</p>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Раздел дизайн-системы · сайты</div>
+      <h1 class="display" style="margin-top:14px;font-size:clamp(36px,5.4vw,64px)">Сайты и одностраничники</h1>
+      <p class="lede" style="margin-top:18px">15 шаблонов, правила бренда билайн бизнес и инструкция для нейросети. Руководитель называет шаблон и дает факты, OpenCode собирает страницу</p>
+      <div class="acts"><a class="btn pri" href="templates.html">Выбрать шаблон</a><a class="btn" href="start.html">Запустить в OpenCode</a></div>
+    </div>
+    <div class="fan" aria-hidden="true"><img src="img/itogi-cifra.jpg" alt=""><img src="img/event-rassvet.jpg" alt=""><img src="img/news-soty.jpg" alt=""></div>
+  </section>
 
-    <h2 class="todo-h">Что нужно сделать</h2>
-    <nav class="todo" aria-label="Частые задачи">
-      <a href="email/builder.html"><b>Собрать письмо</b><span>Конструктор и архив для рассылки</span></a>
-      <a href="email/copy.html"><b>Проверить текст</b><span>Email и СМС по нашим правилам</span></a>
-      <a href="email/knowledge.html"><b>Найти гипотезу</b><span>База знаний по B2B-рассылкам</span></a>
-      <a href="deck/layouts.html"><b>Собрать презентацию</b><span>308 слайдов, выгрузка в PowerPoint</span></a>
-      <a href="buzz/constructor.html"><b>Сделать пост в Buzz</b><span>Карточки и скачивание PNG</span></a>
-      <a href="email/marketer.html"><b>Запустить кампанию</b><span>Агент-маркетолог ведет до передачи</span></a>
-    </nav>
+  <nav class="toc" aria-label="Оглавление">
+    <a href="#who">Кому и зачем</a><a href="#pos">Позиционирование</a><a href="#base">Что не меняется</a><a href="#logo">Логотип</a><a href="#color">Цвет</a><a href="#type">Шрифт</a><a href="#styles">Пять стилей</a><a href="#grid">Экран и ритм</a><a href="#art">Графика</a><a href="#nums">Цифры</a><a href="#text">Тексты</a><a href="#move">Движение и телефон</a><a href="#data">Данные</a><a href="#refs">Референсы</a><a href="#check">Чек-лист</a><a href="#files">Файлы</a>
+  </nav>
 
-    <div class="secs">
-      <article class="sc main">
-        <div class="ic glass" data-gold="aichat" aria-hidden="true"></div>
-        <span class="pill ok" style="align-self:flex-start">Готово</span>
-        <h2>Канал CVM в Buzz</h2>
-        <p>Бренд канала CVM B2B Делает для авторов постов: позиционирование, ключевые сообщения, принципы с примерами и контрпримерами, пастельная палитра, материалы и маршрут, 3D-знаки со скачиванием PNG, 19 шаблонов карточек, словарь, эмодзи и конструктор постов с проверкой текста</p>
-        <div class="links"><a class="btn pri" href="buzz/index.html">Открыть гайд</a><a class="btn" href="buzz/constructor.html">Конструктор</a></div>
-      </article>
-      <article class="sc">
-        <div class="ic" style="background:var(--y)" data-ink="mail" aria-hidden="true"></div>
-        <span class="pill ok" style="align-self:flex-start">Готово</span>
-        <h2>Письма</h2>
-        <p>Компоненты email 2.0 с живыми превью: шапка с новым логотипом, 35 вариантов блоков, кнопки, подвал, темное письмо и шесть примеров писем. Каталог собирает 226 компонентов в 15 типах: все виды блоков, которые уже стояли в письмах, со ссылками на макеты в Figma. Идеи, которых в письмах еще не было, лежат отдельно, «Макеты» показывают 20 писем целиком, а вкладка «Рынок» разбирает письма конкурентов и лидеров B2B</p>
-        <ul><li>Рамка 720, контент 640, карточки через 12</li><li>Желтый у кнопки, линий и рамок, без желтых заливок: темная тема почты делает их бурыми</li><li>Имидж 640×350, H1 Beeline Sans 26/30</li></ul>
-        <div class="links"><a class="btn pri" href="email/index.html">Открыть раздел</a><a class="btn" href="email/catalog.html">Компоненты</a><a class="btn" href="email/layouts.html">Макеты писем</a><a class="btn" href="email/market.html">Рынок</a><a class="btn" href="email/builder.html">Конструктор</a><a class="btn" href="email/knowledge.html">База знаний</a><a class="btn" href="email/marketer.html">Маркетолог</a><a class="btn" href="https://sgoryanskya.github.io/email_goryanskaya/" target="_blank" rel="noopener">Библиотека макетов</a></div>
-      </article>
-      <article class="sc">
-        <div class="ic" style="background:#F3F3F3;border:1px solid var(--line)" data-ink="chart" aria-hidden="true"></div>
-        <span class="pill warn" style="align-self:flex-start">Первая версия, на проверке</span>
-        <h2>Презентации</h2>
-        <p>308 слайдов со стеклом для планерок, кампаний и отчетов: пять тем, четыре формата, подборка и скачивание в PowerPoint. В гайде правила стекла, акцентных цветов, роста и падения</p>
-        <ul><li>Не больше трех ярких элементов на слайде</li><li>Строчная буква в начале заголовков</li><li>Зеленый значит «лучше», красный «хуже», всегда со знаком</li></ul>
-        <div class="links"><a class="btn pri" href="deck/index.html">Открыть раздел</a><a class="btn" href="deck/layouts.html">Макеты слайдов</a></div>
-      </article>
+  <section class="sec" id="who">
+    <div class="sec-k"><i>01</i>Основа</div>
+    <h2>Кому и зачем</h2>
+    <p class="intro">Раздел для руководителей, которым нужна страница без дизайнера и верстальщика. Страницы внутренние: их читают коллеги, а не клиенты</p>
+    <div class="steps3">
+      <article><h3>Выбираете шаблон</h3><p>Задача и тон подсказывают какой. В <a href="templates.html">галерее</a> у каждого написано, когда он подходит и когда нет</p></article>
+      <article><h3>Даете факты</h3><p>У шаблона есть список вопросов. Ответы попадают в запрос, недостающее нейросеть спросит сама</p></article>
+      <article><h3>Получаете один файл</h3><p>После <a href="check.html">проверки</a> страница собирается в один файл. Его можно отправить почтой или в мессенджер</p></article>
     </div>
   </section>
 
-  <section class="sec">
-    <h2>Общие основы</h2>
-    <p class="intro">Это общее для всех разделов. Каждый раздел добавляет свои материалы поверх, не меняя основу</p>
-    <div class="found">
-      <div><div class="c" style="background:#FFC800"></div><div class="l"><b>Желтый билайн</b><br><code>#FFC800</code></div></div>
-      <div><div class="c" style="background:#141414"></div><div class="l"><b>Текст</b><br><code>#141414</code></div></div>
-      <div><div class="c" style="background:#3F4242"></div><div class="l"><b>Темно-серый</b><br><code>#3F4242</code></div></div>
-      <div><div class="c" style="background:#787979"></div><div class="l"><b>Серый</b><br><code>#787979</code></div></div>
-      <div><div class="c" style="background:#F3F3F3"></div><div class="l"><b>Фон плашек</b><br><code>#F3F3F3</code></div></div>
-      <div><div class="c" style="background:radial-gradient(140% 130% at 28% 0%,#B3A2FF 0%,#7457FF 42%,#4F2FE6 100%)"></div><div class="l"><b>Фиолетовый CVM</b><br><code>#6B4EFF, только Buzz</code></div></div>
+  <section class="sec" id="pos">
+    <div class="sec-k"><i>02</i>Бренд</div>
+    <h2>Позиционирование на странице</h2>
+    <p class="intro">Слоган билайна «На твоей стороне». Для страницы это не строчка в подвале, а способ рассказывать: сначала человек и его задача, потом всё остальное</p>
+    <div class="posit" style="margin-top:24px"><small>Главная мысль любой страницы</small><p>Понимаем вашу задачу, говорим о ней просто и берем сложное на себя</p></div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="panel"><h3>Кто говорит</h3><p>Уверенный коллега. Говорит прямо, помогает, признает ошибки, может пошутить</p></div>
+      <div class="panel"><h3>Кто не говорит</h3><p>Чиновник с регламентом, продавец с восклицательными знаками и массовик-затейник</p></div>
+      <div class="panel"><h3>Проверка</h3><p>Прочитайте первый экран вслух коллеге. Если он спросит «и что?», перепишите заголовок</p></div>
+    </div>
+
+    <article class="prin"><div><h3>На стороне читателя</h3><p>Первый экран отвечает, что случилось и что это меняет для того, кто читает</p></div>
+      <figure class="ex"><div class="scr y"><img class="lg" src="kit/logo.svg" alt=""><h4>Договор собирается за 6 минут</h4></div><figcaption><b>Так.</b> Польза в первом же заголовке</figcaption></figure>
+      <figure class="ex no"><div class="scr y"><img class="lg" src="kit/logo.svg" alt=""><h4 class="m">Подведены итоги проекта по автоматизации договорной работы</h4></div><figcaption><b>Не так.</b> Непонятно, что изменилось и для кого</figcaption></figure></article>
+    <article class="prin"><div><h3>Сначала задача, потом технология</h3><p>Технология это способ. Начинаем с того, что болело, и только потом говорим, чем вылечили</p></div>
+      <figure class="ex"><div class="scr k"><h4>Клиент ждет ответа минуту вместо четырех</h4><small>Помог ИИ-помощник на входящих звонках</small></div><figcaption><b>Так.</b> Сначала жизнь клиента, инструмент мелко</figcaption></figure>
+      <figure class="ex no"><div class="scr k"><h4>Внедрили ИИ-платформу</h4><small>Модель нового поколения, интеграция с CRM, 14 сценариев</small></div><figcaption><b>Не так.</b> Инструмент вместо результата</figcaption></figure></article>
+    <article class="prin"><div><h3>По-человечески</h3><p>Название пишем с маленькой буквы, чтобы быть ближе. Тексты такие же: короткие и живые</p></div>
+      <figure class="ex"><div class="scr"><h4>Почту оставляем дома</h4><small>До обеда режим полета, срочное решит дежурный</small></div><figcaption><b>Так.</b> Так говорят люди</figcaption></figure>
+      <figure class="ex no"><div class="scr"><h4 class="m">Участникам рекомендуется минимизировать использование электронной почты в рамках мероприятия</h4></div><figcaption><b>Не так.</b> Так говорит регламент</figcaption></figure></article>
+    <article class="prin"><div><h3>Смело, но понятно</h3><p>Необычный прием нужен, чтобы сложное стало ясным. Если без него понятнее, убираем</p></div>
+      <figure class="ex"><div class="scr" style="padding:0;border:0"><img src="img/itogi-chek.jpg" alt="Итоги квартала в виде чека" style="width:100%;height:100%;object-fit:cover"></div><figcaption><b>Так.</b> Чек сам объясняет, что сложилось в итог</figcaption></figure>
+      <figure class="ex no"><div class="scr" style="background:linear-gradient(135deg,#FFD5E4,#CAE2FF 40%,#C9ECDA 70%,#FFC800)"><h4 style="transform:rotate(-7deg)">Квартал, йоу!</h4><img src="kit/ill/rocket.svg" alt="" width="70" style="position:absolute;right:8%;top:10%"><img src="kit/ill/gift.svg" alt="" width="60" style="position:absolute;right:26%;bottom:8%"><img src="kit/ill/spark.svg" alt="" width="54" style="position:absolute;left:40%;top:8%"></div><figcaption><b>Не так.</b> Весело, но что произошло, неясно</figcaption></figure></article>
+    <article class="prin"><div><h3>Честно</h3><p>Рядом с успехом показываем, что не вышло и чему научились. Такой странице верят</p></div>
+      <figure class="ex"><div class="scr g"><h4 class="m">Что не сработало</h4><small>В чат на странице тарифов за месяц написали 14 человек. Сняли его и вернули кнопку звонка</small></div><figcaption><b>Так.</b> Факт, вывод, действие</figcaption></figure>
+      <figure class="ex no"><div class="scr g"><h4 class="m">Зоны роста</h4><small>По ряду направлений сохраняется потенциал дальнейшего развития</small></div><figcaption><b>Не так.</b> Все поняли, что от них что-то прячут</figcaption></figure></article>
+    <p class="muted small" style="margin-top:20px">На чем основано: <a href="https://www.fontanka.ru/2021/10/14/70193483/" target="_blank" rel="noopener">слоган и строчное название</a>, <a href="https://www.sostav.ru/publication/bilajn-rebrending-50853.html" target="_blank" rel="noopener">интервью о ребрендинге 2021 года</a>, <a href="https://www.sostav.ru/publication/stend-kak-marshrut-86965.html" target="_blank" rel="noopener">подход билайн бизнеса к предпринимателям, сентябрь 2026</a>, голос рассылок и канала из этой системы. Официальный брендбук главнее: если он говорит другое, правим раздел</p>
+  </section>
+
+  <section class="sec" id="base">
+    <div class="sec-k"><i>03</i>Бренд</div>
+    <h2>Что не меняется ни в одном стиле</h2>
+    <p class="intro">Пастель, газета или соты: страницу узнают по четырем вещам. Если хоть одной нет, это уже не билайн бизнес</p>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Логотип</h3><p>«билайн» и «бизнес» в капсуле. Слева вверху и еще раз в подвале</p></div>
+      <div class="panel"><h3>Beeline Sans</h3><p>Единственный шрифт страницы, от мелкой подписи до числа во весь экран</p></div>
+      <div class="panel"><h3>Желтый акцент</h3><p>Хотя бы одно желтое пятно на каждом экране: число, кнопка, маркер или весь фон</p></div>
+      <div class="panel"><h3>Черно-белая основа</h3><p>Текст черный или белый. Пастель только в фонах и иллюстрациях</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="logo">
+    <div class="sec-k"><i>04</i>Бренд</div>
+    <h2>Логотип</h2>
+    <p class="intro">Два файла на все случаи: <code>logo.svg</code> для светлого, желтого и пастели, <code>logo-white.svg</code> для черного. Ширина от 168 до 222 px, вокруг свободно не меньше высоты шара</p>
+    <div class="lgs">
+      <figure><div style="background:#fff"><img src="kit/logo.svg" alt="Логотип на белом"></div><figcaption>На белом</figcaption></figure>
+      <figure><div style="background:#FFC800"><img src="kit/logo.svg" alt="Логотип на желтом"></div><figcaption>На желтом</figcaption></figure>
+      <figure><div style="background:#141414"><img src="kit/logo-white.svg" alt="Логотип на черном"></div><figcaption>На черном</figcaption></figure>
+      <figure><div style="background:linear-gradient(120deg,#FFE4EE,#FFE6D5,#DDF5E8)"><img src="kit/logo.svg" alt="Логотип на пастели"></div><figcaption>На пастели</figcaption></figure>
+    </div>
+    <div class="nos">
+      <figure><div><img src="kit/logo.svg" alt="" style="transform:scaleX(1.35)"></div><figcaption>Не растягиваем</figcaption></figure>
+      <figure><div><img src="kit/logo.svg" alt="" style="transform:rotate(-9deg)"></div><figcaption>Не наклоняем</figcaption></figure>
+      <figure><div><img src="kit/logo.svg" alt="" style="filter:hue-rotate(190deg)"></div><figcaption>Не перекрашиваем</figcaption></figure>
+      <figure><div style="background:url(kit/img/courier.jpg) center/150%"><img src="kit/logo.svg" alt=""></div><figcaption>Не кладем на картинку</figcaption></figure>
+      <figure><div style="background:#141414"><img src="kit/logo.svg" alt=""></div><figcaption>Не берем черный на черном</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="color">
+    <div class="sec-k"><i>05</i>Бренд</div>
+    <h2>Цвет</h2>
+    <p class="intro">Палитра одна, меняется доля. По доле желтого и видно, в каком стиле страница</p>
+    <div class="mix" id="mix"></div>
+    <div class="sw">
+      <div><div style="background:#FFE4EE"></div><p><b>Розовый</b>, люди<code>#FFE4EE</code></p></div>
+      <div><div style="background:#FFE6D5"></div><p><b>Персиковый</b>, клиенты<code>#FFE6D5</code></p></div>
+      <div><div style="background:#FFF5CC"></div><p><b>Лимонный</b>, подсказка<code>#FFF5CC</code></p></div>
+      <div><div style="background:#DDF5E8"></div><p><b>Мятный</b>, результат<code>#DDF5E8</code></p></div>
+      <div><div style="background:#DEEEFF"></div><p><b>Голубой</b>, процесс<code>#DEEEFF</code></p></div>
+      <div><div style="background:#ECE6FF"></div><p><b>Лавандовый</b>, продукт<code>#ECE6FF</code></p></div>
     </div>
     <div class="grid g3" style="margin-top:24px">
-      <div class="panel"><h3>Шрифт</h3><p>Beeline Sans: Regular, Medium, Bold, Black. В email фолбэк Arial</p></div>
-      <div class="panel"><h3>Название бренда</h3><p>«билайн» и «билайн бизнес» строчными. В цитатах клиентов текст не правим</p></div>
-      <div class="panel"><h3>Данные</h3><p>Никаких персональных данных клиентов в макетах, цифры только с периодом</p></div>
+      <div class="panel"><h3>На желтом только черный</h3><p>Белый текст на желтом и желтый на белом не читаются. Желтый текст бывает только на черном</p></div>
+      <div class="panel"><h3>Пастель со смыслом</h3><p>Цвет плитки говорит, о чем она. На экране не больше четырех пастельных цветов</p></div>
+      <div class="panel"><h3>Зеленый и красный</h3><p>Только «лучше» и «хуже», всегда со знаком. Минус четыре минуты ожидания это зеленый</p></div>
     </div>
   </section>
 
-  <section class="sec">
-    <h2>Дальше</h2>
-    <div class="road">
-      <div><b>Сверить слайды с шаблоном планерки</b>Поля, кегли и состав 102 макетов из файла PowerPoint</div>
-      <div><b>Общие токены</b>Один файл <code>tokens/tokens.json</code> для всех разделов и для Figma</div>
+  <section class="sec" id="type">
+    <div class="sec-k"><i>06</i>Бренд</div>
+    <h2>Шрифт</h2>
+    <p class="intro">Beeline Sans контрастный и живой, лучше всего он виден крупно. Поэтому экран держится на одном большом заголовке, а не на картинках</p>
+    <div class="type">
+      <div><div class="s" style="font-weight:900;font-size:clamp(80px,13vw,150px);line-height:.86;letter-spacing:-.055em">+38%</div><p><b>Число</b>Black, во всю ширину экрана. Одно на странице. <code>t-mega</code></p></div>
+      <div><div class="s" style="font-weight:900;font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.042em">Час без слайдов</div><p><b>Главный заголовок</b>Black, до 45 знаков. <code>t-h1</code></p></div>
+      <div><div class="s" style="font-weight:700;font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.032em">Рост дали три изменения</div><p><b>Заголовок блока</b>Bold, это вывод. <code>t-h2</code></p></div>
+      <div><div class="s" style="font-weight:400;font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.035em">Проект окупается за семь месяцев</div><p><b>Заголовок в деловом стиле</b>Regular вместо Bold, спокойнее</p></div>
+      <div><div style="font-size:20px;line-height:1.4">Вместо девяти полей оставили три, и половина клиентов стала доходить до конца</div><p><b>Крупный текст</b>Regular, 19–25 px. <code>t-lead</code></p></div>
+      <div><div style="font-size:17px;line-height:1.5">Клиенты не ждут ответа в окне, они оставляют номер и уходят</div><p><b>Обычный текст</b>Regular, 17 px. Мельче 14 px не бывает</p></div>
     </div>
   </section>
+
+  <section class="sec" id="styles">
+    <div class="sec-k"><i>07</i>Стили</div>
+    <h2>Пять стилей</h2>
+    <p class="intro">В каждом стиле по шаблону на итоги, мероприятие и новость. Стиль выбираем по читателю и поводу, а не по настроению</p>
+    <div id="sty" style="margin-top:12px"></div>
+    <div class="note"><b>Плохие новости</b>, сокращения, инциденты и штрафы оформляем только в корпоративном или деловом стиле</div>
+  </section>
+
+  <section class="sec" id="grid">
+    <div class="sec-k"><i>08</i>Страница</div>
+    <h2>Экран и ритм</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Один экран, одна мысль</h3><p>Мысль стоит в заголовке, остальное ее доказывает. Вторая мысль уходит на следующий экран</p></div>
+      <div class="panel"><h3>Пять-семь экранов</h3><p>Что случилось, почему, чем доказать, что не вышло, что делать. Длиннее не дочитают</p></div>
+      <div class="panel"><h3>Общие края</h3><p>Все блоки стоят в одной колонке до 1312 px. Ничего не вылезает и не прижато вбок</p></div>
+      <div class="panel"><h3>Смена фона</h3><p>Желтый, черный, белый и серый экраны чередуются. Два одинаковых подряд сливаются</p></div>
+    </div>
+    <div class="two">
+      <figure class="ex"><div class="scr" style="padding:0;aspect-ratio:4/3"><img src="img/news-bylo-stalo.jpg" alt="Сравнение 42 мин и 6 мин на разделенном экране" style="width:100%;height:100%;object-fit:cover"></div><figcaption><b>Так.</b> Экран говорит одно: стало в семь раз быстрее</figcaption></figure>
+      <figure class="ex no"><div class="scr" style="aspect-ratio:4/3;padding:4%"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;font-size:11px;line-height:1.3"><div style="background:#F3F3F3;border-radius:8px;padding:8px"><b>Процесс</b><br>Сократили время</div><div style="background:#FFC800;border-radius:8px;padding:8px"><b>Команда</b><br>Стали сильнее</div><div style="background:#F3F3F3;border-radius:8px;padding:8px"><b>Клиент</b><br>Доволен</div><div style="background:#FFC800;border-radius:8px;padding:8px"><b>Планы</b><br>Масштабировать</div><div style="background:#F3F3F3;border-radius:8px;padding:8px"><b>Цифры</b><br>42, 6, 15%, 200</div><div style="background:#FFC800;border-radius:8px;padding:8px"><b>Сроки</b><br>Февраль, март</div></div></div><figcaption><b>Не так.</b> Шесть карточек кричат одинаково, глазу не за что зацепиться</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="art">
+    <div class="sec-k"><i>09</i>Страница</div>
+    <h2>Графика</h2>
+    <p class="intro">Рисунок повторяет мысль страницы, а не украшает ее. Спутанные линии сходятся в одну, когда речь о порядке в процессе. Соты складываются в число, когда изменений много</p>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel"><h3>Что берем</h3><p>31 золотой знак, желтый шар, полосы, круги, соты, линии и простые фигуры. Снимки из папки <code>kit/img</code></p></div>
+      <div class="panel"><h3>Людей показываем именем</h3><p>Крупное имя или инициалы в круге. Фото сотрудника можно, если он согласен</p></div>
+      <div class="panel"><h3>Чего нет</h3><p>Стоковых рукопожатий, лиц от нейросети, чужих иконок и пчел с глазами</p></div>
+    </div>
+    <div class="ill" id="ill"></div>
+  </section>
+
+  <section class="sec" id="nums">
+    <div class="sec-k"><i>10</i>Страница</div>
+    <h2>Цифры и графики</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Период и сравнение</h3><p>«+38% к прошлому кварталу», а не просто «+38%». Источник и дата в подвале</p></div>
+      <div class="panel"><h3>Заголовок уже вывод</h3><p>«Ожидание сократилось втрое», а под ним график, который это доказывает</p></div>
+      <div class="panel"><h3>Одна главная линия</h3><p>Она черная или желтая. Остальное серое, подписи стоят у линий, легенды нет</p></div>
+      <div class="panel"><h3>Суммы сходятся</h3><p>Нейросети ошибаются в сложении. Проверьте итог на калькуляторе до отправки</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="text">
+    <div class="sec-k"><i>11</i>Страница</div>
+    <h2>Тексты</h2>
+    <p class="intro">Без точки в конце, без длинных тире, «билайн» с маленькой буквы. «Ё» только в слове «всё». Остальное видно на парах</p>
+    <div class="pairs">
+      <div><s>Анализ динамики заявок</s><b>Заявок стало больше на 38%</b></div>
+      <div><s>Осуществляется переход на новую систему</s><b>С 3 февраля договор собирается сам</b></div>
+      <div><s>Приглашаем принять участие в мероприятии</s><b>Приходите говорить, 12 февраля в 17:00</b></div>
+      <div><s>Отправить</s><b>Записаться до 14 апреля</b></div>
+      <div><s>Уникальная команда профессионалов</s><b>Подключаем интернет за 4 дня вместо 9</b></div>
+      <div><s>Необходимо согласование</s><b>Решает руководитель продукта до 20 октября</b></div>
+    </div>
+  </section>
+
+  <section class="sec" id="move">
+    <div class="sec-k"><i>12</i>Страница</div>
+    <h2>Движение и телефон</h2>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="panel"><h3>Один запоминающийся момент</h3><p>Чек выезжает, солнце идет по дуге, буквы на табло перебираются. Он один на страницу и уже есть в шаблоне</p></div>
+      <div class="panel"><h3>Без движения тоже понятно</h3><p>Если человек отключил анимацию в системе, страница показывает всё сразу</p></div>
+      <div class="panel"><h3>Телефон обязателен</h3><p>Страницу часто открывают на ходу. Проверьте ширину 390 px: ничего не вылезает, кнопка во всю ширину</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="data">
+    <div class="sec-k"><i>13</i>Безопасность</div>
+    <h2>Данные</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Пометка в шапке</h3><p>«Для внутреннего использования» стоит на каждой странице, поиск ее не индексирует</p></div>
+      <div class="panel"><h3>Без данных клиентов</h3><p>Ни имен, ни телефонов, ни ИНН. Пример обезличиваем: «сеть кофеен, 40 точек»</p></div>
+      <div class="panel"><h3>Нейросеть видит запрос</h3><p>Закрытые цифры отправляем только туда, куда разрешила служба безопасности. <a href="start.html#safe">Подробнее</a></p></div>
+      <div class="panel"><h3>Не в открытый доступ</h3><p>Репозиторий этой системы открытый. Рабочие страницы в него не кладем, пересылаем файлом</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="refs">
+    <div class="sec-k"><i>14</i>Насмотренность</div>
+    <h2>Референсы</h2>
+    <p class="intro">Главные референсы это <a href="templates.html">15 шаблонов</a>: их можно брать целиком. Ниже чужие страницы, у которых стоит подсмотреть прием, а не внешний вид</p>
+    <div class="table-wrap refs"><table>
+      <thead><tr><th>Страница</th><th>Что взять</th><th>Чего не брать</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://stripe.com/annual-updates/2024" target="_blank" rel="noopener">Письмо Stripe об итогах года</a></td><td>Итоги начинаются с одного сильного сравнения, а подробности лежат дальше</td><td>Длинное меню сайта над отчетом</td></tr>
+        <tr><td><a href="https://linear.app/changelog" target="_blank" rel="noopener">Список изменений Linear</a></td><td>Дата, заголовок, картинка, пара фраз. Мелочи собраны списком внизу</td><td>Жаргон разработчиков</td></tr>
+        <tr><td><a href="https://pudding.cool/" target="_blank" rel="noopener">Визуальные эссе The Pudding</a></td><td>Данные рассказаны историей: один вопрос, один прием, много экранов</td><td>Объем: внутренней странице хватает пяти-семи экранов</td></tr>
+        <tr><td><a href="https://config.figma.com/" target="_blank" rel="noopener">Конференция Config</a></td><td>Дата и город в самом верху, масштаб показан тремя числами</td><td>Россыпь ярких цветов на карточках</td></tr>
+        <tr><td><a href="https://www.gov.uk/learn-to-drive-a-car" target="_blank" rel="noopener">Инструкция GOV.UK</a></td><td>Пронумерованные шаги с глагола и ссылки прямо внутри шага</td><td>Сухой вид: у нас есть желтый и крупный шрифт</td></tr>
+        <tr><td><a href="https://moskva.beeline.ru/business/main/" target="_blank" rel="noopener">Сайт билайн бизнеса</a></td><td>Заголовки-крючки и разговор на «вы»</td><td>Скидки и акции: внутренняя страница ничего не продает</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="check">
+    <div class="sec-k"><i>15</i>Перед отправкой</div>
+    <h2>Чек-лист</h2>
+    <p class="intro">Часть пунктов проверит <a href="check.html">вкладка «Проверка»</a>, остальное только вы</p>
+    <div class="todo">
+      <label><input type="checkbox"><span>За пять секунд понятно, что случилось и для кого эта страница</span></label>
+      <label><input type="checkbox"><span>Все цифры, имена и даты настоящие, суммы сходятся</span></label>
+      <label><input type="checkbox"><span>Есть что не получилось, если это итоги</span></label>
+      <label><input type="checkbox"><span>В конце одно действие, у него есть срок</span></label>
+      <label><input type="checkbox"><span>Логотип, шрифт, желтый и черно-белая основа на месте</span></label>
+      <label><input type="checkbox"><span>Нет данных клиентов, у фото и цитат есть согласие</span></label>
+      <label><input type="checkbox"><span>Страницу открыли с телефона</span></label>
+      <label><input type="checkbox"><span>Отправляем собранный файл с окончанием -gotovo.html</span></label>
+    </div>
+  </section>
+
+  <section class="sec" id="files">
+    <div class="sec-k"><i>16</i>Файлы</div>
+    <h2>Файлы раздела</h2>
+    <div class="grid g4" style="margin-top:24px">
+      <div class="panel"><h3>Инструкция для нейросети</h3><p><a href="AGENT.md">AGENT.md</a>: порядок работы, правила, самопроверка. В корне лежит <code>AGENTS.md</code>, его OpenCode читает сам</p></div>
+      <div class="panel"><h3>Каталог</h3><p><a href="catalog.json">catalog.json</a>: когда брать шаблон, что спросить у человека, лимиты блоков</p></div>
+      <div class="panel"><h3>Шаблоны и основа</h3><p>15 страниц в <code>web/t/</code>. Шрифт, цвета, логотип и знаки в <code>web/kit/</code></p></div>
+      <div class="panel"><h3>Команды</h3><p><code>node tools/page.js</code> с командами <code>list</code>, <code>new</code>, <code>check</code>, <code>pack</code></p></div>
+    </div>
+  </section>
+</div>
 </main>
-<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
-<script src="buzz/assets/illustrations.js"></script>
+
+<footer class="foot"><div class="wrap">Дизайн-система CVM B2B · раздел «Сайты» · Автор: Софья Горянская, <a href="mailto:sgoryanskaya@beeline.ru">sgoryanskaya@beeline.ru</a><br>Шрифт Beeline Sans принадлежит билайну, для внутреннего использования</div></footer>
+
+<script src="assets/catalog.js"></script>
 <script>
-  // знаки разделов из той же библиотеки, что и 3D-иллюстрации канала
+  // доли цвета, стили с превью и знаки собираются из каталога
   (function () {
-    var I = window.CVMIll; if (!I) return;
-    document.querySelectorAll('[data-gold]').forEach(function (el) { el.innerHTML = I.gold(el.dataset.gold, 36); });
-    document.querySelectorAll('[data-ink]').forEach(function (el) { el.innerHTML = I.ink(el.dataset.ink, 28, '#141414'); });
+    var C = window.CVMWeb, col = ['#FFC800', '#141414', '#FFFFFF', 'linear-gradient(90deg,#FFE4EE,#FFE6D5,#DDF5E8,#DEEEFF)'];
+    document.getElementById('mix').innerHTML = C.STYLES.map(function (s) { return '<div>' + s.name + '<span>' + s.mix.map(function (v, i) { return v ? '<i style="width:' + v + '%;background:' + col[i] + '"></i>' : ''; }).join('') + '</span></div>'; }).join('');
+    document.getElementById('sty').innerHTML = C.STYLES.map(function (s) { return '<article class="sty"><div><h3>' + s.name + '</h3><p>' + s.d + '</p><p><b style="color:var(--ink)">Когда:</b> ' + s.when.replace(/^Когда /, '') + '</p></div><div class="th">' + C.T.filter(function (t) { return t.style === s.id; }).map(function (t) { return '<a href="templates.html#p-' + t.id + '"><img src="img/' + t.id + '.jpg" width="960" height="720" alt="" loading="lazy">' + t.name + '</a>'; }).join('') + '</div></article>'; }).join('');
+    document.getElementById('ill').innerHTML = 'wifi phone cloud sim signal headset camera chip message mail aichat spark chart target funnel user users idcard shield bell rocket bulb question check clock bolt gift ruble calendar megaphone quote'.split(' ').map(function (k) { return '<div><img src="kit/ill/' + k + '.svg" width="52" height="52" alt="" loading="lazy">' + k + '</div>'; }).join('');
   })();
 </script>
 </body>

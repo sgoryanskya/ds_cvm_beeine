@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>День продукта, 24 марта: программа</title>
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Программа дня · деловой стиль: спокойная сетка расписания, три потока, фильтр. Все практическое на одной странице */
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px 64px;align-items:end;padding-block:clamp(40px,6vw,88px) clamp(40px,5vw,72px)}
+.top h1{font-weight:400;font-size:clamp(48px,8.2vw,128px);line-height:.92;letter-spacing:-.05em}
+.top dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px}
+.top dt{color:var(--sub)}.top dd{font-weight:700}
+@media (max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--w);display:flex;flex-wrap:wrap;gap:8px;padding-block:14px}
+.bar button{border:0;background:var(--g1);border-radius:999px;min-height:44px;padding:8px 20px;cursor:pointer;font-size:16px;line-height:1.2}
+.bar button:hover{background:var(--g2)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--w)}
+
+.plan{display:grid;grid-template-columns:88px repeat(3,minmax(0,1fr));gap:8px;padding-bottom:var(--sec)}
+.plan .h{font-size:15px;color:var(--sub);padding:12px 4px 6px}
+.plan time{font-weight:700;font-variant-numeric:tabular-nums;padding-top:18px;border-top:1px solid var(--g3);font-size:18px}
+.s{border-radius:var(--r-s);background:var(--g1);padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;min-height:132px;transition:opacity .2s}
+.s h3{font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.012em}
+.s p{font-size:15px;line-height:1.35;color:var(--sub);margin-top:auto}
+.s.all{grid-column:2/-1;background:var(--ink);color:var(--w);min-height:0;flex-direction:row;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.s.all p{color:#B9B9C0;margin:0}
+.s.main{background:var(--y);color:var(--ink)}.s.main p{color:var(--ink)}
+.s.long{grid-row:span 2}
+.plan.f .s:not(.all):not(.on){opacity:.22}
+@media (max-width:820px){.plan{grid-template-columns:minmax(0,1fr)}.plan .h{display:none}.plan time{padding-top:20px}.s,.s.all{grid-column:auto;min-height:0}.plan.f .s:not(.all):not(.on){display:none}.s[data-t]:before{content:attr(data-n);font-size:15px;color:var(--sub)}}
+
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 64px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.ppl .tbl td:first-child{font-weight:700;white-space:nowrap}
+.way{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.way h3{border-top:4px solid var(--y);padding-top:18px;margin-bottom:8px}
+@media (max-width:820px){.way{grid-template-columns:minmax(0,1fr)}}
+.end{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+</style>
+</head>
+<body data-template="event-programma">
+<header class="wrap" id="top">
+  <div class="k-head"><a class="k-logo" href="#top"><img src="../kit/logo.svg" width="222" height="34" alt="билайн бизнес"></a><p class="k-note">Для внутреннего использования</p></div>
+  <!-- БЛОК 1. Название и паспорт встречи: дата, место, формат, сколько стоит время -->
+  <div class="top"><h1>День продукта</h1>
+    <dl><dt>Когда</dt><dd>24 марта, 10:00–17:30</dd><dt>Где</dt><dd>Конгресс-зал, второй этаж</dd><dt>Онлайн</dt><dd>Ссылка придет в 9:00</dd><dt>Для кого</dt><dd>Продукт, продажи, поддержка</dd></dl></div>
+</header>
+
+<main>
+<!-- БЛОК 2. Расписание. Колонки это потоки (1–3), строки это время. Общие доклады на всю ширину: s all. Главный доклад дня: s main, он один. Длинный занимает две строки: s long. data-t поток, data-n его название для телефона -->
+<section class="wrap" aria-label="Расписание">
+  <div class="bar no-print" id="flt" role="group" aria-label="Показать поток"><button type="button" aria-pressed="true" data-f="">Весь день</button><button type="button" aria-pressed="false" data-f="a">Продажи</button><button type="button" aria-pressed="false" data-f="b">Продукт</button><button type="button" aria-pressed="false" data-f="c">Поддержка</button></div>
+  <div class="plan" id="plan">
+    <span class="h"></span><span class="h">Продажи, зал «Север»</span><span class="h">Продукт, зал «Юг»</span><span class="h">Поддержка, зал «Запад»</span>
+    <time>10:00</time><article class="s all main"><h3>Куда идет билайн бизнес в 2027 году</h3><p>Директор направления, 40 минут</p></article>
+    <time>11:00</time><article class="s" data-t="a" data-n="Продажи"><h3>Первый звонок: что спросить за две минуты</h3><p>Анна К.</p></article><article class="s long" data-t="b" data-n="Продукт"><h3>Мастерская: собираем страницу продукта с нуля</h3><p>Марат Р. и дизайн, возьмите ноутбук</p></article><article class="s" data-t="c" data-n="Поддержка"><h3>Разбор десяти сложных обращений</h3><p>Ирина С.</p></article>
+    <time>12:00</time><article class="s" data-t="a" data-n="Продажи"><h3>Как говорить о цене и не давать скидку</h3><p>Егор В.</p></article><article class="s" data-t="c" data-n="Поддержка"><h3>Когда звать инженера, а когда нет</h3><p>Тимур Д.</p></article>
+    <time>13:00</time><article class="s all"><h3>Обед</h3><p>Столовая, накрываем на 180 человек</p></article>
+    <time>14:00</time><article class="s" data-t="a" data-n="Продажи"><h3>Клиент из маркетплейса: чем он отличается</h3><p>Анна К.</p></article><article class="s" data-t="b" data-n="Продукт"><h3>Три теста, которые нас удивили</h3><p>Команда аналитики</p></article><article class="s" data-t="c" data-n="Поддержка"><h3>ИИ-помощник: что ему уже можно доверить</h3><p>Ирина С.</p></article>
+    <time>16:00</time><article class="s all"><h3>Вопросы руководителям</h3><p>Присылайте заранее или задавайте из зала</p></article>
+  </div>
+</section>
+
+<!-- БЛОК 3. Кто выступает. Имя, чем занимается, с каким вопросом к нему подойти -->
+<section class="sec on-g"><div class="wrap two ppl">
+  <h2 class="t-h2">Кто выступает</h2>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Имя</th><th>Чем занимается</th><th>О чем спросить</th></tr></thead><tbody>
+    <tr><td>Анна К.</td><td>Продажи малому бизнесу</td><td>Как вернуть клиента, который ушел</td></tr>
+    <tr><td>Марат Р.</td><td>Страницы продуктов</td><td>Почему клиент не дочитывает</td></tr>
+    <tr><td>Ирина С.</td><td>Вторая линия поддержки</td><td>Что клиенты путают чаще всего</td></tr>
+    <tr><td>Егор В.</td><td>Крупные клиенты</td><td>Как пройти тендер без скидки</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- БЛОК 4. Практическое: как добраться, что взять, если не получается прийти -->
+<section class="sec"><div class="wrap">
+  <h2 class="t-h2" style="margin-bottom:48px">Перед встречей</h2>
+  <div class="way">
+    <div><h3 class="t-h3">Вход</h3><p>По рабочему пропуску через главный вход. Гостей впишите в список до 20 марта</p></div>
+    <div><h3 class="t-h3">Что взять</h3><p>Ноутбук для мастерской и один реальный случай с клиентом, без имен и номеров</p></div>
+    <div><h3 class="t-h3">Если вы не в Москве</h3><p>Все залы идут онлайн, вопросы читает ведущий. Запись выложим 26 марта</p></div>
+  </div>
+</div></section>
+
+<!-- БЛОК 5. Запись. Одна кнопка и срок -->
+<section class="sec on-y"><div class="wrap end">
+  <h2 class="t-h1">Запись до 20 марта</h2><a class="btn ink" href="mailto:pochta@example.ru?subject=Приду%20на%20День%20продукта">Записаться на день</a>
+</div></section>
+</main>
+
+<!-- ПОДВАЛ. Строку sample при сборке удаляем -->
+<footer class="k-foot on-dark"><div class="wrap">
+  <img src="../kit/logo-white.svg" width="222" height="34" alt="билайн бизнес">
+  <div><p><b>Имя Фамилия</b></p><p>Организатор, pochta@example.ru</p></div>
+  <div><p>Программа на 10 марта 2027</p><p>Если что-то изменится, обновим страницу</p></div>
+  <p class="sample">Пример шаблона, имена, даты и тексты условные</p>
+</div></footer>
+<script src="../kit/kit.js"></script>
+<script>
+window.Kit=window.Kit||{calm:true,seen:function(e,f){f()}};
+// фильтр по потоку
+document.getElementById('flt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=b.dataset.f,p=document.getElementById('plan');
+this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});p.classList.toggle('f',!!f);p.querySelectorAll('.s').forEach(function(s){s.classList.toggle('on',s.dataset.t===f)})});
+</script>
+</body>
+</html>
