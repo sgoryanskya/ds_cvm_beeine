@@ -538,16 +538,16 @@
   <!-- 16 -->
   <section class="sec" id="new">
     <div class="sec-k"><i>16</i>Компоненты</div>
-    <h2>Новые блоки</h2>
-    <p class="intro">Блоки, которых пока нет в Figma, но которые просятся в письма: прогресс по шагам для цепочек онбординга и цитата клиента. Собраны из тех же размеров и цветов, верстаются таблицами</p>
+    <h2>Блоки из писем</h2>
+    <p class="intro">Приемы, которые чаще других повторяются в письмах, но в email 2.0 еще не описаны. Собраны по макетам из Figma, размеры сняты с них же. Все варианты со ссылками на письма лежат в <a href="catalog.html">каталоге</a>, а блоки, которых в письмах не было, на странице <a href="ideas.html">«Идеи»</a></p>
     <div class="cmp">
       <div class="demo" data-c="fresh"></div>
       <aside class="spec">
-        <span class="pill warn" style="margin-top:0">на согласование</span>
+        <span class="pill ok" style="margin-top:0">стоят в письмах</span>
         <h3 style="margin-top:16px">Размеры</h3>
-        <dl><dt>Сегмент прогресса</dt><dd>высота 6, r3, через 6</dd><dt>Подпись этапа</dt><dd>Arial 14/18</dd><dt>Кружок этапа</dt><dd>32, линия 2</dd><dt>Аватар</dt><dd>48</dd><dt>Кавычки</dt><dd>28, #FFC800</dd></dl>
-        <h3>Как принять в систему</h3>
-        <ul><li>проверить в одном письме</li><li>отрисовать компонент в Figma рядом с email 2.0</li><li>после согласования убрать отметку</li></ul>
+        <dl><dt>Рамка пункта</dt><dd>2 px #EFEFEF, r15, поля 14/18</dd><dt>Желтая рамка</dt><dd>2 px #FFC800, r15</dd><dt>Номер</dt><dd>кружок 32, #FFF4CE или #EFEFEF, до текста 16</dd><dt>Ряд с картинкой</dt><dd>280×208 и 280, между ними 20</dd><dt>Крупный номер</dt><dd>Beeline Sans Bold 36, #FFC800</dd><dt>Цена</dt><dd>Arial Bold 28 или 36</dd></dl>
+        <h3>Как добавить блок</h3>
+        <ul><li>блок ушел в рассылку или нарисован в Figma</li><li>добавить его в реестр со статусом real и ссылкой на макет</li><li>идея после отправки так же переезжает в каталог</li></ul>
       </aside>
     </div>
   </section>
@@ -656,9 +656,10 @@
       <a href="https://www.figma.com/design/JPKplRlMBQ6fDhgNZ6IS4i/?node-id=2-25" target="_blank" rel="noopener"><b>Система сборки email ↗</b><span>Figma, страница «05_компоненты»: правила и компоненты</span><code>Figma JPKplRlMBQ6fDhgNZ6IS4i</code></a>
       <a href="https://www.figma.com/design/eGVZlKKy3YJPi0s8XqEQKZ/?node-id=11773-17" target="_blank" rel="noopener"><b>Макеты писем ↗</b><span>Figma «PRO - Email - Goryanskaya», компоненты email 2.0</span><code>Figma eGVZlKKy3YJPi0s8XqEQKZ</code></a>
       <a href="https://www.figma.com/design/A5zRZdzDZmI9d13j2GOpce/" target="_blank" rel="noopener"><b>Конструктор макетов ↗</b><span>Figma: система сборки писем, ссылка с главной дизайн-системы</span><code>Figma A5zRZdzDZmI9d13j2GOpce</code></a>
-      <a href="catalog.html"><b>Компоненты</b><span>169 блоков в 16 типах: email 2.0, конструктор, реальные письма, приемы рынка и новые варианты для теста</span><code>email/catalog.html</code></a>
+      <a href="catalog.html"><b>Компоненты</b><span>226 блоков в 15 типах: email 2.0, реальные письма и конструктор, у каждого ссылка на макет в Figma</span><code>email/catalog.html</code></a>
+      <a href="ideas.html"><b>Идеи блоков</b><span>59 блоков, которых в письмах еще не было: придуманные для раздела и приемы рынка</span><code>email/ideas.html</code></a>
       <a href="market.html"><b>Рынок</b><span>Разбор писем конкурентов и лидеров B2B, 14 приемов, почтовые клиенты 2026, маркировка рекламы</span><code>email/market.html</code></a>
-      <a href="layouts.html"><b>Макеты писем</b><span>20 писем целиком из компонентов каталога: пять повторяют реальные письма из Figma, шесть собраны по приемам рынка</span><code>email/layouts.html</code></a>
+      <a href="layouts.html"><b>Макеты писем</b><span>20 писем целиком из компонентов каталога: шесть повторяют реальные письма из Figma, пять собраны по приемам рынка</span><code>email/layouts.html</code></a>
       <a href="assets/email.css" download><b>Стили компонентов</b><span>Все размеры и цвета блоков в CSS-переменных</span><code>email/assets/email.css</code></a>
       <a href="assets/blocks.js" download><b>Компоненты и примеры</b><span>Разметка блоков, варианты и шесть писем</span><code>email/assets/blocks.js</code></a>
       <a href="../tokens/tokens.json" download><b>Токены</b><span>Цвета, шрифт и отступы писем в разделе email</span><code>tokens/tokens.json</code></a>
@@ -682,6 +683,7 @@
 <script src="assets/blocks.js"></script>
 <script src="assets/blocks-ext.js"></script>
 <script src="assets/blocks-more.js"></script>
+<script src="assets/blocks-used.js"></script>
 <script src="assets/blocks-market.js"></script>
 <script src="assets/registry.js"></script>
 <script src="assets/guide.js"></script>

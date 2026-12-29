@@ -60,12 +60,23 @@
   Conv.prototype.image = function (el, w, h) {
     const src = el.getAttribute('src');
     const url = new URL(src, location.href).href;
+    // снимок на белом поверх цветной плашки: почта не умеет накладывать, поэтому цвет плашки вписываем в саму картинку
+    if (getComputedStyle(el).mixBlendMode === 'multiply') {
+      let p = el.parentElement, c = null;
+      while (p && !(c = bg(getComputedStyle(p)))) p = p.parentElement;
+      if (c && c !== '#FFFFFF') {
+        const key = url + c;
+        if (!this.byUrl[key]) { this.byUrl[key] = `picture_n${this.o.camp || '000000'}-${++this.pic}.jpg`; this.files.push({ name: this.byUrl[key], src: url, mul: c }); }
+        return this.byUrl[key];
+      }
+    }
     if (this.byUrl[url]) return this.byUrl[url];
     const c = this.o.camp || '000000';
     // логотип дизайн-системы в SVG меняем на PNG из сверстанных писем
     const lg = /logo-light\.svg/.test(src) ? 'logo_160726.png' : /logo-dark\.svg/.test(src) ? 'logo_n161830.png' : '';
     if (lg) { this.files.push({ name: lg, src: new URL(EXP + lg, location.href).href }); return (this.byUrl[url] = lg); }
-    const ext = (src.split('?')[0].match(/\.(\w+)$/) || [, 'png'])[1].toLowerCase();
+    // 3D-знаки приходят строкой data:image/svg, их тоже переводим в PNG
+    const ext = /^data:image\/svg/.test(src) ? 'svg' : (src.split('?')[0].match(/\.(\w+)$/) || [, 'png'])[1].toLowerCase();
     let name;
     if (ext === 'svg') { name = `ico_n${c}-${++this.ico}.png`; this.files.push({ name, src: url, w, h, raster: true }); }
     else if (w >= 600) { name = this.pic === 0 && !this.hero ? `picture_n${c}.${ext}` : `picture_n${c}-${++this.pic}.${ext}`; if (!this.hero) this.hero = true; this.files.push({ name, src: url }); }
@@ -95,16 +106,18 @@
     const w = Math.round(r.width), h = Math.round(r.height);
     const fill = bg(cs) || '#FFC800', col = ink(cs) === '#282828' ? '#000000' : ink(cs);
     const fs = px(cs.fontSize), rad = px(cs.borderTopLeftRadius);
-    const t = esc(el.textContent.trim());
+    const t = esc(Array.from(el.childNodes).map((k) => k.textContent.trim()).filter(Boolean).join(' '));
+    // контурная кнопка: рамка внутри той же высоты
+    const bw = cs.borderTopStyle !== 'none' ? Math.round(px(cs.borderTopWidth)) : 0, bc = hex(cs.borderTopColor) || '#FFC800';
     const n = ++this.btn;
     const href = link(this.o, n === 1 ? 'but' : 'but' + n);
     const cls = fill === '#FFC800' ? 'mainbutton' : 'secondbutton';
     return `<div><!--[if mso]>
-<v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:${h}px;v-text-anchor:middle;width:${w}px;" arcsize="${Math.round(rad / h * 100)}%" stroke="f" fillcolor="${fill}">
+<v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:${h}px;v-text-anchor:middle;width:${w}px;" arcsize="${Math.round(rad / h * 100)}%" ${bw ? `strokecolor="${bc}" strokeweight="${bw}px"` : 'stroke="f"'} fillcolor="${fill}">
 <w:anchorlock/>
 <center style="color:${col};font-family:Arial,sans-serif;font-size:${fs}px;line-height:${fs}px;font-weight:normal;text-align:center;"><span class="keep-black">${t}</span></center>
 </v:roundrect>
-<![endif]--><!--[if !mso]><!-- --><a href="${href}" target="_blank" style="background:${fill};background-color:${fill};border-radius:${rad}px;color:${col};display:inline-block;font-family:${font(cs)};font-size:${fs}px;font-weight:normal;line-height:${h}px;text-align:center;text-decoration:none;width:${w}px;-webkit-text-size-adjust:none;" class="${cls}">${t}</a><!--<![endif]--></div>`;
+<![endif]--><!--[if !mso]><!-- --><a href="${href}" target="_blank" style="background:${fill};background-color:${fill};border-radius:${rad}px;${bw ? `border:${bw}px solid ${bc};box-sizing:border-box;` : ''}color:${col};display:inline-block;font-family:${font(cs)};font-size:${fs}px;font-weight:normal;line-height:${h - bw * 2}px;text-align:center;text-decoration:none;width:${w}px;-webkit-text-size-adjust:none;" class="${cls}">${t}</a><!--<![endif]--></div>`;
   };
 
   const isButton = (el, cs) => el.tagName === 'A' && bg(cs) && px(cs.height) >= 30 && /block|flex/.test(cs.display);
@@ -305,15 +318,15 @@
     if (el.namespaceURI === SVGNS) {
       const w = Math.round(r.width), h = Math.round(r.height);
       if (!w || !h) return '';
-      return `<img src="images/${this.svg(el, w, h)}" width="${w}" height="${h}" alt="" border="0" style="display:block;width:${w}px;height:${h}px;border:0;">`;
+      return this.wrapMargins(el, cs, this.mid(cs, `<img src="images/${this.svg(el, w, h)}" width="${w}" height="${h}" alt="${esc(el.getAttribute('aria-label') || '')}" border="0" style="display:block;width:${w}px;height:${h}px;border:0;">`));
     }
     if (tag === 'img') {
       const w = Math.round(r.width), h = Math.round(r.height);
       const name = this.image(el, w, h);
       const im = `<img src="images/${name}" width="${w}" height="${h}" alt="${esc(el.alt || '')}" border="0" style="display:block;width:${w >= 300 ? '100%' : w + 'px'};max-width:${w >= 300 ? w + 'px' : '100%'};height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;">`;
-      return w >= 600 ? `<a href="${link(this.o, 'img')}" target="_blank" style="outline:none;text-decoration:none;">${im}</a>` : im;
+      return this.wrapMargins(el, cs, w >= 600 ? `<a href="${link(this.o, 'img')}" target="_blank" style="outline:none;text-decoration:none;">${im}</a>` : this.mid(cs, im));
     }
-    if (isButton(el, cs)) return this.button(el, cs);
+    if (isButton(el, cs)) return this.wrapMargins(el, cs, this.button(el, cs));
     if ((tag === 'ul' || tag === 'ol') && !/flex|grid/.test(cs.display)) return this.wrapMargins(el, cs, this.list(el, cs));
     if (/flex/.test(cs.display)) {
       const html = cs.flexDirection.indexOf('column') === 0 ? this.column(el, cs) : this.flexRow(el, cs);
@@ -349,6 +362,9 @@
     return this.wrapMargins(el, cs, this.box(el, cs, inner));
   };
 
+  // картинка или иконка с автоматическими полями по бокам стоит по центру
+  Conv.prototype.mid = (cs, html) => (px(cs.marginLeft) > 0 && Math.abs(px(cs.marginLeft) - px(cs.marginRight)) < 1 ? T('align="center"', `<tr><td align="center">${html}</td></tr>`) : html);
+
   Conv.prototype.boxed = (el, cs) => !!(bg(cs) || px(cs.borderTopWidth) || px(cs.borderLeftWidth) || px(cs.paddingTop) || px(cs.paddingLeft) || px(cs.paddingBottom));
 
   // flex в столбец: дети друг под другом, gap распорками
@@ -360,6 +376,7 @@
   };
   Conv.prototype.centered = function (k, cs) {
     const h = this.block(k, cs);
+    if (/^<img[^>]*>$/.test(h)) return T('align="center"', `<tr><td align="center">${h}</td></tr>`);
     return /^<table(?![^>]*align=)/.test(h) ? h.replace('<table', '<table align="center"') : h;
   };
 
@@ -553,6 +570,13 @@ ${cv.footer(foot)}
       try { return await toPng(u, f.w, f.h, 4); } finally { URL.revokeObjectURL(u); }
     }
     if (f.raster) return toPng(f.src, f.w, f.h, 4);
+    if (f.mul) {
+      const im = await loadImg(f.src), c = document.createElement('canvas'), x = c.getContext('2d');
+      c.width = im.naturalWidth; c.height = im.naturalHeight;
+      x.fillStyle = f.mul; x.fillRect(0, 0, c.width, c.height);
+      x.globalCompositeOperation = 'multiply'; x.drawImage(im, 0, 0);
+      return new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.9));
+    }
     const r = await fetch(f.src);
     if (!r.ok) throw new Error(`${f.name}: ${r.status}`);
     return r.blob();

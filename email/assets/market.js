@@ -43,13 +43,13 @@
         <dt>Почему работает</dt><dd>${esc(x.why)}</dd>
         <dt>Как у нас</dt><dd>${esc(x.ours)}</dd>
       </dl>
-      <p class="mk-codes">${x.codes.map((c) => `<a class="btn sm" href="catalog.html#k-${c}">${esc((M.find(c) || {}).nm || c)} <code>${c}</code></a>`).join('')}</p>
+      <p class="mk-codes">${x.codes.map((c) => `<a class="btn sm" href="ideas.html#k-${c}">${esc((M.find(c) || {}).nm || c)} <code>${c}</code></a>`).join('')}</p>
     </div>
     ${prev(x.codes[0])}
   </article>`).join('');
 
   // счетчики
-  const blocks = (M.CATALOG.find((g) => g.id === 'mkt') || { items: [] }).items.length;
+  const blocks = (M.IDEAS.find((g) => g.id === 'mkt') || { items: [] }).items.length;
   const lays = (M.LAYOUTS || []).filter((L) => L.ref && L.ref.length).length;
   $('#tally').innerHTML = `<span class="pill">Приемов<b>${PAT.length}</b></span><span class="pill st-mkt">Блоков «По рынку»<b>${blocks}</b></span><span class="pill">Макетов по приемам<b>${lays}</b></span><span class="pill">Источников<b>${Object.keys(R).length}</b></span>`;
   $('#lays').innerHTML = (M.LAYOUTS || []).filter((L) => L.ref && L.ref.length).map((L) => `<li><a href="layouts.html#l-${L.id}">${esc(L.name)}</a><span>${esc(L.cat)}</span></li>`).join('');

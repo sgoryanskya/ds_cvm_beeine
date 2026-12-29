@@ -28,12 +28,12 @@
     });
     render();
   }
-  // первый экран и новые блоки берем из реестра каталога, остальные витрины из blocks.js
+  // первый экран и блоки из писем берем из реестра каталога, остальные витрины из blocks.js
   const fromCat = (codes) => codes.map((c) => M.find(c)).filter(Boolean).map((it) => ({ label: it.nm, note: it.note, html: it.html }));
   const SRC = {
     letters: () => M.LETTERS,
     title: () => fromCat(['first.ill', 'first.illdate', 'first.text', 'first.textdate']),
-    fresh: () => fromCat(['steps.progress2', 'steps.progress3', 'steps.current', 'steps.stepper', 'fresh.quote']),
+    fresh: () => fromCat(['rows.title', 'list.frame', 'list.numhead', 'mod.zig', 'offer.code', 'offer.frame', 'frame.solution', 'cta.cabinet']),
   };
   $$('.demo[data-c]').forEach((h) => {
     const c = h.dataset.c;

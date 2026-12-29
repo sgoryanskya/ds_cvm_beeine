@@ -173,13 +173,13 @@ function check(c, copy) {
     if ((l.camp || {}).v !== v.v) err('письмо', `В camp.v стоит «${(l.camp || {}).v || ''}», а вариант ${v.v}`, v.v);
     if ((l.camp || {}).n !== c.n) err('письмо', `Номер кампании в письме «${(l.camp || {}).n || ''}» не совпадает с ${c.n}`, v.v);
     if ((l.camp || {}).url !== c.brief.landing) err('письмо', 'Ссылка письма не совпадает с brief.landing', v.v);
-    if (l.parts && l.parts[0] && !/^first\./.test(l.parts[0][0]) && l.parts[0][0] !== 'mkt.letter') err('письмо', 'Первым должен стоять блок первого экрана', v.v);
+    if (l.parts && l.parts[0] && !/^first\./.test(l.parts[0][0]) && !/^(text|mkt)\.letter$/.test(l.parts[0][0])) err('письмо', 'Первым должен стоять блок первого экрана', v.v);
     (l.parts || []).forEach(([code, o], i) => {
       const where = `${v.v} · блок ${i + 1} ${code}`, b = L.block(code, o);
       if (!b) { err('блоки', 'Такого блока нет в каталоге', where); return; }
       if (b.it.st === 'old') err('блоки', 'Блок из архива, в новых письмах не используем', where);
       if (b.it.warn && l.theme !== 'dk') err('блоки', 'Жёлтая заливка станет бурой в тёмной теме почты', where);
-      if (b.it.st === 'new' || b.it.st === 'mkt') warn('блоки', 'Нового блока ещё нет в Figma, согласуйте перед первой отправкой', where);
+      if (b.it.st === 'new' || b.it.st === 'mkt') warn('блоки', 'Это идея: в письмах и в Figma блока ещё не было, согласуйте перед первой отправкой', where);
       b.texts.forEach((t) => {
         if (t.sample) err('образец', `Остался текст образца: «${t.text.slice(0, 70)}»`, where);
         items.push({ ...t, where });

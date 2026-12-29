@@ -17,8 +17,11 @@
   const SITE = 'https://sgoryanskya.github.io/ds_cvm_beeine/email/';
 
   // ---------- блоки ----------
+  // идеи (блоки, которых в письмах еще не было) стоят отдельными группами и включаются галочкой
   const BODY_GROUPS = M.CATALOG.filter((g) => g.id !== 'foot');
+  const IDEA_GROUPS = M.IDEAS.filter((g) => g.id !== 'foot').map((g) => ({ name: 'Идеи · ' + g.name, items: g.items.filter((it) => it.c !== 'mkt.foot') }));
   const FOOT_GROUP = M.CATALOG.find((g) => g.id === 'foot');
+  const IDEA_FOOT = M.IDEAS.flatMap((g) => g.items.filter((it) => g.id === 'foot' || it.c === 'mkt.foot'));
   const usable = (it) => it.st !== 'old';
   const name = (code) => { const it = M.find(code); return it ? it.nm : code; };
 
@@ -91,7 +94,9 @@
     if (d && typeof d === 'object') return 'json';
     return 'text';
   };
-  const LABELS = { h: 'Заголовок', h1: 'Заголовок H1', h2: 'Подзаголовок', p: 'Текст', p2: 'Второй абзац', lead: 'Абзацы под заголовком', frame: 'Текст в рамке', frameGrey: 'Серая рамка вместо желтой', button: 'Кнопка', items: 'Пункты', name: 'Название', price: 'Цена', was: 'Старая цена', pill: 'Капсула', fee: 'Платеж', k: 'Надзаголовок', note: 'Примечание', ill: 'Иллюстрация', partner: 'Логотип партнера', img: 'Картинка', list: 'Список', paras: 'Абзацы', q: 'Цитата', who: 'Кто', role: 'Должность', tel: 'Телефон', mail: 'Почта', link: 'Ссылка', text: 'Текст', logo: 'Логотип' };
+  const LABELS = { h: 'Заголовок', h1: 'Заголовок H1', h2: 'Подзаголовок', p: 'Текст', p2: 'Второй абзац', lead: 'Абзацы под заголовком', frame: 'Текст в рамке', frameGrey: 'Серая рамка вместо желтой', button: 'Кнопка', items: 'Пункты', name: 'Название', price: 'Цена', was: 'Старая цена', pill: 'Капсула', fee: 'Платеж', k: 'Надзаголовок', note: 'Примечание', ill: 'Иллюстрация', partner: 'Логотип партнера', img: 'Картинка', list: 'Список', paras: 'Абзацы', q: 'Цитата', who: 'Кто', role: 'Должность', tel: 'Телефон', mail: 'Почта', link: 'Ссылка', text: 'Текст', logo: 'Логотип',
+    badge: 'Метка над заголовком', sub: 'Подзаголовок', date: 'Дата в пунктирной рамке', grey: 'Абзацы серым', big: 'Крупная скидка', bigp: 'Строка под скидкой', bold: 'Вывод жирным', dash: 'Текст в пунктирной рамке', soft: 'Текст на желтой плашке', chips: 'Теги', num: 'Сумма в рамке', button2: 'Вторая кнопка', menu: 'Меню', b: 'Строка Bold', hi: 'Обращение', ask: 'Запросы', answer: 'Ответ', hc: 'Заголовок по центру',
+    s1: 'Шаг 1', s2: 'Шаг 2', s3: 'Шаг 3', hit: 'Какая ячейка желтая, с нуля', bad: 'Красные цифры', v: 'Значение', vh: 'Подпись значения', vp: 'Пояснение значения', chat: 'Текст плашки', l1: 'Подпись 1', l2: 'Подпись 2', g: 'Иконка', key: 'Ключевая мысль', n: 'Номер', end: 'Последняя строка', code: 'Промокод', when: 'Часы работы', k1: 'Подпись «было»', k2: 'Подпись «стало»', now: 'Новое значение', alt: 'Описание картинки', cond: 'Условие', url: 'Адрес под кнопкой', addr: 'Адрес офиса', why: 'Почему пришло письмо', ini: 'Инициалы вместо фото' };
 
   // ---------- состояние ----------
   const CAMP = () => ({ n: '', v: '', url: '', utm: '', source: 'cvm' });
@@ -127,7 +132,15 @@
   // ---------- левая колонка ----------
   const optGroups = (groups) => groups.map((g) => `<optgroup label="${esc(g.name)}">${g.items.filter(usable).map((it) => `<option value="${it.c}">${esc(it.nm)} · ${it.c}</option>`).join('')}</optgroup>`).join('');
   $('#start').innerHTML = '<option value="">Пустое письмо</option>' + M.LAYOUT_CATS.map((c) => `<optgroup label="${esc(c)}">${M.LAYOUTS.filter((L) => L.cat === c).map((L) => `<option value="${L.id}">${esc(L.name)}</option>`).join('')}</optgroup>`).join('');
-  $('#add').innerHTML = optGroups(BODY_GROUPS);
+  const fillAdd = () => {
+    const on = $('#ideas').checked, ad = $('#add').value;
+    $('#add').innerHTML = optGroups(on ? BODY_GROUPS.concat(IDEA_GROUPS) : BODY_GROUPS);
+    if (ad && $(`#add option[value="${ad}"]`)) $('#add').value = ad;
+    // подвал письма остается в списке, даже если это идея, а галочка снята
+    const extra = IDEA_FOOT.filter((it) => on || it.c === st.foot);
+    $('#ideas').addEventListener('change', fillAdd);
+    $('#foot').value = st.foot;
+  };
   $('#foot').innerHTML = '<option value="">Без подвала</option>' + FOOT_GROUP.items.filter(usable).map((it) => `<option value="${it.c}">${esc(it.nm)} · ${it.c}</option>`).join('') + (M.find('mkt.foot') ? `<option value="mkt.foot">${esc(name('mkt.foot'))} · mkt.foot</option>` : '');
 
   const renderList = () => {
@@ -306,7 +319,7 @@
     editing = false;
     if (sel >= st.parts.length) sel = st.parts.length - 1;
     if (sel < 0) sel = 0;
-    if (fields !== false) { $('#subject').value = st.subject; $('#pre').value = st.preheader; $('#theme').value = st.theme; $('#foot').value = st.foot; $$('[data-camp]').forEach((el) => { el.value = st.camp[el.dataset.camp] || ''; }); }
+    if (fields !== false) { $('#subject').value = st.subject; $('#pre').value = st.preheader; $('#theme').value = st.theme; fillAdd(); $$('[data-camp]').forEach((el) => { el.value = st.camp[el.dataset.camp] || ''; }); }
     save(); renderList(); renderEditor(); renderPreview(); renderChecks();
   };
 
@@ -611,7 +624,7 @@
     }
     const P = Array.isArray(s.parts) ? s.parts : [];
     if (!P.length) add('error', 'parts.empty', 'В письме нет блоков', 'parts');
-    else if (P[0][0].indexOf('first.') !== 0 && P[0][0] !== 'mkt.letter') add('warn', 'parts.first', 'Письмо начинается не с первого экрана: первым ставим блок группы «Первый экран»', 'parts[0]');
+    else if (P[0][0].indexOf('first.') !== 0 && !/^(text|mkt)\.letter$/.test(P[0][0])) add('warn', 'parts.first', 'Письмо начинается не с первого экрана: первым ставим блок группы «Первый экран»', 'parts[0]');
     P.forEach(([c, o], i) => {
       const w = `parts[${i}]`;
       const it = M.find(c);
@@ -619,10 +632,10 @@
       if (it.st === 'old') add('warn', 'part.old', `«${it.nm}»: архивный блок со старым логотипом`, w);
       if (it.g && it.g.id === 'foot') add('error', 'part.footer', `«${it.nm}» это подвал: его задают в поле foot, а не в parts`, w);
       if (it.warn && s.theme !== 'dk') add('warn', 'part.yellow', `«${it.nm}»: желтая заливка в темной теме почты станет бурой`, w);
-      if (it.st === 'new' || it.st === 'mkt') add('info', 'part.approve', `«${it.nm}»: новый блок, перед первой рассылкой согласовать`, w);
+      if (it.st === 'new' || it.st === 'mkt') add('info', 'part.approve', `«${it.nm}»: идея, в письмах ее еще не было, перед первой рассылкой согласовать`, w);
       if (o && typeof o === 'object') {
         const known = new Set((probe(c) || { keys: [] }).keys);
-        if (/^mod\.(wide|under)$/.test(c) && o.img !== undefined && !(M.HEROES || {})[o.img]) add('error', 'param.img', `Иллюстрации «${o.img}» нет: возьмите id из illustrations.json`, `${w}.img`);
+        if (/^mod\.(top|wide|under)$/.test(c) && o.img !== undefined && !(M.HEROES || {})[o.img]) add('error', 'param.img', `Иллюстрации «${o.img}» нет: возьмите id из illustrations.json`, `${w}.img`);
         if (o.ill !== undefined && o.ill !== false && o.ill !== '' && !(M.HEROES || {})[o.ill]) add('error', 'param.ill', `Иллюстрации «${o.ill}» нет: возьмите одну из options.ill в catalog.json или false`, `${w}.ill`);
         Object.keys(o).filter((k) => k !== '_html' && !known.has(k)).forEach((k) => add('warn', 'param.unknown', `У блока ${c} нет параметра «${k}», он не попадет в письмо`, `${w}.${k}`));
       }
@@ -699,13 +712,13 @@
     };
   };
   // каталог блоков для агента: код, группа, название, когда брать, статус, параметры с умолчаниями
-  const catalog = () => M.CATALOG.flatMap((g) => g.items.map((it) => {
+  const catalog = () => M.CATALOG.concat(M.IDEAS).flatMap((g) => g.items.map((it) => {
     const p = probe(it.c) || { keys: [], defs: {} };
     const fields = {};
     p.keys.forEach((k) => { fields[k] = p.defs[k] === undefined ? '' : p.defs[k]; });
-    return { code: it.c, group: g.id, group_name: g.name, name: it.nm, note: it.note || '', status: it.st, status_name: (M.STATUS[it.st] || [])[0] || '', warn: !!it.warn, footer: g.id === 'foot', parametric: !!probe(it.c), fields,
+    return { code: it.c, group: g.id, group_name: g.name, name: it.nm, note: it.note || '', status: it.st, status_name: (M.STATUS[it.st] || [])[0] || '', used: it.st !== 'new' && it.st !== 'mkt', source: (it.src || []).map((x) => ({ name: x[0], url: x[1] })), warn: !!it.warn, footer: g.id === 'foot', parametric: !!probe(it.c), fields,
       labels: Object.fromEntries(p.keys.map((k) => [k, LABELS[k] || k])),
-      options: Object.assign(p.keys.includes('ill') ? { ill: [false].concat(Object.keys(M.HEROES)) } : {}, /^mod\.(wide|under)$/.test(it.c) ? { img: Object.keys(M.HEROES) } : {}) };
+      options: Object.assign(p.keys.includes('ill') ? { ill: [false].concat(Object.keys(M.HEROES)) } : {}, /^mod\.(top|wide|under)$/.test(it.c) ? { img: Object.keys(M.HEROES) } : {}) };
   }));
   const illustrations = () => Object.keys(M.HEROES || {}).map((k) => ({ id: k, name: M.HEROES[k][1] }));
   const layouts = () => M.LAYOUTS.map((L) => ({ id: L.id, name: L.name, cat: L.cat, note: L.note || '', theme: L.theme, parts: clone(L.parts), foot: L.foot }));

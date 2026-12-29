@@ -10,7 +10,7 @@ function mail() {
   const w = { console };
   w.window = w;
   vm.createContext(w);
-  ['../../buzz/assets/illustrations.js', 'blocks.js', 'blocks-ext.js', 'blocks-more.js', 'blocks-market.js', 'registry.js', 'layouts.js'].forEach((f) => {
+  ['../../buzz/assets/illustrations.js', 'blocks.js', 'blocks-ext.js', 'blocks-more.js', 'blocks-used.js', 'blocks-market.js', 'registry.js', 'layouts.js'].forEach((f) => {
     const p = path.join(ASSETS, f);
     vm.runInContext(fs.readFileSync(p, 'utf8'), w, { filename: p });
   });

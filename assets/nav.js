@@ -13,16 +13,17 @@
         { t: 'Агент-маркетолог', tab: 'Маркетолог', d: 'От гипотезы до передачи в запуск', href: 'email/marketer.html' }
       ] },
       { t: 'Взять готовое', items: [
-        { t: 'Компоненты', d: 'Все блоки с превью и поиском', href: 'email/catalog.html', n: 169 },
+        { t: 'Компоненты', d: 'Все блоки из писем с превью', href: 'email/catalog.html', n: 226 },
         { t: 'Макеты писем', tab: 'Макеты', d: 'Письма целиком', href: 'email/layouts.html', n: 20 },
         { t: 'Библиотека макетов', d: 'Отдельный сайт', href: 'https://sgoryanskya.github.io/email_goryanskaya/', x: true }
       ] },
       { t: 'Разобраться', items: [
         { t: 'Гайд по письмам', tab: 'Гайд', d: 'Сетка, цвет, шрифт, сборка', href: 'email/index.html' },
         { t: 'База знаний', d: 'Гипотезы, факты, игроки B2B', href: 'email/knowledge.html' },
-        { t: 'Рынок', d: 'Разбор писем конкурентов', href: 'email/market.html' }
+        { t: 'Рынок', d: 'Разбор писем конкурентов', href: 'email/market.html' },
+        { t: 'Идеи блоков', tab: 'Идеи', d: 'Чего в письмах еще не было', href: 'email/ideas.html', n: 59 }
       ] }
-    ], tabs: ['email/index.html', 'email/builder.html', 'email/copy.html', 'email/catalog.html', 'email/layouts.html', 'email/knowledge.html', 'email/market.html', 'email/marketer.html'] },
+    ], tabs: ['email/index.html', 'email/builder.html', 'email/copy.html', 'email/catalog.html', 'email/layouts.html', 'email/knowledge.html', 'email/market.html', 'email/ideas.html', 'email/marketer.html'] },
     { t: 'Презентации', groups: [
       { items: [
         { t: 'Макеты слайдов', tab: 'Макеты', d: 'Выбрать слайды и скачать PowerPoint', href: 'deck/layouts.html', n: 308 },
